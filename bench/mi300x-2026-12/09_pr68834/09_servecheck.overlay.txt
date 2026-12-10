@@ -1,0 +1,1 @@
+INSTALLED pr_rocm_tuned sha=8254a5105c23faa2d94f779e35ccf6ff3126bd2e(pinned)

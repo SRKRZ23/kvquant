@@ -1,0 +1,92 @@
+{
+ "summary": {
+  "label": "kill_auto",
+  "model": "Qwen/Qwen3-Coder-Next-FP8",
+  "ctx": 65536,
+  "prompt_tokens_sized": 63705,
+  "k": 4,
+  "trials": 2,
+  "errors": 0,
+  "accuracy": 1.0,
+  "latency_p50_s": 23.4,
+  "haystack_sha": "9c0d0a5972d0e68c"
+ },
+ "trials": [
+  {
+   "trial": 0,
+   "score": 1.0,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "prompt_tokens": 63713,
+   "latency_s": 22.0,
+   "depths": [
+    0.371,
+    0.076,
+    0.507,
+    0.056
+   ],
+   "needles": [
+    [
+     "SAFFRON",
+     "175954"
+    ],
+    [
+     "KESTREL",
+     "961168"
+    ],
+    [
+     "QUASAR",
+     "661913"
+    ],
+    [
+     "ORCHID",
+     "198702"
+    ]
+   ],
+   "reply": "```json\n{\"SAFFRON\": \"175954\", \"KESTREL\": \"961168\", \"QUASAR\": \"661913\", \"ORCHID\": \"198702\"}\n```",
+   "error": null
+  },
+  {
+   "trial": 1,
+   "score": 1.0,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "prompt_tokens": 63715,
+   "latency_s": 23.4,
+   "depths": [
+    0.814,
+    0.139,
+    0.234,
+    0.622
+   ],
+   "needles": [
+    [
+     "QUASAR",
+     "195119"
+    ],
+    [
+     "OBSIDIAN",
+     "677814"
+    ],
+    [
+     "BASALT",
+     "545140"
+    ],
+    [
+     "MERIDIAN",
+     "161981"
+    ]
+   ],
+   "reply": "```json\n{\n  \"QUASAR\": \"195119\",\n  \"OBSIDIAN\": \"677814\",\n  \"BASALT\": \"545140\",\n  \"MERIDIAN\": \"161981\"\n}\n```",
+   "error": null
+  }
+ ]
+}

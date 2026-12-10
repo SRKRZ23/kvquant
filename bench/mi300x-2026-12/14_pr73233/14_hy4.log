@@ -1,0 +1,95 @@
+VZ_ETA [14 kill] approx ~1 min (does PR #73233 apply to this nightly)
+vllm 0.35.0rc1.dev597+g2ef14f90f
+vllm/models/hy_v4_flash/amd/attention.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/attention.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 2: applies
+APPLY_OK
+VZ_VERDICT [14_hy4_gfx942_pr73233] kill: PR #73233 vllm/ diff applies to this nightly -> GO
+VZ_ETA [14 run] approx ~30-45 min (2 pytest passes + 3 dummy-weight startups of a 2-layer Hy4-flash)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+# layers 42 -> 2; sliced: ['indexer_types', 'layer_types', 'mlp_layer_types', 'swa_pattern']; first layer_types: ['deepseek_sparse_attention', 'deepseek_sparse_attention']
+{"text_config": {"num_hidden_layers": 2, "indexer_types": ["full", "full"], "layer_types": ["deepseek_sparse_attention", "deepseek_sparse_attention"], "mlp_layer_types": ["dense", "sparse"], "swa_pattern": [0, 0]}}
+== A. pytest BEFORE
+[14] pytest before rc=1: <sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+== B. serve BEFORE
+[serve] 14_before  model=tencent/Hy4-flash  args: --load-format dummy --enforce-eager --trust-remote-code --language-model-only --hf-overrides "$(cat /shared-docker/65-amd-droplet-battery/results/14_over.json)"
+[14] before server exited (--language-model-only)
+B_RC=1
+== C. apply PR
+vllm/models/hy_v4_flash/amd/attention.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/attention.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/attention.py: PATCHED
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py: PATCHED
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py: PATCHED
+APPLY_OK
+== D. pytest AFTER
+[14] pytest after rc=1: <sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+== E. serve AFTER
+[serve] 14_after  model=tencent/Hy4-flash  args: --load-format dummy --enforce-eager --trust-remote-code --language-model-only --hf-overrides "$(cat /shared-docker/65-amd-droplet-battery/results/14_over.json)"
+[14] after server exited (--language-model-only)
+PROBE_NOT_RUN (server did not come up)
+== F. fp8_ds_mla AFTER
+[serve] 14_fp8dsmla  model=tencent/Hy4-flash  args: --load-format dummy --enforce-eager --trust-remote-code --language-model-only --hf-overrides "$(cat /shared-docker/65-amd-droplet-battery/results/14_over.json)" --kv-cache-dtype fp8_ds_mla
+[14] fp8dsmla server exited (--language-model-only)
+F_RC=1
+== restore
+restored vllm/models/hy_v4_flash/amd/attention.py
+restored vllm/models/hy_v4_flash/amd/compressed_indexer.py
+restored vllm/models/hy_v4_flash/amd/indexpool_ops.py
+## 14: PR #73233 on one MI300X (gfx942), vllm 0.35.0rc1.dev597+g2ef14f90f
+
+Checked on 1x MI300X (gfx942), `vllm/vllm-openai-rocm:nightly` (vllm 0.35.0rc1.dev597+g2ef14f90f), with this PR's `vllm/` diff applied to the installed package. The full model needs 8x MI300X, so the server check uses `--load-format dummy` and the first 2 layers (`--hf-overrides`), both `deepseek_sparse_attention` (HYV4FlashAttention). No accuracy claim from dummy weights.
+
+| check | before this PR | with this PR |
+|---|---|---|
+| new/changed tests on gfx942 | 37 failed, 51 passed, 20 skipped, 11 warnings, 15 errors in 32.37s | 1 failed, 87 passed, 20 skipped, 3 warnings, 15 errors in 12.84s |
+| server startup (`--kv-cache-dtype auto`) | RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {} | RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {} |
+| `--kv-cache-dtype fp8_ds_mla` | (not run) | RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {} |
+
+Failures with this PR:
+
+```
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_engram_fused_update - ...
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-0]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-1]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-37]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[bf16-0]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[bf16-1]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[bf16-37]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-uva-0]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-uva-1]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-uva-37]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h16-1d]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h16-mrope-chunked]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h4-mrope]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h4-1d-chunked]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_cuda_graph_replay
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_without_tokens_returns_dead_rows
+```
+
+Failures before this PR (52):
+
+```
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_engram_fused_update - ...
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-0]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-1]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-37]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-1024]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-0]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-1]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-37]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-1024]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-0]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-1]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-37]
+```
+
+Not covered: full-model accuracy (needs 8x MI300X), MI325X, per-layer KV caches above 4 GiB (ROCm/aiter#6277).
+VZ_VERDICT [14_hy4_gfx942_pr73233] run: patched server did not serve cleanly; see 14_summary.md (still a useful PR comment)

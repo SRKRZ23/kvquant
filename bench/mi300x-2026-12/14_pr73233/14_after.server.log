@@ -1,0 +1,523 @@
+(APIServer pid=2154) INFO 12-10 05:12:02 [startup.py:38] 
+(APIServer pid=2154) INFO 12-10 05:12:02 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=2154) INFO 12-10 05:12:02 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.35.0rc1.dev597+g2ef14f90f
+(APIServer pid=2154) INFO 12-10 05:12:02 [startup.py:38]   █▄█▀ █     █     █     █  model   tencent/Hy4-flash
+(APIServer pid=2154) INFO 12-10 05:12:02 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=2154) INFO 12-10 05:12:02 [startup.py:38] 
+(APIServer pid=2154) INFO 12-10 05:12:02 [startup.py:96] non-default args: {'model_tag': 'tencent/Hy4-flash', 'port': 8001, 'model': 'tencent/Hy4-flash', 'trust_remote_code': True, 'max_model_len': 8192, 'enforce_eager': True, 'hf_overrides': {'text_config': {'num_hidden_layers': 2, 'indexer_types': ['full', 'full'], 'layer_types': ['deepseek_sparse_attention', 'deepseek_sparse_attention'], 'mlp_layer_types': ['dense', 'sparse'], 'swa_pattern': [0, 0]}}, 'load_format': 'dummy', 'language_model_only': True}
+(APIServer pid=2154) INFO 12-10 05:12:09 [model.py:785] Resolved architecture: HYV4FlashVLForConditionalGeneration
+(APIServer pid=2154) INFO 12-10 05:12:09 [model.py:2455] Using max model len 8192
+Fetching 42 files:   0%|          | 0/42 [00:00<?, ?it/s]Fetching 42 files: 100%|██████████| 42/42 [00:00<00:00, 3202.22it/s]
+(APIServer pid=2154) INFO 12-10 05:12:10 [model.py:1045] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(APIServer pid=2154) INFO 12-10 05:12:10 [model.py:1102] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=2154) INFO 12-10 05:12:10 [scheduler.py:421] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(APIServer pid=2154) INFO 12-10 05:12:10 [vllm.py:1674] Resolved Engram configuration: EngramConfig(cpu_offload=True, disk_offload=False, embedding_across_dp=False, dp_shared_memory=False, use_thp=False, peer_group_size=0, peer_group_transport='nvlink', peer_group_fetch='sync', peer_group_rdma_inflight=8, peer_group_thp_dir=None, peer_group_store=None)
+(APIServer pid=2154) WARNING 12-10 05:12:10 [vllm.py:1990] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(APIServer pid=2154) WARNING 12-10 05:12:10 [vllm.py:2014] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=2154) INFO 12-10 05:12:10 [kernel.py:706] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+(APIServer pid=2154) INFO 12-10 05:12:10 [vllm.py:2203] Cudagraph is disabled under eager mode
+(APIServer pid=2154) INFO 12-10 05:12:10 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=2154) INFO 12-10 05:12:11 [numa_utils.py:576] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=2295) INFO 12-10 05:12:17 [core.py:162] Initializing a V1 LLM engine (v0.35.0rc1.dev597+g2ef14f90f) with config: model='tencent/Hy4-flash', speculative_config=None, tokenizer='tencent/Hy4-flash', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=dummy, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None, object_key_prefix=None, object_store='mooncake', object_store_extra_config={}), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=tencent/Hy4-flash, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+sparse_attn_indexer', '+rms_norm_gated', 'all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_mla_dual_rms_norm': False, 'fuse_rope_kvcache': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, deepep_v2_do_expand=False, deepep_v2_do_cpu_sync=False, monokernel=False, amd_kernels=AmdKernelsConfig(enabled=True, disabled_routes=[], indexer_max_ctx=0, prefill_warmup=True), moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=2295) INFO 12-10 05:12:17 [parallel_state.py:1977] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_a97556aaf39c4393837f961fc519b97b backend=nccl
+(EngineCore pid=2295) INFO 12-10 05:12:17 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+W1210 05:12:18.029090    2295 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 885050480 (priority and CU-mask from the descriptor are not preserved)
+(EngineCore pid=2295) INFO 12-10 05:12:20 [model_runner.py:424] Loading model from scratch...
+(EngineCore pid=2295) INFO 12-10 05:12:20 [model.py:1102] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(EngineCore pid=2295) WARNING 12-10 05:12:20 [aiter_mla_sparse.py:40] HYV4 on ROCm should run with VLLM_ROCM_USE_AITER=1 and VLLM_ROCM_USE_AITER_TRITON_SPARSE_MLA=1 (gfx950): AITER's default sparse MLA decode kernel reads the wrong KV rows once a layer's KV cache exceeds 4 GiB (ROCm/aiter#6277).
+(EngineCore pid=2295) INFO 12-10 05:12:20 [attention.py:667] HYV4 learnable sink enabled: forcing sparse MQA for prefill too, as the dense MLA prefill backends cannot apply sinks.
+(EngineCore pid=2295) WARNING 12-10 05:12:20 [mla_attention.py:707] Sparse MLA layer has no dense-MHA prefill path; using the top-k MQA path only.
+(EngineCore pid=2295) INFO 12-10 05:12:30 [engram.py:236] Flash Engram TP table: 164994380 rows x 96, dtype=torch.bfloat16, cpu_offload=True
+(EngineCore pid=2295) WARNING 12-10 05:12:30 [compilation.py:1539] Op 'sparse_attn_indexer' not present in model, enabling with '+sparse_attn_indexer' has no effect
+(EngineCore pid=2295) WARNING 12-10 05:12:30 [compilation.py:1539] Op 'rms_norm_gated' not present in model, enabling with '+rms_norm_gated' has no effect
+(EngineCore pid=2295) INFO 12-10 05:12:30 [base_loader.py:149] Initializing model took 10.316199 seconds
+(EngineCore pid=2295) INFO 12-10 05:13:26 [base.py:396] Using MoEPrepareAndFinalizeNoDPEPModular
+(EngineCore pid=2295) INFO 12-10 05:13:26 [utils.py:411] Backends selected for HYV4FlashVLForConditionalGeneration (tencent/Hy4-flash):
+(EngineCore pid=2295) INFO 12-10 05:13:26 [utils.py:411]   layer     | count | backend                   | modules
+(EngineCore pid=2295) INFO 12-10 05:13:26 [utils.py:411]   attention |     2 | HYV4_FLASH_INDEXPOOL      | language_model.model.layers.[0-1].self_attn.indexer.k_cache
+(EngineCore pid=2295) INFO 12-10 05:13:26 [utils.py:411]   attention |     2 | HYV4_FLASH_INDEXPOOL_TAIL | language_model.model.layers.[0-1].self_attn.indexer.tail_cache
+(EngineCore pid=2295) INFO 12-10 05:13:26 [utils.py:411]   attention |     2 | ROCM_AITER_MLA_SPARSE     | language_model.model.layers.[0-1].self_attn.mla_attn
+(EngineCore pid=2295) INFO 12-10 05:13:26 [utils.py:411]   linear    |    26 | unquantized [w=bfloat16]  | language_model.model.embed_tokens, language_model.model.layers.[0-1].self_attn.{q_a_proj,kv_a_proj_with_mqa,q_b_proj,kv_b_proj,linear_gate,o_proj}, language_model.model.layers.[0-1].self_attn.indexer.{query_projection,head_weight_projection,token_key_projection}, language_model.model.layers.[0].mlp.{gate_up_proj,down_proj}, language_model.model.layers.[1].mlp.shared_experts.{gate_up_proj,down_proj}, language_model.model.layers.[1].mlp.{routed_expert_down_proj,routed_expert_up_proj}, language_model.lm_head
+(EngineCore pid=2295) INFO 12-10 05:13:26 [utils.py:411]   linear    |     6 | unquantized [w=float32]   | language_model.model.layers.[0-1].hc_attn_layer.hc_pre.hc_fn, language_model.model.layers.[0-1].hc_mlp_layer.hc_pre.hc_fn, language_model.model.layers.[1].mlp.gate, language_model.model.hc_head.hc_head_fn
+(EngineCore pid=2295) INFO 12-10 05:13:26 [utils.py:411]   moe       |     1 | TritonExperts             | language_model.model.layers.[1].mlp.experts.routed_experts
+(EngineCore pid=2295) INFO 12-10 05:13:26 [model_runner.py:464] Model loading took 10.25 GiB memory and 66.333115 seconds
+(EngineCore pid=2295) INFO 12-10 05:13:26 [torch_utils.py:302] Reducing Torch threads from 20 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=2295) INFO 12-10 05:13:26 [interface.py:823] Setting kv cache block size to 256 for HYV4_FLASH_INDEXPOOL/HYV4_FLASH_INDEXPOOL_TAIL/ROCM_AITER_MLA_SPARSE backend(s).
+(EngineCore pid=2295) INFO 12-10 05:13:26 [utils.py:496] Using BLHNC KV cache layout.
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834] EngineCore failed to start.
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834] Traceback (most recent call last):
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core.py", line 1805, in run_engine_core
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/tracing/otel.py", line 172, in sync_wrapper
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return func(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core.py", line 1468, in __init__
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     super().__init__(
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ~~~~~~~~~~~~~~~~^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         vllm_config,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ...<3 lines>...
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         internal_dp_balancing,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     )
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core.py", line 187, in __init__
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/tracing/otel.py", line 172, in sync_wrapper
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return func(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core.py", line 348, in _initialize_kv_caches
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/executor/abstract.py", line 196, in determine_available_memory
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self.collective_rpc("determine_available_memory")
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/executor/uniproc_executor.py", line 100, in collective_rpc
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/serial_utils.py", line 508, in run_method
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return func(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return func(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu_worker.py", line 776, in determine_available_memory
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     self.model_runner.profile_run(randomize_inputs=self.randomize_dummy_inputs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return func(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 1112, in profile_run
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     hidden_states, sample_hidden_states = self._dummy_run(
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]                                           ~~~~~~~~~~~~~~~^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         self.max_num_tokens,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ...<2 lines>...
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         randomize_inputs=randomize_inputs,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     )
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return func(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/eplb_utils.py", line 58, in wrapper
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     result = fn(self, *args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 987, in _dummy_run
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     self.execute_model(
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ~~~~~~~~~~~~~~~~~~^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         dummy_scheduler_output,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ...<6 lines>...
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         randomize_inputs=randomize_inputs,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     )
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return func(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 2226, in execute_model
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     model_output = self.model(**model_inputs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return forward_call(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/common/vl_model.py", line 123, in forward
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self.language_model(
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~~~~~^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         input_ids,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ...<3 lines>...
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         lookback_token_ids=lookback_token_ids,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     )
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return forward_call(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/common/model.py", line 246, in forward
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self.model(
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         input_ids,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ...<3 lines>...
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         lookback_token_ids,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     )
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return forward_call(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/model.py", line 123, in forward
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     hidden, _ = layer(positions, hidden, None)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return forward_call(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4/amd/model.py", line 187, in forward
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self._forward_ihc(positions, hidden_states)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4/amd/model.py", line 228, in _forward_ihc
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     attention_output = self.self_attn(
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         positions=positions,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         hidden_states=hidden_states,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     )
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return forward_call(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py", line 215, in forward
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     q_pe, k_pe = self.rotary_emb(
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]                  ~~~~~~~~~~~~~~~^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         positions,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         q[..., self.qk_nope_head_dim :].reshape(q.shape[0], -1),
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         k_pe,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     )
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return forward_call(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/custom_op.py", line 134, in forward
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self._forward_method(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/rotary_embedding/base.py", line 298, in forward_hip
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self.forward_cuda(positions, query, key)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/rotary_embedding/base.py", line 277, in forward_cuda
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     query_out, key_out = ir.ops.rotary_embedding.maybe_inplace(
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         positions,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ...<4 lines>...
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         self.is_neox_style,
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     )
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/ir/op.py", line 535, in __call__
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self._inner_call(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/ir/op.py", line 542, in _inner_call
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return impl.impl_fn(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/kernels/vllm_c.py", line 141, in rotary_embedding
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ops.rotary_embedding(positions, query, key, head_size, cos_sin_cache, is_neox)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/vllm/_custom_ops.py", line 181, in rotary_embedding
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     torch.ops._C.rotary_embedding(
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         positions, query, key, head_size, cos_sin_cache, is_neox
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     )
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     ^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]   File "/usr/local/lib/python3.14/dist-packages/torch/_ops.py", line 1350, in __call__
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]     return self._op(*args, **kwargs)
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834]            ~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=2295) ERROR 12-10 05:13:28 [core.py:1834] RuntimeError: rotary_embedding, /app/vllm/build/temp.linux-x86_64-cpython-314/csrc/pos_encoding_kernels.hip:141, query, key and positions must have the same batch_size and seq_len
+Process EngineCore:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core.py", line 1838, in run_engine_core
+    raise e
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core.py", line 1805, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tracing/otel.py", line 172, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core.py", line 1468, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        vllm_config,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        internal_dp_balancing,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core.py", line 187, in __init__
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tracing/otel.py", line 172, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core.py", line 348, in _initialize_kv_caches
+    available_gpu_memory = self.model_executor.determine_available_memory()
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/executor/abstract.py", line 196, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/executor/uniproc_executor.py", line 100, in collective_rpc
+    result = run_method(self.driver_worker, method, args, kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/serial_utils.py", line 508, in run_method
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu_worker.py", line 776, in determine_available_memory
+    self.model_runner.profile_run(randomize_inputs=self.randomize_dummy_inputs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 1112, in profile_run
+    hidden_states, sample_hidden_states = self._dummy_run(
+                                          ~~~~~~~~~~~~~~~^
+        self.max_num_tokens,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        randomize_inputs=randomize_inputs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/eplb_utils.py", line 58, in wrapper
+    result = fn(self, *args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 987, in _dummy_run
+    self.execute_model(
+    ~~~~~~~~~~~~~~~~~~^
+        dummy_scheduler_output,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        randomize_inputs=randomize_inputs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/model_runner.py", line 2226, in execute_model
+    model_output = self.model(**model_inputs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/common/vl_model.py", line 123, in forward
+    return self.language_model(
+           ~~~~~~~~~~~~~~~~~~~^
+        input_ids,
+        ^^^^^^^^^^
+    ...<3 lines>...
+        lookback_token_ids=lookback_token_ids,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/common/model.py", line 246, in forward
+    return self.model(
+           ~~~~~~~~~~^
+        input_ids,
+        ^^^^^^^^^^
+    ...<3 lines>...
+        lookback_token_ids,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/model.py", line 123, in forward
+    hidden, _ = layer(positions, hidden, None)
+                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4/amd/model.py", line 187, in forward
+    return self._forward_ihc(positions, hidden_states)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4/amd/model.py", line 228, in _forward_ihc
+    attention_output = self.self_attn(
+        positions=positions,
+        hidden_states=hidden_states,
+    )
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py", line 215, in forward
+    q_pe, k_pe = self.rotary_emb(
+                 ~~~~~~~~~~~~~~~^
+        positions,
+        ^^^^^^^^^^
+        q[..., self.qk_nope_head_dim :].reshape(q.shape[0], -1),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        k_pe,
+        ^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/custom_op.py", line 134, in forward
+    return self._forward_method(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/rotary_embedding/base.py", line 298, in forward_hip
+    return self.forward_cuda(positions, query, key)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/rotary_embedding/base.py", line 277, in forward_cuda
+    query_out, key_out = ir.ops.rotary_embedding.maybe_inplace(
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        positions,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        self.is_neox_style,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/ir/op.py", line 535, in __call__
+    return self._inner_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/ir/op.py", line 542, in _inner_call
+    return impl.impl_fn(*args, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/kernels/vllm_c.py", line 141, in rotary_embedding
+    ops.rotary_embedding(positions, query, key, head_size, cos_sin_cache, is_neox)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/_custom_ops.py", line 181, in rotary_embedding
+    torch.ops._C.rotary_embedding(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        positions, query, key, head_size, cos_sin_cache, is_neox
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+RuntimeError: rotary_embedding, /app/vllm/build/temp.linux-x86_64-cpython-314/csrc/pos_encoding_kernels.hip:141, query, key and positions must have the same batch_size and seq_len
+(APIServer pid=2154) INFO 12-10 05:13:30 [utils.py:744] [shutdown] Process manager: send sigterm to process EngineCore
+Traceback (most recent call last):
+  File "/usr/local/bin/vllm", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/cli/main.py", line 117, in main
+    args.dispatch_function(args)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/cli/serve.py", line 157, in cmd
+    uvloop.run(run_server(args))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/uvloop/__init__.py", line 96, in run
+    return __asyncio.run(
+           ~~~~~~~~~~~~~^
+        wrapper(),
+        ^^^^^^^^^^
+    ...<2 lines>...
+        **run_kwargs
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+  File "/usr/local/lib/python3.14/dist-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+           ^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 176, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 190, in run_server_worker
+    async with build_async_engine_client(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        args,
+        ^^^^^
+        client_config=client_config,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_client:
+    ^
+  File "/usr/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 60, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        engine_args,
+        ^^^^^^^^^^^^
+        usage_context=usage_context,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        client_config=client_config,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine:
+    ^
+  File "/usr/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 94, in build_async_engine_client_from_engine_args
+    async_llm = AsyncLLM.from_vllm_config(
+        vllm_config=vllm_config,
+    ...<6 lines>...
+        client_index=client_index,
+    )
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/async_llm.py", line 284, in from_vllm_config
+    return cls(
+        vllm_config=vllm_config,
+    ...<9 lines>...
+        client_index=client_index,
+    )
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/async_llm.py", line 208, in __init__
+    self.engine_core = EngineCoreClient.make_async_mp_client(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        vllm_config=vllm_config,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        renderer=renderer,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tracing/otel.py", line 172, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core_client.py", line 185, in make_async_mp_client
+    return AsyncMPClient(
+        *client_args,
+        renderer=renderer,
+    )
+  File "/usr/local/lib/python3.14/dist-packages/vllm/tracing/otel.py", line 172, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core_client.py", line 1220, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        asyncio_mode=True,
+        ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        renderer=renderer,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/core_client.py", line 743, in __init__
+    with launch_core_engines(
+         ~~~~~~~~~~~~~~~~~~~^
+        vllm_config, executor_class, collect_stats, addresses
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_launch:
+    ^
+  File "/usr/lib/python3.14/contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/utils.py", line 1427, in launch_core_engines
+    wait_for_engine_startup(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/v1/engine/utils.py", line 1511, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<8 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

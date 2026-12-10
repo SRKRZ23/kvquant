@@ -1,0 +1,1 @@
+{"text_config": {"num_hidden_layers": 2, "indexer_types": ["full", "full"], "layer_types": ["deepseek_sparse_attention", "deepseek_sparse_attention"], "mlp_layer_types": ["dense", "sparse"], "swa_pattern": [0, 0]}}

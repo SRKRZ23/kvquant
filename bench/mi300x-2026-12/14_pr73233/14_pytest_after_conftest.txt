@@ -1,0 +1,475 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+ssssssssF.................E.E.E.E.E.E.E.E.E............................. [ 51%]
+..........................................EEEEEEEEEEEEssssssssssss       [100%]
+==================================== ERRORS ====================================
+_______ ERROR at teardown of test_engram_layer_matches_reference[fp8-0] ________
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpn3gsp73i'
+
+tests/conftest.py:36: FileNotFoundError
+_______ ERROR at teardown of test_engram_layer_matches_reference[fp8-1] ________
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmptbtpcshr'
+
+tests/conftest.py:36: FileNotFoundError
+_______ ERROR at teardown of test_engram_layer_matches_reference[fp8-37] _______
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp381c_4e7'
+
+tests/conftest.py:36: FileNotFoundError
+_______ ERROR at teardown of test_engram_layer_matches_reference[bf16-0] _______
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp66tju9r5'
+
+tests/conftest.py:36: FileNotFoundError
+_______ ERROR at teardown of test_engram_layer_matches_reference[bf16-1] _______
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp5obti2ei'
+
+tests/conftest.py:36: FileNotFoundError
+______ ERROR at teardown of test_engram_layer_matches_reference[bf16-37] _______
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpg0zvtzt6'
+
+tests/conftest.py:36: FileNotFoundError
+_____ ERROR at teardown of test_engram_layer_matches_reference[fp8-uva-0] ______
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpn7xatfzj'
+
+tests/conftest.py:36: FileNotFoundError
+_____ ERROR at teardown of test_engram_layer_matches_reference[fp8-uva-1] ______
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpgaw2pvsv'
+
+tests/conftest.py:36: FileNotFoundError
+_____ ERROR at teardown of test_engram_layer_matches_reference[fp8-uva-37] _____
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp3srot_gc'
+
+tests/conftest.py:36: FileNotFoundError
+_____ ERROR at setup of test_compressed_indexer_matches_reference[h16-1d] ______
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 296
+  @requires_rocm_indexpool
+  @pytest.mark.parametrize(
+      "num_heads,three_axis,chunked",
+      [(16, False, False), (16, True, True), (4, True, False), (4, False, True)],
+      ids=["h16-1d", "h16-mrope-chunked", "h4-mrope", "h4-1d-chunked"],
+  )
+  def test_compressed_indexer_matches_reference(
+E       fixture 'default_vllm_config' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, dist_init, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:296
+____ ERROR at teardown of test_compressed_indexer_matches_reference[h16-1d] ____
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmptuz6o4_g'
+
+tests/conftest.py:36: FileNotFoundError
+_ ERROR at setup of test_compressed_indexer_matches_reference[h16-mrope-chunked] _
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 296
+  @requires_rocm_indexpool
+  @pytest.mark.parametrize(
+      "num_heads,three_axis,chunked",
+      [(16, False, False), (16, True, True), (4, True, False), (4, False, True)],
+      ids=["h16-1d", "h16-mrope-chunked", "h4-mrope", "h4-1d-chunked"],
+  )
+  def test_compressed_indexer_matches_reference(
+E       fixture 'default_vllm_config' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, dist_init, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:296
+_ ERROR at teardown of test_compressed_indexer_matches_reference[h16-mrope-chunked] _
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpls0ecpm7'
+
+tests/conftest.py:36: FileNotFoundError
+____ ERROR at setup of test_compressed_indexer_matches_reference[h4-mrope] _____
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 296
+  @requires_rocm_indexpool
+  @pytest.mark.parametrize(
+      "num_heads,three_axis,chunked",
+      [(16, False, False), (16, True, True), (4, True, False), (4, False, True)],
+      ids=["h16-1d", "h16-mrope-chunked", "h4-mrope", "h4-1d-chunked"],
+  )
+  def test_compressed_indexer_matches_reference(
+E       fixture 'default_vllm_config' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, dist_init, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:296
+___ ERROR at teardown of test_compressed_indexer_matches_reference[h4-mrope] ___
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpui9nawy0'
+
+tests/conftest.py:36: FileNotFoundError
+__ ERROR at setup of test_compressed_indexer_matches_reference[h4-1d-chunked] __
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 296
+  @requires_rocm_indexpool
+  @pytest.mark.parametrize(
+      "num_heads,three_axis,chunked",
+      [(16, False, False), (16, True, True), (4, True, False), (4, False, True)],
+      ids=["h16-1d", "h16-mrope-chunked", "h4-mrope", "h4-1d-chunked"],
+  )
+  def test_compressed_indexer_matches_reference(
+E       fixture 'default_vllm_config' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, dist_init, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:296
+_ ERROR at teardown of test_compressed_indexer_matches_reference[h4-1d-chunked] _
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpxfou_rvo'
+
+tests/conftest.py:36: FileNotFoundError
+_________ ERROR at setup of test_compressed_indexer_cuda_graph_replay __________
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 321
+  @requires_rocm_indexpool
+  def test_compressed_indexer_cuda_graph_replay(
+E       fixture 'default_vllm_config' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, dist_init, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:321
+________ ERROR at teardown of test_compressed_indexer_cuda_graph_replay ________
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmprb5eyxy_'
+
+tests/conftest.py:36: FileNotFoundError
+__ ERROR at setup of test_compressed_indexer_without_tokens_returns_dead_rows __
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 365
+  @requires_rocm_indexpool
+  def test_compressed_indexer_without_tokens_returns_dead_rows(
+E       fixture 'default_vllm_config' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, dist_init, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:365
+_ ERROR at teardown of test_compressed_indexer_without_tokens_returns_dead_rows _
+
+    @pytest.fixture
+    def dist_init():
+        fd, temp_file = tempfile.mkstemp()
+        os.close(fd)
+        try:
+            with ensure_current_vllm_config():
+                init_distributed_environment(world_size=1, rank=0, distributed_init_method=f"file://{temp_file}",
+                                             local_rank=0, backend=current_platform.dist_backend)
+                initialize_model_parallel(1, 1)
+                yield
+            cleanup_dist_env_and_memory()
+        finally:
+>           os.unlink(temp_file)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp_npkafr0'
+
+tests/conftest.py:36: FileNotFoundError
+=================================== FAILURES ===================================
+___________________________ test_engram_fused_update ___________________________
+
+    @requires_gpu
+    def test_engram_fused_update():
+        from vllm.models.hy_v4_flash.common.engram_ops import gated_update, lookup_norm
+    
+        tokens, hc, dim, heads, head_dim, cols = 300, 4, 3072, 4, 96, 16
+        eps = torch.finfo(torch.float32).eps
+        hidden = torch.randn(tokens, hc, dim, device="cuda").bfloat16()
+        # This rank owns buckets [vocab_start, vocab_end); others read as zero.
+        vocab_start, vocab_end = 100, 900
+        table = (torch.randn(vocab_end - vocab_start, head_dim, device="cuda") * 50).to(
+            torch.float8_e4m3fn
+        )
+        table_scales = (
+            torch.rand(vocab_end - vocab_start, device="cuda") * 0.02
+        ).bfloat16()
+        hashes = torch.randint(-1, 1000, (tokens, cols), device="cuda", dtype=torch.int32)
+        hashes[-1] = -1
+        local_hashes = hashes[:, 4:8]
+        found = (local_hashes >= vocab_start) & (local_hashes < vocab_end)
+        rows = (local_hashes - vocab_start).clamp(0, vocab_end - vocab_start - 1).long()
+        gamma = (torch.rand(heads, head_dim, device="cuda") + 0.5).bfloat16()
+        weight = (
+            torch.randn((hc + 1) * dim, heads * head_dim, device="cuda") * 0.05
+        ).bfloat16()
+        bias = (torch.randn((hc + 1) * dim, device="cuda") * 0.1).bfloat16()
+        key_norm, query_norm = (
+            (torch.rand(hc, dim, device="cuda") + 0.5).bfloat16() for _ in range(2)
+        )
+        pre_gamma = (torch.rand(dim, device="cuda") + 0.5).bfloat16()
+        hc_scales = (torch.randn(hc, dim, device="cuda") * 0.3).bfloat16()
+    
+        x = (table[rows].float() * table_scales[rows].float()[..., None]).masked_fill(
+            ~found[..., None], 0
+        )
+        x = (x * (x.square().mean(-1, keepdim=True) + eps).rsqrt() * gamma.float()).to(
+            torch.bfloat16
+        )
+        x = x.flatten(1)
+        proj = F.linear(x, weight, bias)
+        keys, value = proj[:, : hc * dim].unflatten(1, (hc, dim)), proj[:, hc * dim :]
+        gate = torch.stack(
+            [
+                (
+                    F.rms_norm(keys[:, c], (dim,), key_norm[c], eps)
+                    * F.rms_norm(hidden[:, c], (dim,), query_norm[c], eps)
+                ).sum(-1)
+                for c in range(hc)
+            ],
+            dim=1,
+        )
+        gate = gate * dim**-0.5
+        gate = (gate.abs().clamp_min(1e-6).sqrt() * gate.sign()).sigmoid()
+        value = value.float()
+        signal = pre_gamma.float() * value * (value.square().mean(-1, True) + eps).rsqrt()
+        update = ((gate.float()[..., None] + hc_scales.float()) * signal[:, None]).to(
+            torch.bfloat16
+        )
+        expected = hidden + update.masked_fill((hashes < 0).all(-1)[:, None, None], 0)
+    
+        fused_x = lookup_norm(
+            table, table_scales, local_hashes, vocab_start, vocab_end, gamma, torch.bfloat16
+        )
+        torch.testing.assert_close(fused_x, x, rtol=0, atol=0)
+        out = gated_update(hidden, proj, hashes, key_norm, query_norm, pre_gamma, hc_scales)
+        torch.testing.assert_close(out[-1], hidden[-1], rtol=0, atol=0)
+>       torch.testing.assert_close(out, expected, rtol=0, atol=0.02)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 1 / 3686400 (0.0%)
+E       Greatest absolute difference: 0.03125 at index (196, 3, 1431) (up to 0.02 allowed)
+E       Greatest relative difference: 0.010498046875 at index (196, 3, 1431) (up to 0 allowed)
+
+tests/kernels/test_hy_v4_flash_kernels.py:325: AssertionError
+----------------------------- Captured stderr call -----------------------------
+W1210 12:12:42.328662   60803 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 699027440 (priority and CU-mask from the descriptor are not preserved)
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/kernels/test_hy_v4_flash_kernels.py::test_ngram_hashes
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/kernels/test_hy_v4_flash_kernels.py::test_ngram_hashes
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-1]
+tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-1]
+tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[bf16-1]
+  /usr/local/lib/python3.14/dist-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_engram_fused_update - ...
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-0]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-1]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-37]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[bf16-0]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[bf16-1]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[bf16-37]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-uva-0]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-uva-1]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-uva-37]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h16-1d]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h16-1d]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h16-mrope-chunked]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h16-mrope-chunked]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h4-mrope]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h4-mrope]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h4-1d-chunked]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h4-1d-chunked]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_cuda_graph_replay
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_cuda_graph_replay
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_without_tokens_returns_dead_rows
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_without_tokens_returns_dead_rows
+1 failed, 96 passed, 20 skipped, 6 warnings, 21 errors in 24.06s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

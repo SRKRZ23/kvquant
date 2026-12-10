@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="2" failures="1">
+  <testsuite name="servecheck" tests="2" failures="1" timestamp="2026-12-10T12:35:30">
+    <testcase classname="servecheck" name="Qwen2.5-7B-Instruct::bf16"/>
+    <testcase classname="servecheck" name="Qwen2.5-7B-Instruct::tq4">
+      <failure message="verdict=FAIL; failures_by_schedule=cont_longer_t16 6, cont_longer_t300 7, cache_longer 8; usable_probes=8">verdict=FAIL; failures_by_schedule=cont_longer_t16 6, cont_longer_t300 7, cache_longer 8; usable_probes=8</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

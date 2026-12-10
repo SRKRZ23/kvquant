@@ -1,0 +1,1358 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+ssssssssF................EEEEEEEEEFFFFFFFFFFFFFFFFFFFFFFFF.............. [ 58%]
+.....................FFFFFFFFFFFFEEEEEEssssssssssss                      [100%]
+==================================== ERRORS ====================================
+_________ ERROR at setup of test_engram_layer_matches_reference[fp8-0] _________
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py, line 671
+  @requires_gpu
+  @pytest.mark.parametrize("num_tokens", [0, 1, 37])
+  @pytest.mark.parametrize(
+      "fp8,cpu_offload",
+      [(True, False), (False, False), (True, True)],
+      ids=["fp8", "bf16", "fp8-uva"],
+  )
+  def test_engram_layer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py:671
+_________ ERROR at setup of test_engram_layer_matches_reference[fp8-1] _________
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py, line 671
+  @requires_gpu
+  @pytest.mark.parametrize("num_tokens", [0, 1, 37])
+  @pytest.mark.parametrize(
+      "fp8,cpu_offload",
+      [(True, False), (False, False), (True, True)],
+      ids=["fp8", "bf16", "fp8-uva"],
+  )
+  def test_engram_layer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py:671
+________ ERROR at setup of test_engram_layer_matches_reference[fp8-37] _________
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py, line 671
+  @requires_gpu
+  @pytest.mark.parametrize("num_tokens", [0, 1, 37])
+  @pytest.mark.parametrize(
+      "fp8,cpu_offload",
+      [(True, False), (False, False), (True, True)],
+      ids=["fp8", "bf16", "fp8-uva"],
+  )
+  def test_engram_layer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py:671
+________ ERROR at setup of test_engram_layer_matches_reference[bf16-0] _________
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py, line 671
+  @requires_gpu
+  @pytest.mark.parametrize("num_tokens", [0, 1, 37])
+  @pytest.mark.parametrize(
+      "fp8,cpu_offload",
+      [(True, False), (False, False), (True, True)],
+      ids=["fp8", "bf16", "fp8-uva"],
+  )
+  def test_engram_layer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py:671
+________ ERROR at setup of test_engram_layer_matches_reference[bf16-1] _________
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py, line 671
+  @requires_gpu
+  @pytest.mark.parametrize("num_tokens", [0, 1, 37])
+  @pytest.mark.parametrize(
+      "fp8,cpu_offload",
+      [(True, False), (False, False), (True, True)],
+      ids=["fp8", "bf16", "fp8-uva"],
+  )
+  def test_engram_layer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py:671
+________ ERROR at setup of test_engram_layer_matches_reference[bf16-37] ________
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py, line 671
+  @requires_gpu
+  @pytest.mark.parametrize("num_tokens", [0, 1, 37])
+  @pytest.mark.parametrize(
+      "fp8,cpu_offload",
+      [(True, False), (False, False), (True, True)],
+      ids=["fp8", "bf16", "fp8-uva"],
+  )
+  def test_engram_layer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py:671
+_______ ERROR at setup of test_engram_layer_matches_reference[fp8-uva-0] _______
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py, line 671
+  @requires_gpu
+  @pytest.mark.parametrize("num_tokens", [0, 1, 37])
+  @pytest.mark.parametrize(
+      "fp8,cpu_offload",
+      [(True, False), (False, False), (True, True)],
+      ids=["fp8", "bf16", "fp8-uva"],
+  )
+  def test_engram_layer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py:671
+_______ ERROR at setup of test_engram_layer_matches_reference[fp8-uva-1] _______
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py, line 671
+  @requires_gpu
+  @pytest.mark.parametrize("num_tokens", [0, 1, 37])
+  @pytest.mark.parametrize(
+      "fp8,cpu_offload",
+      [(True, False), (False, False), (True, True)],
+      ids=["fp8", "bf16", "fp8-uva"],
+  )
+  def test_engram_layer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py:671
+______ ERROR at setup of test_engram_layer_matches_reference[fp8-uva-37] _______
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py, line 671
+  @requires_gpu
+  @pytest.mark.parametrize("num_tokens", [0, 1, 37])
+  @pytest.mark.parametrize(
+      "fp8,cpu_offload",
+      [(True, False), (False, False), (True, True)],
+      ids=["fp8", "bf16", "fp8-uva"],
+  )
+  def test_engram_layer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/kernels/test_hy_v4_flash_kernels.py:671
+_____ ERROR at setup of test_compressed_indexer_matches_reference[h16-1d] ______
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 296
+  @requires_rocm_indexpool
+  @pytest.mark.parametrize(
+      "num_heads,three_axis,chunked",
+      [(16, False, False), (16, True, True), (4, True, False), (4, False, True)],
+      ids=["h16-1d", "h16-mrope-chunked", "h4-mrope", "h4-1d-chunked"],
+  )
+  def test_compressed_indexer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:296
+_ ERROR at setup of test_compressed_indexer_matches_reference[h16-mrope-chunked] _
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 296
+  @requires_rocm_indexpool
+  @pytest.mark.parametrize(
+      "num_heads,three_axis,chunked",
+      [(16, False, False), (16, True, True), (4, True, False), (4, False, True)],
+      ids=["h16-1d", "h16-mrope-chunked", "h4-mrope", "h4-1d-chunked"],
+  )
+  def test_compressed_indexer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:296
+____ ERROR at setup of test_compressed_indexer_matches_reference[h4-mrope] _____
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 296
+  @requires_rocm_indexpool
+  @pytest.mark.parametrize(
+      "num_heads,three_axis,chunked",
+      [(16, False, False), (16, True, True), (4, True, False), (4, False, True)],
+      ids=["h16-1d", "h16-mrope-chunked", "h4-mrope", "h4-1d-chunked"],
+  )
+  def test_compressed_indexer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:296
+__ ERROR at setup of test_compressed_indexer_matches_reference[h4-1d-chunked] __
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 296
+  @requires_rocm_indexpool
+  @pytest.mark.parametrize(
+      "num_heads,three_axis,chunked",
+      [(16, False, False), (16, True, True), (4, True, False), (4, False, True)],
+      ids=["h16-1d", "h16-mrope-chunked", "h4-mrope", "h4-1d-chunked"],
+  )
+  def test_compressed_indexer_matches_reference(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:296
+_________ ERROR at setup of test_compressed_indexer_cuda_graph_replay __________
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 321
+  @requires_rocm_indexpool
+  def test_compressed_indexer_cuda_graph_replay(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:321
+__ ERROR at setup of test_compressed_indexer_without_tokens_returns_dead_rows __
+file /shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py, line 365
+  @requires_rocm_indexpool
+  def test_compressed_indexer_without_tokens_returns_dead_rows(
+E       fixture 'dist_init' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _seed, _session_scoped_runner, aiter_env, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, moe_vllm_config, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/shared-docker/65-amd-droplet-battery/14_hy4_gfx942_pr73233/tests_pr/tests/models/hy_v4_flash/test_rocm_modules.py:365
+=================================== FAILURES ===================================
+___________________________ test_engram_fused_update ___________________________
+
+    @requires_gpu
+    def test_engram_fused_update():
+        from vllm.models.hy_v4_flash.common.engram_ops import gated_update, lookup_norm
+    
+        tokens, hc, dim, heads, head_dim, cols = 300, 4, 3072, 4, 96, 16
+        eps = torch.finfo(torch.float32).eps
+        hidden = torch.randn(tokens, hc, dim, device="cuda").bfloat16()
+        # This rank owns buckets [vocab_start, vocab_end); others read as zero.
+        vocab_start, vocab_end = 100, 900
+        table = (torch.randn(vocab_end - vocab_start, head_dim, device="cuda") * 50).to(
+            torch.float8_e4m3fn
+        )
+        table_scales = (
+            torch.rand(vocab_end - vocab_start, device="cuda") * 0.02
+        ).bfloat16()
+        hashes = torch.randint(-1, 1000, (tokens, cols), device="cuda", dtype=torch.int32)
+        hashes[-1] = -1
+        local_hashes = hashes[:, 4:8]
+        found = (local_hashes >= vocab_start) & (local_hashes < vocab_end)
+        rows = (local_hashes - vocab_start).clamp(0, vocab_end - vocab_start - 1).long()
+        gamma = (torch.rand(heads, head_dim, device="cuda") + 0.5).bfloat16()
+        weight = (
+            torch.randn((hc + 1) * dim, heads * head_dim, device="cuda") * 0.05
+        ).bfloat16()
+        bias = (torch.randn((hc + 1) * dim, device="cuda") * 0.1).bfloat16()
+        key_norm, query_norm = (
+            (torch.rand(hc, dim, device="cuda") + 0.5).bfloat16() for _ in range(2)
+        )
+        pre_gamma = (torch.rand(dim, device="cuda") + 0.5).bfloat16()
+        hc_scales = (torch.randn(hc, dim, device="cuda") * 0.3).bfloat16()
+    
+        x = (table[rows].float() * table_scales[rows].float()[..., None]).masked_fill(
+            ~found[..., None], 0
+        )
+        x = (x * (x.square().mean(-1, keepdim=True) + eps).rsqrt() * gamma.float()).to(
+            torch.bfloat16
+        )
+        x = x.flatten(1)
+        proj = F.linear(x, weight, bias)
+        keys, value = proj[:, : hc * dim].unflatten(1, (hc, dim)), proj[:, hc * dim :]
+        gate = torch.stack(
+            [
+                (
+                    F.rms_norm(keys[:, c], (dim,), key_norm[c], eps)
+                    * F.rms_norm(hidden[:, c], (dim,), query_norm[c], eps)
+                ).sum(-1)
+                for c in range(hc)
+            ],
+            dim=1,
+        )
+        gate = gate * dim**-0.5
+        gate = (gate.abs().clamp_min(1e-6).sqrt() * gate.sign()).sigmoid()
+        value = value.float()
+        signal = pre_gamma.float() * value * (value.square().mean(-1, True) + eps).rsqrt()
+        update = ((gate.float()[..., None] + hc_scales.float()) * signal[:, None]).to(
+            torch.bfloat16
+        )
+        expected = hidden + update.masked_fill((hashes < 0).all(-1)[:, None, None], 0)
+    
+        fused_x = lookup_norm(
+            table, table_scales, local_hashes, vocab_start, vocab_end, gamma, torch.bfloat16
+        )
+        torch.testing.assert_close(fused_x, x, rtol=0, atol=0)
+        out = gated_update(hidden, proj, hashes, key_norm, query_norm, pre_gamma, hc_scales)
+        torch.testing.assert_close(out[-1], hidden[-1], rtol=0, atol=0)
+>       torch.testing.assert_close(out, expected, rtol=0, atol=0.02)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 1 / 3686400 (0.0%)
+E       Greatest absolute difference: 0.03125 at index (196, 3, 1431) (up to 0.02 allowed)
+E       Greatest relative difference: 0.010498046875 at index (196, 3, 1431) (up to 0 allowed)
+
+tests/kernels/test_hy_v4_flash_kernels.py:325: AssertionError
+----------------------------- Captured stderr call -----------------------------
+W1210 05:10:32.180780    1270 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 188092656 (priority and CU-mask from the descriptor are not preserved)
+________ test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-0] ________
+
+rows = 0, strided = False, fp8_dtype = None
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+________ test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-1] ________
+
+rows = 1, strided = False, fp8_dtype = None
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+_______ test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-37] ________
+
+rows = 37, strided = False, fp8_dtype = None
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+______ test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-1024] _______
+
+rows = 1024, strided = False, fp8_dtype = None
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+____ test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-0] ____
+
+rows = 0, strided = True, fp8_dtype = None
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+____ test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-1] ____
+
+rows = 1, strided = True, fp8_dtype = None
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+___ test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-37] ____
+
+rows = 37, strided = True, fp8_dtype = None
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+__ test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-1024] ___
+
+rows = 1024, strided = True, fp8_dtype = None
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+_________ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-0] _________
+
+rows = 0, strided = False, fp8_dtype = torch.float8_e4m3fn
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+_________ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-1] _________
+
+rows = 1, strided = False, fp8_dtype = torch.float8_e4m3fn
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+________ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-37] _________
+
+rows = 37, strided = False, fp8_dtype = torch.float8_e4m3fn
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+_______ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-1024] ________
+
+rows = 1024, strided = False, fp8_dtype = torch.float8_e4m3fn
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+_____ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-strided_fp32-0] _____
+
+rows = 0, strided = True, fp8_dtype = torch.float8_e4m3fn
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+_____ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-strided_fp32-1] _____
+
+rows = 1, strided = True, fp8_dtype = torch.float8_e4m3fn
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+____ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-strided_fp32-37] _____
+
+rows = 37, strided = True, fp8_dtype = torch.float8_e4m3fn
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+___ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-strided_fp32-1024] ____
+
+rows = 1024, strided = True, fp8_dtype = torch.float8_e4m3fn
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+________ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-bf16-0] ________
+
+rows = 0, strided = False, fp8_dtype = torch.float8_e4m3fnuz
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+________ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-bf16-1] ________
+
+rows = 1, strided = False, fp8_dtype = torch.float8_e4m3fnuz
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+_______ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-bf16-37] ________
+
+rows = 37, strided = False, fp8_dtype = torch.float8_e4m3fnuz
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+______ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-bf16-1024] _______
+
+rows = 1024, strided = False, fp8_dtype = torch.float8_e4m3fnuz
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+____ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-strided_fp32-0] ____
+
+rows = 0, strided = True, fp8_dtype = torch.float8_e4m3fnuz
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+____ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-strided_fp32-1] ____
+
+rows = 1, strided = True, fp8_dtype = torch.float8_e4m3fnuz
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+___ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-strided_fp32-37] ____
+
+rows = 37, strided = True, fp8_dtype = torch.float8_e4m3fnuz
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+__ test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-strided_fp32-1024] ___
+
+rows = 1024, strided = True, fp8_dtype = torch.float8_e4m3fnuz
+
+    @requires_rocm
+    @pytest.mark.parametrize("rows", [0, 1, 37, 1024])
+    @pytest.mark.parametrize("strided", [False, True], ids=["bf16", "strided_fp32"])
+    @pytest.mark.parametrize(
+        "fp8_dtype",
+        [None, torch.float8_e4m3fn, torch.float8_e4m3fnuz],
+        ids=["platform", "e4m3fn", "e4m3fnuz"],
+    )
+    def test_amd_fwht_quantize_matches_dense_hadamard(rows, strided, fp8_dtype):
+        """FP8 codes and power-of-two scales round the orthonormal Hadamard
+        transform to within half an e4m3 ulp, bitwise equal to the reference, for
+        both OCP e4m3 (gfx950) and e4m3fnuz (gfx942)."""
+        from vllm.models.hy_v4_flash.amd.indexpool_ops import fwht_quantize
+    
+        magnitude = 10 ** (torch.rand(rows, 1, device="cuda") * 6 - 3)
+        data = torch.randn(rows, 256, device="cuda") * magnitude
+        if rows > 1:
+            data[0] = 0
+            data[1, 5] = 3e4
+        vectors = data[:, 64:192] if strided else data[:, :128].bfloat16()
+    
+>       quant, scale = fwht_quantize(vectors, fp8_dtype)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: fwht_quantize() takes 1 positional argument but 2 were given
+
+tests/kernels/test_hy_v4_flash_kernels.py:777: TypeError
+_________________ test_bf16_kv_cache_is_accepted[auto-gfx942] __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dba204d0fc0>
+arch = 'gfx942', cache_dtype = 'auto'
+
+    @pytest.mark.parametrize("arch", ["gfx942", "gfx950"])
+    @pytest.mark.parametrize("cache_dtype", ["auto", "bfloat16"])
+    def test_bf16_kv_cache_is_accepted(monkeypatch, arch, cache_dtype):
+>       _validate(monkeypatch, arch, cache_dtype)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dba204d0fc0>
+arch = 'gfx942', cache_dtype = 'auto'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+_________________ test_bf16_kv_cache_is_accepted[auto-gfx950] __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b72c950>
+arch = 'gfx950', cache_dtype = 'auto'
+
+    @pytest.mark.parametrize("arch", ["gfx942", "gfx950"])
+    @pytest.mark.parametrize("cache_dtype", ["auto", "bfloat16"])
+    def test_bf16_kv_cache_is_accepted(monkeypatch, arch, cache_dtype):
+>       _validate(monkeypatch, arch, cache_dtype)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b72c950>
+arch = 'gfx950', cache_dtype = 'auto'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+_______________ test_bf16_kv_cache_is_accepted[bfloat16-gfx942] ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b996e00>
+arch = 'gfx942', cache_dtype = 'bfloat16'
+
+    @pytest.mark.parametrize("arch", ["gfx942", "gfx950"])
+    @pytest.mark.parametrize("cache_dtype", ["auto", "bfloat16"])
+    def test_bf16_kv_cache_is_accepted(monkeypatch, arch, cache_dtype):
+>       _validate(monkeypatch, arch, cache_dtype)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b996e00>
+arch = 'gfx942', cache_dtype = 'bfloat16'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+_______________ test_bf16_kv_cache_is_accepted[bfloat16-gfx950] ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b997130>
+arch = 'gfx950', cache_dtype = 'bfloat16'
+
+    @pytest.mark.parametrize("arch", ["gfx942", "gfx950"])
+    @pytest.mark.parametrize("cache_dtype", ["auto", "bfloat16"])
+    def test_bf16_kv_cache_is_accepted(monkeypatch, arch, cache_dtype):
+>       _validate(monkeypatch, arch, cache_dtype)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b997130>
+arch = 'gfx950', cache_dtype = 'bfloat16'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+____________________ test_fp8_ds_mla_is_accepted_on_gfx950 _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b9af350>
+
+    def test_fp8_ds_mla_is_accepted_on_gfx950(monkeypatch):
+>       _validate(monkeypatch, "gfx950", "fp8_ds_mla")
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b9af350>
+arch = 'gfx950', cache_dtype = 'fp8_ds_mla'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+____________________ test_fp8_ds_mla_is_rejected_on_gfx942 _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b9af050>
+
+    def test_fp8_ds_mla_is_rejected_on_gfx942(monkeypatch):
+        with pytest.raises(NotImplementedError, match="fp8_ds_mla requires gfx950"):
+>           _validate(monkeypatch, "gfx942", "fp8_ds_mla")
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b9af050>
+arch = 'gfx942', cache_dtype = 'fp8_ds_mla'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+_____________ test_per_tensor_fp8_kv_cache_is_rejected[fp8-gfx942] _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b7346e0>
+arch = 'gfx942', cache_dtype = 'fp8'
+
+    @pytest.mark.parametrize("arch", ["gfx942", "gfx950"])
+    @pytest.mark.parametrize("cache_dtype", ["fp8", "fp8_e4m3"])
+    def test_per_tensor_fp8_kv_cache_is_rejected(monkeypatch, arch, cache_dtype):
+        with pytest.raises(ValueError, match="BF16 or fp8_ds_mla"):
+>           _validate(monkeypatch, arch, cache_dtype)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b7346e0>
+arch = 'gfx942', cache_dtype = 'fp8'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+_____________ test_per_tensor_fp8_kv_cache_is_rejected[fp8-gfx950] _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b737f20>
+arch = 'gfx950', cache_dtype = 'fp8'
+
+    @pytest.mark.parametrize("arch", ["gfx942", "gfx950"])
+    @pytest.mark.parametrize("cache_dtype", ["fp8", "fp8_e4m3"])
+    def test_per_tensor_fp8_kv_cache_is_rejected(monkeypatch, arch, cache_dtype):
+        with pytest.raises(ValueError, match="BF16 or fp8_ds_mla"):
+>           _validate(monkeypatch, arch, cache_dtype)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b737f20>
+arch = 'gfx950', cache_dtype = 'fp8'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+__________ test_per_tensor_fp8_kv_cache_is_rejected[fp8_e4m3-gfx942] ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b9eaa50>
+arch = 'gfx942', cache_dtype = 'fp8_e4m3'
+
+    @pytest.mark.parametrize("arch", ["gfx942", "gfx950"])
+    @pytest.mark.parametrize("cache_dtype", ["fp8", "fp8_e4m3"])
+    def test_per_tensor_fp8_kv_cache_is_rejected(monkeypatch, arch, cache_dtype):
+        with pytest.raises(ValueError, match="BF16 or fp8_ds_mla"):
+>           _validate(monkeypatch, arch, cache_dtype)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b9eaa50>
+arch = 'gfx942', cache_dtype = 'fp8_e4m3'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+__________ test_per_tensor_fp8_kv_cache_is_rejected[fp8_e4m3-gfx950] ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b9eac10>
+arch = 'gfx950', cache_dtype = 'fp8_e4m3'
+
+    @pytest.mark.parametrize("arch", ["gfx942", "gfx950"])
+    @pytest.mark.parametrize("cache_dtype", ["fp8", "fp8_e4m3"])
+    def test_per_tensor_fp8_kv_cache_is_rejected(monkeypatch, arch, cache_dtype):
+        with pytest.raises(ValueError, match="BF16 or fp8_ds_mla"):
+>           _validate(monkeypatch, arch, cache_dtype)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b9eac10>
+arch = 'gfx950', cache_dtype = 'fp8_e4m3'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+___________________ test_other_rocm_archs_are_rejected[auto] ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b771cc0>
+cache_dtype = 'auto'
+
+    @pytest.mark.parametrize("cache_dtype", ["auto", "fp8_ds_mla"])
+    def test_other_rocm_archs_are_rejected(monkeypatch, cache_dtype):
+        with pytest.raises(NotImplementedError, match="requires gfx942 or gfx950"):
+>           _validate(monkeypatch, "gfx90a", cache_dtype)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dbb1b771cc0>
+arch = 'gfx90a', cache_dtype = 'auto'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+________________ test_other_rocm_archs_are_rejected[fp8_ds_mla] ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dba202e3890>
+cache_dtype = 'fp8_ds_mla'
+
+    @pytest.mark.parametrize("cache_dtype", ["auto", "fp8_ds_mla"])
+    def test_other_rocm_archs_are_rejected(monkeypatch, cache_dtype):
+        with pytest.raises(NotImplementedError, match="requires gfx942 or gfx950"):
+>           _validate(monkeypatch, "gfx90a", cache_dtype)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dba202e3890>
+arch = 'gfx90a', cache_dtype = 'fp8_ds_mla'
+
+    def _validate(monkeypatch, arch: str, cache_dtype: str) -> None:
+        import vllm.platforms.rocm as rocm
+>       from vllm.models.hy_v4_flash.amd.attention import validate_rocm_kv_cache_dtype
+E       ImportError: cannot import name 'validate_rocm_kv_cache_dtype' from 'vllm.models.hy_v4_flash.amd.attention' (/usr/local/lib/python3.14/dist-packages/vllm/models/hy_v4_flash/amd/attention.py)
+
+tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py:16: ImportError
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/kernels/test_hy_v4_flash_kernels.py::test_engram_fused_update
+tests/kernels/test_hy_v4_flash_kernels.py::test_engram_fused_update
+tests/kernels/test_hy_v4_flash_kernels.py::test_ngram_hashes
+tests/kernels/test_hy_v4_flash_kernels.py::test_ngram_hashes
+tests/kernels/test_hy_v4_flash_kernels.py::test_engram_prepare_hashes
+tests/kernels/test_hy_v4_flash_kernels.py::test_engram_prepare_hashes
+tests/kernels/test_hy_v4_flash_kernels.py::test_amd_prepare_groups_follows_accepted_sequence[1d]
+tests/kernels/test_hy_v4_flash_kernels.py::test_amd_prepare_groups_reuses_jit_across_batch_shapes
+  /usr/local/lib/python3.14/dist-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+tests/kernels/test_hy_v4_flash_kernels.py::test_ngram_hashes
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/kernels/test_hy_v4_flash_kernels.py::test_ngram_hashes
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_engram_fused_update - ...
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-0]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-1]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-37]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-bf16-1024]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-0]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-1]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-37]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[platform-strided_fp32-1024]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-0]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-1]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-37]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-bf16-1024]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-strided_fp32-0]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-strided_fp32-1]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-strided_fp32-37]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fn-strided_fp32-1024]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-bf16-0]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-bf16-1]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-bf16-37]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-bf16-1024]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-strided_fp32-0]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-strided_fp32-1]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-strided_fp32-37]
+FAILED tests/kernels/test_hy_v4_flash_kernels.py::test_amd_fwht_quantize_matches_dense_hadamard[e4m3fnuz-strided_fp32-1024]
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_bf16_kv_cache_is_accepted[auto-gfx942]
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_bf16_kv_cache_is_accepted[auto-gfx950]
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_bf16_kv_cache_is_accepted[bfloat16-gfx942]
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_bf16_kv_cache_is_accepted[bfloat16-gfx950]
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_fp8_ds_mla_is_accepted_on_gfx950
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_fp8_ds_mla_is_rejected_on_gfx942
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_per_tensor_fp8_kv_cache_is_rejected[fp8-gfx942]
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_per_tensor_fp8_kv_cache_is_rejected[fp8-gfx950]
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_per_tensor_fp8_kv_cache_is_rejected[fp8_e4m3-gfx942]
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_per_tensor_fp8_kv_cache_is_rejected[fp8_e4m3-gfx950]
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_other_rocm_archs_are_rejected[auto]
+FAILED tests/models/hy_v4_flash/test_rocm_kv_cache_dtype.py::test_other_rocm_archs_are_rejected[fp8_ds_mla]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-0]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-1]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-37]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[bf16-0]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[bf16-1]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[bf16-37]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-uva-0]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-uva-1]
+ERROR tests/kernels/test_hy_v4_flash_kernels.py::test_engram_layer_matches_reference[fp8-uva-37]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h16-1d]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h16-mrope-chunked]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h4-mrope]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_matches_reference[h4-1d-chunked]
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_cuda_graph_replay
+ERROR tests/models/hy_v4_flash/test_rocm_modules.py::test_compressed_indexer_without_tokens_returns_dead_rows
+37 failed, 51 passed, 20 skipped, 11 warnings, 15 errors in 32.37s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

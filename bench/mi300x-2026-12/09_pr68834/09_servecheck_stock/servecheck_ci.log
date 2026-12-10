@@ -1,0 +1,20 @@
+servecheck CI gate
+  model=Qwen/Qwen2.5-7B-Instruct
+  configs=bf16,tq4
+  outdir=/shared-docker/65-amd-droplet-battery/results/09_servecheck_stock  probes=8
+  started 2026-12-10T12:33:21Z
+--------------------------------------------------------
+RESULT INVFUZZ Qwen/Qwen2.5-7B-Instruct bf16 8 {"solo": "0/8", "cont_longer_t16": "0/8", "cont_longer_t300": "0/8", "cache_longer": "0/8", "pad_3": "0/8", "pad_5": "0/8", "pad_7": "0/8", "pad_13": "0/8", "hot_peers": "0/8", "aged": "0/8"} (66 s)
+RESULT INVFUZZ Qwen/Qwen2.5-7B-Instruct tq4 8 {"solo": "0/8", "cont_longer_t16": "6/8", "cont_longer_t300": "7/8", "cache_longer": "8/8", "pad_3": "0/8", "pad_5": "0/8", "pad_7": "0/8", "pad_13": "0/8", "hot_peers": "0/8", "aged": "0/8"} (64 s)
+# servecheck report
+
+| model | config | usable probes | failures by schedule | verdict |
+|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | bf16 | 8 | none | REFERENCE |
+| Qwen2.5-7B-Instruct | tq4 | 8 | cont_longer_t16 6, cont_longer_t300 7, cache_longer 8 | FAIL |
+
+SERVECHECK FAIL Qwen2.5-7B-Instruct tq4
+--------------------------------------------------------
+servecheck exit code: 1
+summary -> /shared-docker/65-amd-droplet-battery/results/09_servecheck_stock/summary.txt
+junit   -> /shared-docker/65-amd-droplet-battery/results/09_servecheck_stock/servecheck-junit.xml

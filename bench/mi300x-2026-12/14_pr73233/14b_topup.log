@@ -1,0 +1,17 @@
+vllm/models/hy_v4_flash/amd/attention.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/attention.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/attention.py: PATCHED
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py: PATCHED
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py: PATCHED
+APPLY_OK
+pytest (after, with dist_init) rc=1: 
+[serve] 14c_after_nolmo  model=tencent/Hy4-flash  args: --load-format dummy --enforce-eager --trust-remote-code --hf-overrides "$(cat /shared-docker/65-amd-droplet-battery/results/14_over.json)"
+14c: patched server WITHOUT --language-model-only did NOT come up:
+(EngineCore pid=61595) ERROR 12-10 12:14:32 [core.py:1834] RuntimeError: rotary_embedding, /app/vllm/build/temp.linux-x86_64-cpython-314/csrc/pos_encoding_kernels.hip:141, query, key and positions must have the same batch_size and seq_len
+restored vllm/models/hy_v4_flash/amd/attention.py
+restored vllm/models/hy_v4_flash/amd/compressed_indexer.py
+restored vllm/models/hy_v4_flash/amd/indexpool_ops.py

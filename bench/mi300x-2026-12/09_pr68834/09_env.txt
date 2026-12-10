@@ -1,0 +1,3 @@
+vllm 0.35.0rc1.dev597+g2ef14f90f torch 2.14.0+rocm10.1.0
+gfx942
+INSTALLED pr_rocm sha=8254a5105c23faa2d94f779e35ccf6ff3126bd2e(state=open,merged=None)

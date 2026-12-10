@@ -1,0 +1,34 @@
+{
+ "summary": {
+  "label": "int4_per_token_head",
+  "model": "Qwen/Qwen3-Coder-Next-FP8",
+  "ctx": 131072,
+  "windows": 2,
+  "errors": 0,
+  "haystack_sha": "0ae28dc98f2640a9",
+  "ppl": 1.3059,
+  "ppl_last": 1.4466
+ },
+ "windows": [
+  {
+   "window": 0,
+   "tokens": 131008,
+   "nll": 0.21789,
+   "ppl": 1.2435,
+   "nll_last": 0.24655,
+   "ppl_last": 1.2796,
+   "latency_s": 51.0,
+   "error": null
+  },
+  {
+   "window": 1,
+   "tokens": 131008,
+   "nll": 0.31587,
+   "ppl": 1.3715,
+   "nll_last": 0.49189,
+   "ppl_last": 1.6354,
+   "latency_s": 51.0,
+   "error": null
+  }
+ ]
+}
