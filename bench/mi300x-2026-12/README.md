@@ -8,6 +8,7 @@ vllm 0.35.0rc1.dev597+g2ef14f90f, torch 2.14.0+rocm10.1.0. Benchmarks are `vllm 
 |---|---|---|
 | `07_longctx_kv/` | Qwen3-Coder-Next-FP8 at 64K-256K: capacity, needle retrieval, perplexity, throughput for bf16 / fp8 / TurboQuant 4-bit / int4 per-token-head KV, plus bf16 on `--attention-backend ROCM_AITER_UNIFIED_ATTN` (`07_auto_aiter_*`, `07c_*`). Summary: `07_summary.md` | AMD Developer Community, Vramkit topic |
 | `09_pr68834/` | vLLM PR #68834 (grouped TurboQuant decode) on gfx942: 5 arms, GSM8K, batch-invariance check with and without the PR (`09_servecheck/`, `09_servecheck_stock/`). Summary: `09_summary.md` | vllm-project/vllm#68834 |
+| `08_issue70172_aiter/` | Earlier run (2026-12-08, vllm 0.35.0rc1.dev376): Qwen2.5-7B fp8 KV with layers 0 1 26 27 skipped, default backend vs `--attention-backend ROCM_AITER_FA`, each with and without `--model-impl vllm`, plus bf16. Decode ms/token at 3.5K and 32K, 16 x 8K throughput, LongBench F1 (N=200 x 3). Own harness `vllm_bench.py`, results in `vllm_bench_nightly.json` | vllm-project/vllm#70172 |
 | `10_issue70172/` | `--kv-cache-dtype-skip-layers` decode slowdown re-measured on 0.35 (`10s_fp8skip0real_*`), with bf16 (`10_auto_*`) and plain fp8 (`10_fp8_plain_*`) | vllm-project/vllm#70172 |
 | `14_pr73233/` | vLLM PR #73233 (HY4 Flash on gfx942): pytest before/after, 2-layer dummy-weight server startup logs. Summary: `14_summary.md` | vllm-project/vllm#73233 |
 
