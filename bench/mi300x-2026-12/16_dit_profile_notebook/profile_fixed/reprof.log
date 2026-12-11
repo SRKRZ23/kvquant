@@ -1,0 +1,59 @@
+== reprof Wan 08:15
+/opt/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]Loading pipeline components...:  40%|████      | 2/5 [00:00<00:01,  2.31it/s]
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s][A
+Loading weights:   1%|          | 3/242 [00:00<00:09, 26.07it/s][A
+Loading weights:   3%|▎         | 7/242 [00:00<00:08, 27.44it/s][A
+Loading weights:   7%|▋         | 18/242 [00:00<00:06, 35.79it/s][A
+Loading weights:  19%|█▊        | 45/242 [00:00<00:02, 71.47it/s][A
+Loading weights:  21%|██▏       | 52/242 [00:00<00:02, 68.17it/s][A
+Loading weights:  24%|██▍       | 59/242 [00:00<00:02, 65.73it/s][A
+Loading weights:  31%|███       | 74/242 [00:01<00:02, 71.50it/s][A
+Loading weights:  35%|███▌      | 85/242 [00:01<00:02, 75.40it/s][A
+Loading weights:  38%|███▊      | 93/242 [00:01<00:01, 75.24it/s][A
+Loading weights:  45%|████▍     | 108/242 [00:01<00:02, 63.68it/s][A
+Loading weights:  53%|█████▎    | 128/242 [00:01<00:01, 85.44it/s][A
+Loading weights:  57%|█████▋    | 138/242 [00:02<00:01, 75.50it/s][A
+Loading weights:  65%|██████▌   | 158/242 [00:02<00:00, 91.29it/s][A
+Loading weights:  69%|██████▉   | 168/242 [00:02<00:00, 79.44it/s][A
+Loading weights:  73%|███████▎  | 177/242 [00:02<00:00, 74.88it/s][A
+Loading weights:  83%|████████▎ | 202/242 [00:02<00:00, 99.12it/s][A
+Loading weights:  90%|█████████ | 218/242 [00:02<00:00, 91.22it/s][A
+Loading weights: 100%|██████████| 242/242 [00:03<00:00, 102.99it/s][ALoading weights: 100%|██████████| 242/242 [00:03<00:00, 79.40it/s] 
+Loading pipeline components...:  60%|██████    | 3/5 [00:04<00:03,  1.75s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][A
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  3.03it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.45it/s]
+Loading pipeline components...: 100%|██████████| 5/5 [00:04<00:00,  1.10it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:04<00:00,  1.02it/s]
+[dit] Wan-AI/Wan2.1-T2V-1.3B-Diffusers loaded in 7.0 s; torch 2.15.0+rocm10.2.0 diffusers 0.43.0 on AMD Instinct MI300X VF
+[dit] baseline {"backend": "native (default)", "total_s": 11.35, "median_step_ms": 445.0, "stages_s": {"text_encoder": 0.05, "transformer": 8.84, "vae_decode": 2.3, "rest": 0.16}, "peak_mem_gb": 22.3}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend native: {"ok": true, "total_s": 11.48, "median_step_ms": 451.5, "psnr_vs_native": Infinity}
+USDT:2026-12-11 08:16:26 6991:6991 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-11 08:16:30 6991:6991 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[dit] profile: {"note": "3 steps, whole pipeline, eager, native SDPA, device kernels only", "gpu_ms_total": 3704.9, "share_pct": {"gemm/conv": 61.0, "other": 21.7, "attention": 17.3}, "top": [{"kernel": "_ZN2ck16tensor_operation6device12_GLOBAL__N_149kernel_grouped_conv_fwd_multiple_abd_xdl_cshuffleINS_34GridwiseGemmMultip", "ms": 754.3, "pct": 20.4, "calls": 147}, {"kernel": "_ZN5aiter24fmha_fwd_hd128_bf16_rtneE.kd", "ms": 593.9, "pct": 16.0, "calls": 360}, {"kernel": "_ZN2ck16tensor_operation6device12_GLOBAL__N_149kernel_grouped_conv_fwd_multiple_abd_xdl_cshuffleINS_34GridwiseGemmMultip", "ms": 579.1, "pct
+[dit] DONE Wan-AI/Wan2.1-T2V-1.3B-Diffusers
+== reprof Qwen 08:16
+/opt/venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]The config attributes {'pooled_projection_dim': 768} were passed to QwenImageTransformer2DModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+
+Loading checkpoint shards:   0%|          | 0/9 [00:00<?, ?it/s][ALoading checkpoint shards: 100%|██████████| 9/9 [00:00<00:00, 96.30it/s]
+Loading pipeline components...:  20%|██        | 1/5 [00:00<00:01,  2.48it/s][transformers] Qwen2_5_VLConfig got `key=rope_scaling` in kwargs but hasn't set it as attribute. For RoPE standardization you need to set `self.rope_parameters` in model's config. 
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 729/729 [00:00<00:00, 12353.88it/s]
+Loading pipeline components...:  80%|████████  | 4/5 [00:00<00:00,  7.14it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00,  7.53it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00,  6.64it/s]
+[dit] Qwen/Qwen-Image loaded in 42.2 s; torch 2.15.0+rocm10.2.0 diffusers 0.43.0 on AMD Instinct MI300X VF
+[dit] baseline {"backend": "native (default)", "total_s": 4.92, "median_step_ms": 399.1, "stages_s": {"text_encoder": 0.04, "transformer": 4.77, "vae_decode": 0.08, "rest": 0.03}, "peak_mem_gb": 57.9}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend native: {"ok": true, "total_s": 4.94, "median_step_ms": 399.4, "psnr_vs_native": Infinity}
+USDT:2026-12-11 08:17:42 8868:8868 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-11 08:17:43 8868:8868 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[dit] profile: {"note": "3 steps, whole pipeline, eager, native SDPA, device kernels only", "gpu_ms_total": 1313.8, "share_pct": {"gemm/conv": 56.8, "other": 26.4, "attention": 16.7}, "top": [{"kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT192x224x64_MI16x16x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_", "ms": 349.9, "pct": 26.6, "calls": 720}, {"kernel": "_ZN5aiter24fmha_fwd_hd128_bf16_rtneE.kd", "ms": 210.4, "pct": 16.0, "calls": 360}, {"kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT192x224x64_MI16x16x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_", "ms": 201.3, "pct
+[dit] DONE Qwen/Qwen-Image
+REPROF_DONE 08:17

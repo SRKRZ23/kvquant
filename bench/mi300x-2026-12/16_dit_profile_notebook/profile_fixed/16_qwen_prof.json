@@ -1,0 +1,118 @@
+{
+ "model": "Qwen/Qwen-Image",
+ "kind": "image",
+ "steps": 12,
+ "size": [
+  1024,
+  1024
+ ],
+ "torch": "2.15.0+rocm10.2.0",
+ "diffusers": "0.43.0",
+ "gpu": "AMD Instinct MI300X VF",
+ "baseline": {
+  "backend": "native (default)",
+  "total_s": 4.92,
+  "median_step_ms": 399.1,
+  "stages_s": {
+   "text_encoder": 0.04,
+   "transformer": 4.77,
+   "vae_decode": 0.08,
+   "rest": 0.03
+  },
+  "peak_mem_gb": 57.9
+ },
+ "backends": {
+  "native": {
+   "ok": true,
+   "total_s": 4.94,
+   "median_step_ms": 399.4,
+   "psnr_vs_native": Infinity
+  }
+ },
+ "compile": null,
+ "profile": {
+  "note": "3 steps, whole pipeline, eager, native SDPA, device kernels only",
+  "gpu_ms_total": 1313.8,
+  "share_pct": {
+   "gemm/conv": 56.8,
+   "other": 26.4,
+   "attention": 16.7
+  },
+  "top": [
+   {
+    "kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT192x224x64_MI16x16x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_",
+    "ms": 349.9,
+    "pct": 26.6,
+    "calls": 720
+   },
+   {
+    "kernel": "_ZN5aiter24fmha_fwd_hd128_bf16_rtneE.kd",
+    "ms": 210.4,
+    "pct": 16.0,
+    "calls": 360
+   },
+   {
+    "kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT192x224x64_MI16x16x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_",
+    "ms": 201.3,
+    "pct": 15.3,
+    "calls": 1440
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c",
+    "ms": 58.6,
+    "pct": 4.5,
+    "calls": 4703
+   },
+   {
+    "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::converting_copy_kernel_cuda<c10::BFloat16, float>(at::Tens",
+    "ms": 38.8,
+    "pct": 3.0,
+    "calls": 3042
+   },
+   {
+    "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::converting_copy_kernel_cuda<float, c10::BFloat16>(at::Tens",
+    "ms": 37.2,
+    "pct": 2.8,
+    "calls": 3047
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_contig<at::native::(anonymous namespace)::OpaqueType<2u>, un",
+    "ms": 33.2,
+    "pct": 2.5,
+    "calls": 1080
+   },
+   {
+    "kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT192x16x128_MI16x16x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_",
+    "ms": 32.8,
+    "pct": 2.5,
+    "calls": 720
+   },
+   {
+    "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::native::Ge",
+    "ms": 28.0,
+    "pct": 2.1,
+    "calls": 720
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel_manual_unroll<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c",
+    "ms": 25.5,
+    "pct": 1.9,
+    "calls": 1440
+   },
+   {
+    "kernel": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsi",
+    "ms": 24.8,
+    "pct": 1.9,
+    "calls": 1560
+   },
+   {
+    "kernel": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<c10::BFloat16, float, false>(int, float, c10::BFloa",
+    "ms": 22.6,
+    "pct": 1.7,
+    "calls": 1446
+   }
+  ]
+ },
+ "errors": [],
+ "load_s": 42.2
+}

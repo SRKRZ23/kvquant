@@ -1,0 +1,159 @@
+{
+ "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+ "kind": "video",
+ "steps": 20,
+ "size": [
+  480,
+  832,
+  33
+ ],
+ "torch": "2.15.0+rocm10.2.0",
+ "diffusers": "0.43.0",
+ "gpu": "AMD Instinct MI300X VF",
+ "baseline": {
+  "backend": "native (default)",
+  "total_s": 11.43,
+  "median_step_ms": 446.9,
+  "stages_s": {
+   "text_encoder": 0.05,
+   "transformer": 8.89,
+   "vae_decode": 2.33,
+   "rest": 0.16
+  },
+  "peak_mem_gb": 22.3
+ },
+ "backends": {
+  "native": {
+   "ok": true,
+   "total_s": 11.38,
+   "median_step_ms": 446.3,
+   "psnr_vs_native": Infinity
+  },
+  "_native_flash": {
+   "ok": true,
+   "total_s": 11.35,
+   "median_step_ms": 445.8,
+   "psnr_vs_native": Infinity
+  },
+  "_native_efficient": {
+   "ok": true,
+   "total_s": 11.3,
+   "median_step_ms": 444.6,
+   "psnr_vs_native": Infinity
+  },
+  "_native_math": {
+   "ok": true,
+   "total_s": 55.25,
+   "median_step_ms": 2642.2,
+   "psnr_vs_native": 35.93
+  },
+  "flash": {
+   "ok": false,
+   "error": "RuntimeError: Flash Attention backend 'flash' is not usable because of missing package or the version is too old. Please install `flash-attn>=2.6.3`."
+  },
+  "aiter_fa2_hub": {
+   "ok": true,
+   "total_s": 11.38,
+   "median_step_ms": 448.1,
+   "psnr_vs_native": 20.9
+  },
+  "flex": {
+   "ok": true,
+   "total_s": 89.55,
+   "median_step_ms": 4356.5,
+   "psnr_vs_native": 36.27
+  }
+ },
+ "compile": {
+  "ok": true,
+  "first_call_s": 51.4,
+  "total_s": 10.13,
+  "median_step_ms": 387.3,
+  "psnr_vs_native": 34.36
+ },
+ "profile": {
+  "note": "3 steps, whole pipeline, eager, native SDPA",
+  "gpu_ms_total": 7266.5,
+  "share_pct": {
+   "gemm/conv": 61.5,
+   "other": 20.9,
+   "attention": 17.6
+  },
+  "top": [
+   {
+    "kernel": "aten::miopen_convolution",
+    "ms": 1848.4,
+    "pct": 25.4,
+    "calls": 347
+   },
+   {
+    "kernel": "_ZN2ck16tensor_operation6device12_GLOBAL__N_149kernel_grouped_conv_fwd_multiple_abd_xdl_cshuffleINS_34GridwiseGemmMultip",
+    "ms": 749.9,
+    "pct": 10.3,
+    "calls": 147
+   },
+   {
+    "kernel": "aten::_flash_attention_forward",
+    "ms": 591.3,
+    "pct": 8.1,
+    "calls": 360
+   },
+   {
+    "kernel": "_ZN5aiter24fmha_fwd_hd128_bf16_rtneE.kd",
+    "ms": 591.3,
+    "pct": 8.1,
+    "calls": 360
+   },
+   {
+    "kernel": "_ZN2ck16tensor_operation6device12_GLOBAL__N_149kernel_grouped_conv_fwd_multiple_abd_xdl_cshuffleINS_34GridwiseGemmMultip",
+    "ms": 572.8,
+    "pct": 7.9,
+    "calls": 48
+   },
+   {
+    "kernel": "aten::addmm",
+    "ms": 395.4,
+    "pct": 5.4,
+    "calls": 1836
+   },
+   {
+    "kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT384x192x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_",
+    "ms": 261.2,
+    "pct": 3.6,
+    "calls": 1260
+   },
+   {
+    "kernel": "_ZN2ck16tensor_operation6device12_GLOBAL__N_149kernel_grouped_conv_fwd_multiple_abd_xdl_cshuffleINS_34GridwiseGemmMultip",
+    "ms": 208.6,
+    "pct": 2.9,
+    "calls": 56
+   },
+   {
+    "kernel": "aten::copy_",
+    "ms": 167.1,
+    "pct": 2.3,
+    "calls": 3979
+   },
+   {
+    "kernel": "aten::mul",
+    "ms": 142.8,
+    "pct": 2.0,
+    "calls": 3302
+   },
+   {
+    "kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x192x64_MI16x16x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_",
+    "ms": 128.4,
+    "pct": 1.8,
+    "calls": 180
+   },
+   {
+    "kernel": "void at::native::elementwise_kernel_manual_unroll<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_ker",
+    "ms": 122.3,
+    "pct": 1.7,
+    "calls": 1150
+   }
+  ]
+ },
+ "errors": [],
+ "load_s": 18.6
+}

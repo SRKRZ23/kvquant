@@ -11,6 +11,7 @@ vllm 0.35.0rc1.dev597+g2ef14f90f, torch 2.14.0+rocm10.1.0. Benchmarks are `vllm 
 | `08_issue70172_aiter/` | Earlier run (2026-12-08, vllm 0.35.0rc1.dev376): Qwen2.5-7B fp8 KV with layers 0 1 26 27 skipped, default backend vs `--attention-backend ROCM_AITER_FA`, each with and without `--model-impl vllm`, plus bf16. Decode ms/token at 3.5K and 32K, 16 x 8K throughput, LongBench F1 (N=200 x 3). Own harness `vllm_bench.py`, results in `vllm_bench_nightly.json` | vllm-project/vllm#70172 |
 | `10_issue70172/` | `--kv-cache-dtype-skip-layers` decode slowdown re-measured on 0.35 (`10s_fp8skip0real_*`), with bf16 (`10_auto_*`) and plain fp8 (`10_fp8_plain_*`) | vllm-project/vllm#70172 |
 | `14_pr73233/` | vLLM PR #73233 (HY4 Flash on gfx942): pytest before/after, 2-layer dummy-weight server startup logs. Summary: `14_summary.md` | vllm-project/vllm#73233 |
+| `16_dit_profile_notebook/` | Diffusion transformers on a free AMD One-Click notebook MI300X (torch 2.15+rocm10.2, diffusers 0.43): Wan2.1-T2V-1.3B and Qwen-Image stage times, attention-backend sweep with PSNR, kernel profile (GEMM vs attention share), torch.compile, Wan VAE fp32 vs bf16 decode. Summary: `16_dit_profile_notebook/README.md` | AMD Developer Community, Image Gen / Editing |
 
 Notes:
 - `10_fp8_plain_*` files were produced by a run labelled `fp8skip0` whose skip-layers flag was not applied

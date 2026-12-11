@@ -1,0 +1,18 @@
+{
+ "fp32": {
+  "decode_s": 2.3,
+  "note": "median of 3 decodes, same latents, 480x832x33"
+ },
+ "bf16": {
+  "decode_s": 0.847,
+  "psnr_vs_fp32": 55.06
+ },
+ "fp32_tiled": {
+  "decode_s": 4.262,
+  "psnr_vs_fp32": 55.88
+ },
+ "bf16_tiled": {
+  "decode_s": 1.884,
+  "psnr_vs_fp32": 52.92
+ }
+}

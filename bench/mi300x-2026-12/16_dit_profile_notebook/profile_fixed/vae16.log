@@ -1,0 +1,28 @@
+/opt/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]Loading pipeline components...:  20%|██        | 1/5 [00:00<00:03,  1.14it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][A
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  3.14it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.58it/s]
+Loading pipeline components...:  40%|████      | 2/5 [00:01<00:02,  1.49it/s]
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s][A
+Loading weights:   0%|          | 1/242 [00:00<01:17,  3.10it/s][A
+Loading weights:  24%|██▎       | 57/242 [00:00<00:01, 169.60it/s][A
+Loading weights:  36%|███▋      | 88/242 [00:00<00:00, 159.40it/s][A
+Loading weights:  53%|█████▎    | 129/242 [00:00<00:00, 196.60it/s][A
+Loading weights:  71%|███████▏  | 173/242 [00:00<00:00, 231.12it/s][A
+Loading weights:  83%|████████▎ | 201/242 [00:01<00:00, 220.45it/s][A
+Loading weights:  99%|█████████▉| 239/242 [00:01<00:00, 243.01it/s][ALoading weights: 100%|██████████| 242/242 [00:01<00:00, 178.56it/s]
+Loading pipeline components...:  80%|████████  | 4/5 [00:03<00:00,  1.14it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:03<00:00,  1.47it/s]
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [00:04<01:23,  4.41s/it] 10%|█         | 2/20 [00:04<00:37,  2.07s/it] 15%|█▌        | 3/20 [00:05<00:22,  1.35s/it] 20%|██        | 4/20 [00:05<00:15,  1.01it/s] 25%|██▌       | 5/20 [00:06<00:11,  1.27it/s] 30%|███       | 6/20 [00:06<00:09,  1.50it/s] 35%|███▌      | 7/20 [00:07<00:07,  1.70it/s] 40%|████      | 8/20 [00:07<00:06,  1.84it/s] 45%|████▌     | 9/20 [00:07<00:05,  1.96it/s] 50%|█████     | 10/20 [00:08<00:04,  2.04it/s] 55%|█████▌    | 11/20 [00:08<00:04,  2.11it/s] 60%|██████    | 12/20 [00:09<00:03,  2.15it/s] 65%|██████▌   | 13/20 [00:09<00:03,  2.18it/s] 70%|███████   | 14/20 [00:10<00:02,  2.20it/s] 75%|███████▌  | 15/20 [00:10<00:02,  2.23it/s] 80%|████████  | 16/20 [00:11<00:01,  2.23it/s] 85%|████████▌ | 17/20 [00:11<00:01,  2.24it/s] 90%|█████████ | 18/20 [00:11<00:00,  2.24it/s] 95%|█████████▌| 19/20 [00:12<00:00,  2.24it/s]100%|██████████| 20/20 [00:12<00:00,  2.24it/s]100%|██████████| 20/20 [00:12<00:00,  1.56it/s]
+There are modules in AutoencoderKLWan that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in AutoencoderKLWan that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+bf16 {'decode_s': 0.847, 'psnr_vs_fp32': np.float64(55.06)}
+There are modules in AutoencoderKLWan that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+fp32_tiled {'decode_s': 4.262, 'psnr_vs_fp32': np.float64(55.88)}
+There are modules in AutoencoderKLWan that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+bf16_tiled {'decode_s': 1.884, 'psnr_vs_fp32': np.float64(52.92)}
+VAE16 {"fp32": {"decode_s": 2.3, "note": "median of 3 decodes, same latents, 480x832x33"}, "bf16": {"decode_s": 0.847, "psnr_vs_fp32": 55.06}, "fp32_tiled": {"decode_s": 4.262, "psnr_vs_fp32": 55.88}, "bf16_tiled": {"decode_s": 1.884, "psnr_vs_fp32": 52.92}}
+VAE_DONE

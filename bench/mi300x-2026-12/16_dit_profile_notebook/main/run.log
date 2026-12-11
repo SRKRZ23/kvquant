@@ -1,0 +1,187 @@
+GPU: gfx942
+torch 2.15.0+rocm10.2.0 cuda True diffusers 0.43.0 transformers 5.24.0
+===== Wan2.1-T2V-1.3B 08:02 =====
+/opt/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Fetching 17 files:   0%|          | 0/17 [00:00<?, ?it/s]Fetching 17 files:  35%|███▌      | 6/17 [00:00<00:00, 52.47it/s]Fetching 17 files:  71%|███████   | 12/17 [00:07<00:03,  1.38it/s]Fetching 17 files:  88%|████████▊ | 15/17 [00:09<00:01,  1.39it/s]Fetching 17 files: 100%|██████████| 17/17 [00:11<00:00,  1.32it/s]Fetching 17 files: 100%|██████████| 17/17 [00:11<00:00,  1.50it/s]
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][A
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  2.93it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.15it/s]
+Loading pipeline components...:  20%|██        | 1/5 [00:00<00:02,  1.70it/s]
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s][A
+Loading weights:   1%|          | 2/242 [00:00<00:20, 11.46it/s][A
+Loading weights:   3%|▎         | 8/242 [00:00<00:09, 25.18it/s][A
+Loading weights:  20%|█▉        | 48/242 [00:00<00:01, 141.69it/s][A
+Loading weights:  32%|███▏      | 78/242 [00:00<00:00, 181.34it/s][A
+Loading weights:  42%|████▏     | 101/242 [00:00<00:00, 185.34it/s][A
+Loading weights:  52%|█████▏    | 125/242 [00:00<00:00, 192.24it/s][A
+Loading weights:  60%|██████    | 146/242 [00:00<00:00, 192.45it/s][A
+Loading weights:  69%|██████▉   | 168/242 [00:01<00:00, 199.74it/s][A
+Loading weights:  80%|███████▉  | 193/242 [00:01<00:00, 187.27it/s][A
+Loading weights:  92%|█████████▏| 222/242 [00:01<00:00, 206.17it/s][ALoading weights: 100%|██████████| 242/242 [00:01<00:00, 153.29it/s]
+Loading pipeline components...:  60%|██████    | 3/5 [00:02<00:01,  1.02it/s]Loading pipeline components...:  80%|████████  | 4/5 [00:03<00:00,  1.06it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:03<00:00,  1.35it/s]
+[dit] Wan-AI/Wan2.1-T2V-1.3B-Diffusers loaded in 18.6 s; torch 2.15.0+rocm10.2.0 diffusers 0.43.0 on AMD Instinct MI300X VF
+[dit] baseline {"backend": "native (default)", "total_s": 11.43, "median_step_ms": 446.9, "stages_s": {"text_encoder": 0.05, "transformer": 8.89, "vae_decode": 2.33, "rest": 0.16}, "peak_mem_gb": 22.3}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend native: {"ok": true, "total_s": 11.38, "median_step_ms": 446.3, "psnr_vs_native": Infinity}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend _native_flash: {"ok": true, "total_s": 11.35, "median_step_ms": 445.8, "psnr_vs_native": Infinity}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend _native_efficient: {"ok": true, "total_s": 11.3, "median_step_ms": 444.6, "psnr_vs_native": Infinity}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend _native_math: {"ok": true, "total_s": 55.25, "median_step_ms": 2642.2, "psnr_vs_native": 35.93}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend flash: {"ok": false, "error": "RuntimeError: Flash Attention backend 'flash' is not usable because of missing package or the version is too old. Please install `flash-attn>=2.6.3`."}
+Attention backends are an experimental feature and the API may be subject to change.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00, 16.43it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  5.53it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  5.86it/s]
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend aiter_fa2_hub: {"ok": true, "total_s": 11.38, "median_step_ms": 448.1, "psnr_vs_native": 20.9}
+Attention backends are an experimental feature and the API may be subject to change.
+/usr/local/lib/python3.12/dist-packages/torch/nn/attention/flex_attention.py:2621: UserWarning: flex_attention called without torch.compile() - this will use an unfused implementation that materializes the full scores matrix instead of generating a fused kernel.
+
+SOLUTION: Use torch.compile(flex_attention)(...)
+
+If you want to debug your score_mod/mask_mod, you can set:
+torch.nn.attention.flex_attention._FLEX_ATTENTION_DISABLE_COMPILE_DEBUG = True
+
+This will allow you to use print statements or breakpoints. Note: This doesn't work with the backwards pass and may produce incorrect results.
+  _warn_once(
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend flex: {"ok": true, "total_s": 89.55, "median_step_ms": 4356.5, "psnr_vs_native": 36.27}
+USDT:2026-12-11 08:07:37 445:445 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-11 08:07:41 445:445 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[dit] profile: {"note": "3 steps, whole pipeline, eager, native SDPA", "gpu_ms_total": 7266.5, "share_pct": {"gemm/conv": 61.5, "other": 20.9, "attention": 17.6}, "top": [{"kernel": "aten::miopen_convolution", "ms": 1848.4, "pct": 25.4, "calls": 347}, {"kernel": "_ZN2ck16tensor_operation6device12_GLOBAL__N_149kernel_grouped_conv_fwd_multiple_abd_xdl_cshuffleINS_34GridwiseGemmMultip", "ms": 749.9, "pct": 10.3, "calls": 147}, {"kernel": "aten::_flash_attention_forward", "ms": 591.3, "pct": 8.1, "calls": 360}, {"kernel": "_ZN5aiter24fmha_fwd_hd128_bf16_rtneE.kd", "ms": 591.3, "pct": 8.1, "calls": 360}, {"kernel
+W1211 08:07:46.327000 445 torch/_inductor/heuristics/template/triton.py:197] ROCm origami GEMM selection is not supported on ROCm 10.0+ (detected 10.2); origami disabled.
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[dit] compile: {"ok": true, "first_call_s": 51.4, "total_s": 10.13, "median_step_ms": 387.3, "psnr_vs_native": 34.36}
+[dit] DONE Wan-AI/Wan2.1-T2V-1.3B-Diffusers
+===== Qwen-Image 08:08 =====
+/opt/venv/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s]Fetching 27 files:   7%|▋         | 2/27 [00:00<00:01, 17.29it/s]Fetching 27 files:  37%|███▋      | 10/27 [00:00<00:00, 48.09it/s]Fetching 27 files:  56%|█████▌    | 15/27 [00:10<00:11,  1.08it/s]Fetching 27 files:  59%|█████▉    | 16/27 [00:12<00:11,  1.02s/it]Fetching 27 files:  70%|███████   | 19/27 [00:14<00:07,  1.13it/s]Fetching 27 files:  78%|███████▊  | 21/27 [00:15<00:04,  1.27it/s]Fetching 27 files:  85%|████████▌ | 23/27 [00:16<00:03,  1.33it/s]Fetching 27 files:  89%|████████▉ | 24/27 [00:17<00:02,  1.25it/s]Fetching 27 files:  93%|█████████▎| 25/27 [00:18<00:01,  1.17it/s]Fetching 27 files:  96%|█████████▋| 26/27 [00:19<00:00,  1.26it/s]Fetching 27 files: 100%|██████████| 27/27 [00:19<00:00,  1.53it/s]Fetching 27 files: 100%|██████████| 27/27 [00:19<00:00,  1.38it/s]
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s][transformers] Qwen2_5_VLConfig got `key=rope_scaling` in kwargs but hasn't set it as attribute. For RoPE standardization you need to set `self.rope_parameters` in model's config. 
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 729/729 [00:00<00:00, 12783.56it/s]
+Loading pipeline components...:  20%|██        | 1/5 [00:00<00:01,  3.02it/s]Loading pipeline components...:  60%|██████    | 3/5 [00:00<00:00,  7.80it/s]The config attributes {'pooled_projection_dim': 768} were passed to QwenImageTransformer2DModel, but are not expected and will be ignored. Please verify your config.json configuration file.
+
+Loading checkpoint shards:   0%|          | 0/9 [00:00<?, ?it/s][A
+Loading checkpoint shards:  89%|████████▉ | 8/9 [00:00<00:00, 78.03it/s][ALoading checkpoint shards: 100%|██████████| 9/9 [00:00<00:00, 82.07it/s]
+Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00,  7.10it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00,  6.66it/s]
+[dit] Qwen/Qwen-Image loaded in 52.2 s; torch 2.15.0+rocm10.2.0 diffusers 0.43.0 on AMD Instinct MI300X VF
+[dit] baseline {"backend": "native (default)", "total_s": 4.92, "median_step_ms": 398.2, "stages_s": {"text_encoder": 0.05, "transformer": 4.77, "vae_decode": 0.08, "rest": 0.02}, "peak_mem_gb": 57.9}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend native: {"ok": true, "total_s": 4.92, "median_step_ms": 399.5, "psnr_vs_native": Infinity}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend _native_flash: {"ok": true, "total_s": 4.95, "median_step_ms": 401.5, "psnr_vs_native": Infinity}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend _native_efficient: {"ok": true, "total_s": 4.97, "median_step_ms": 403.3, "psnr_vs_native": Infinity}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend _native_math: {"ok": true, "total_s": 13.62, "median_step_ms": 1122.7, "psnr_vs_native": 30.81}
+Attention backends are an experimental feature and the API may be subject to change.
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend flash: {"ok": false, "error": "RuntimeError: Flash Attention backend 'flash' is not usable because of missing package or the version is too old. Please install `flash-attn>=2.6.3`."}
+Attention backends are an experimental feature and the API may be subject to change.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3155.98it/s]
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend aiter_fa2_hub: {"ok": true, "total_s": 4.98, "median_step_ms": 404.2, "psnr_vs_native": 30.67}
+Attention backends are an experimental feature and the API may be subject to change.
+/usr/local/lib/python3.12/dist-packages/torch/nn/attention/flex_attention.py:2621: UserWarning: flex_attention called without torch.compile() - this will use an unfused implementation that materializes the full scores matrix instead of generating a fused kernel.
+
+SOLUTION: Use torch.compile(flex_attention)(...)
+
+If you want to debug your score_mod/mask_mod, you can set:
+torch.nn.attention.flex_attention._FLEX_ATTENTION_DISABLE_COMPILE_DEBUG = True
+
+This will allow you to use print statements or breakpoints. Note: This doesn't work with the backwards pass and may produce incorrect results.
+  _warn_once(
+Attention backends are an experimental feature and the API may be subject to change.
+[dit] backend flex: {"ok": true, "total_s": 20.8, "median_step_ms": 1712.5, "psnr_vs_native": 38.52}
+USDT:2026-12-11 08:11:18 4573:4573 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-11 08:11:20 4573:4573 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[dit] profile: {"note": "3 steps, whole pipeline, eager, native SDPA", "gpu_ms_total": 2626.7, "share_pct": {"gemm/conv": 54.4, "other": 28.8, "attention": 16.8}, "top": [{"kernel": "aten::addmm", "ms": 630.9, "pct": 24.0, "calls": 5244}, {"kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT192x224x64_MI16x16x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_", "ms": 351.8, "pct": 13.4, "calls": 720}, {"kernel": "aten::_flash_attention_forward", "ms": 220.8, "pct": 8.4, "calls": 417}, {"kernel": "_ZN5aiter24fmha_fwd_hd128_bf16_rtneE.kd", "ms": 211.1, "pct": 8.0, "calls": 360}, {"kernel": "Cijk_Alik
+W1211 08:11:28.856000 4573 torch/_inductor/heuristics/template/triton.py:197] ROCm origami GEMM selection is not supported on ROCm 10.0+ (detected 10.2); origami disabled.
+/usr/local/lib/python3.12/dist-packages/torch/_inductor/lowering.py:2827: UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[dit] compile: {"ok": true, "first_call_s": 162.7, "total_s": 4.28, "median_step_ms": 344.4, "psnr_vs_native": 34.69}
+[dit] DONE Qwen/Qwen-Image
+# 16: DiT inference on one MI300X (Diffusers), where the time goes
+
+## Wan-AI/Wan2.1-T2V-1.3B-Diffusers (video, 480x832x33, 20 steps, bf16)
+
+torch 2.15.0+rocm10.2.0 / diffusers 0.43.0 / AMD Instinct MI300X VF; load 18.6 s
+
+Baseline (native SDPA, eager): 11.43 s total, 446.9 ms per denoise step (CFG included), peak 22.3 GB. Stages (s): text_encoder 0.05, transformer 8.89, vae_decode 2.33, rest 0.16
+
+| attention backend | works on gfx942 | ms / step | total s | PSNR vs native (dB) |
+|---|---|---|---|---|
+| native | yes | 446.3 | 11.38 | identical |
+| _native_flash | yes | 445.8 | 11.35 | identical |
+| _native_efficient | yes | 444.6 | 11.3 | identical |
+| _native_math | yes | 2642.2 | 55.25 | 35.93 |
+| flash | no: RuntimeError: Flash Attention backend 'flash' is not usable because of missing package or  | - | - | - |
+| aiter_fa2_hub | yes | 448.1 | 11.38 | 20.9 |
+| flex | yes | 4356.5 | 89.55 | 36.27 |
+
+torch.compile(transformer): first call 51.4 s (compile), then 387.3 ms/step, 10.13 s total, PSNR 34.36 dB
+
+Profile (3 steps, whole pipeline, eager, native SDPA): GPU time share gemm/conv 61.5%, other 20.9%, attention 17.6%
+
+| kernel | ms | % | calls |
+|---|---|---|---|
+| `aten::miopen_convolution` | 1848.4 | 25.4 | 347 |
+| `_ZN2ck16tensor_operation6device12_GLOBAL__N_149kernel_grouped_conv_fwd` | 749.9 | 10.3 | 147 |
+| `aten::_flash_attention_forward` | 591.3 | 8.1 | 360 |
+| `_ZN5aiter24fmha_fwd_hd128_bf16_rtneE.kd` | 591.3 | 8.1 | 360 |
+| `_ZN2ck16tensor_operation6device12_GLOBAL__N_149kernel_grouped_conv_fwd` | 572.8 | 7.9 | 48 |
+| `aten::addmm` | 395.4 | 5.4 | 1836 |
+| `Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT384x192x64_MI16x16x1_SN` | 261.2 | 3.6 | 1260 |
+| `_ZN2ck16tensor_operation6device12_GLOBAL__N_149kernel_grouped_conv_fwd` | 208.6 | 2.9 | 56 |
+
+## Qwen/Qwen-Image (image, 1024x1024, 12 steps, bf16)
+
+torch 2.15.0+rocm10.2.0 / diffusers 0.43.0 / AMD Instinct MI300X VF; load 52.2 s
+
+Baseline (native SDPA, eager): 4.92 s total, 398.2 ms per denoise step (CFG included), peak 57.9 GB. Stages (s): text_encoder 0.05, transformer 4.77, vae_decode 0.08, rest 0.02
+
+| attention backend | works on gfx942 | ms / step | total s | PSNR vs native (dB) |
+|---|---|---|---|---|
+| native | yes | 399.5 | 4.92 | identical |
+| _native_flash | yes | 401.5 | 4.95 | identical |
+| _native_efficient | yes | 403.3 | 4.97 | identical |
+| _native_math | yes | 1122.7 | 13.62 | 30.81 |
+| flash | no: RuntimeError: Flash Attention backend 'flash' is not usable because of missing package or  | - | - | - |
+| aiter_fa2_hub | yes | 404.2 | 4.98 | 30.67 |
+| flex | yes | 1712.5 | 20.8 | 38.52 |
+
+torch.compile(transformer): first call 162.7 s (compile), then 344.4 ms/step, 4.28 s total, PSNR 34.69 dB
+
+Profile (3 steps, whole pipeline, eager, native SDPA): GPU time share gemm/conv 54.4%, other 28.8%, attention 16.8%
+
+| kernel | ms | % | calls |
+|---|---|---|---|
+| `aten::addmm` | 630.9 | 24.0 | 5244 |
+| `Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT192x224x64_MI16x16x1_SN` | 351.8 | 13.4 | 720 |
+| `aten::_flash_attention_forward` | 220.8 | 8.4 | 417 |
+| `_ZN5aiter24fmha_fwd_hd128_bf16_rtneE.kd` | 211.1 | 8.0 | 360 |
+| `Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT192x224x64_MI16x16x1_SN` | 202.1 | 7.7 | 1440 |
+| `aten::mul` | 104.2 | 4.0 | 7822 |
+| `aten::copy_` | 81.0 | 3.1 | 6298 |
+| `aten::add` | 58.0 | 2.2 | 6175 |
+
