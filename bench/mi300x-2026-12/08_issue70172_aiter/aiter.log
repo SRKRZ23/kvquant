@@ -1,0 +1,69 @@
+run_nightly start Tue Dec  8 05:14:47 UTC 2026
+VLLM 0.35.0rc1.dev376+g899943466 torch 2.14.0+rocm10.1.0 hip 7.16.26385
+STEP env 0.35.0rc1.dev376+g899943466 2.14.0+rocm10.1.0 7.16.26385
+/bin/sh: 1: rocm-smi: not found
+STEP engine Qwen/Qwen2.5-7B-Instruct kv=fp8_skipb
+(EngineCore pid=431) INFO 12-08 05:16:04 [kv_cache_utils.py:1218] GPU KV cache size: 5,031,936 tokens, Maximum concurrency for 32,768 tokens per request: 153.56x
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct fp8_skipb 3500 11.56
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct fp8_skipb 32000 75.38
+RESULT THRU Qwen/Qwen2.5-7B-Instruct fp8_skipb 384.6
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb multifieldqa_en 0.4881
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb hotpotqa 0.4018
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb 2wikimqa 0.4101
+RESULT CAPACITY Qwen/Qwen2.5-7B-Instruct fp8_skipb {'kv_cache_tokens': 5031936, 'max_concurrency': 153.56, 'kv_cache_gib': 155.37}
+STEP engine Qwen/Qwen2.5-7B-Instruct kv=fp8_skipb_aiter
+(EngineCore pid=708) INFO 12-08 05:19:22 [kv_cache_utils.py:1218] GPU KV cache size: 4,999,168 tokens, Maximum concurrency for 32,768 tokens per request: 152.56x
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter 3500 4.34
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter 32000 4.68
+RESULT THRU Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter 2315.4
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter multifieldqa_en 0.493
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter hotpotqa 0.3945
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter 2wikimqa 0.4066
+RESULT CAPACITY Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter {'kv_cache_tokens': 4999168, 'max_concurrency': 152.56, 'kv_cache_gib': 155.37}
+STEP engine Qwen/Qwen2.5-7B-Instruct kv=auto
+(EngineCore pid=1949) INFO 12-08 05:21:39 [kv_cache_utils.py:1218] GPU KV cache size: 2,859,008 tokens, Maximum concurrency for 32,768 tokens per request: 87.25x
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct auto 3500 4.29
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct auto 32000 4.77
+RESULT THRU Qwen/Qwen2.5-7B-Instruct auto 1074.5
+RESULT F1 Qwen/Qwen2.5-7B-Instruct auto multifieldqa_en 0.4859
+RESULT F1 Qwen/Qwen2.5-7B-Instruct auto hotpotqa 0.3941
+RESULT F1 Qwen/Qwen2.5-7B-Instruct auto 2wikimqa 0.4089
+RESULT CAPACITY Qwen/Qwen2.5-7B-Instruct auto {'kv_cache_tokens': 2859008, 'max_concurrency': 87.25, 'kv_cache_gib': 155.37}
+STEP engine Qwen/Qwen2.5-7B-Instruct kv=auto_aiter
+(EngineCore pid=2208) INFO 12-08 05:24:07 [kv_cache_utils.py:1218] GPU KV cache size: 2,857,984 tokens, Maximum concurrency for 32,768 tokens per request: 87.22x
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct auto_aiter 3500 4.32
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct auto_aiter 32000 4.82
+RESULT THRU Qwen/Qwen2.5-7B-Instruct auto_aiter 2094.0
+RESULT F1 Qwen/Qwen2.5-7B-Instruct auto_aiter multifieldqa_en 0.4922
+RESULT F1 Qwen/Qwen2.5-7B-Instruct auto_aiter hotpotqa 0.4
+RESULT F1 Qwen/Qwen2.5-7B-Instruct auto_aiter 2wikimqa 0.404
+RESULT CAPACITY Qwen/Qwen2.5-7B-Instruct auto_aiter {'kv_cache_tokens': 2857984, 'max_concurrency': 87.22, 'kv_cache_gib': 155.37}
+STEP engine Qwen/Qwen2.5-7B-Instruct kv=fp8_skipb_vimpl
+(EngineCore pid=2474) INFO 12-08 05:26:28 [kv_cache_utils.py:1218] GPU KV cache size: 5,031,936 tokens, Maximum concurrency for 32,768 tokens per request: 153.56x
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct fp8_skipb_vimpl 3500 11.55
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct fp8_skipb_vimpl 32000 75.14
+RESULT THRU Qwen/Qwen2.5-7B-Instruct fp8_skipb_vimpl 498.9
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb_vimpl multifieldqa_en 0.4881
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb_vimpl hotpotqa 0.4018
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb_vimpl 2wikimqa 0.4101
+RESULT CAPACITY Qwen/Qwen2.5-7B-Instruct fp8_skipb_vimpl {'kv_cache_tokens': 5031936, 'max_concurrency': 153.56, 'kv_cache_gib': 155.37}
+STEP engine Qwen/Qwen2.5-7B-Instruct kv=fp8_skipb_aiter_vimpl
+(EngineCore pid=2751) INFO 12-08 05:29:04 [kv_cache_utils.py:1218] GPU KV cache size: 4,999,168 tokens, Maximum concurrency for 32,768 tokens per request: 152.56x
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter_vimpl 3500 4.3
+RESULT SPEED Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter_vimpl 32000 4.63
+RESULT THRU Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter_vimpl 2353.0
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter_vimpl multifieldqa_en 0.493
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter_vimpl hotpotqa 0.3945
+RESULT F1 Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter_vimpl 2wikimqa 0.4066
+RESULT CAPACITY Qwen/Qwen2.5-7B-Instruct fp8_skipb_aiter_vimpl {'kv_cache_tokens': 4999168, 'max_concurrency': 152.56, 'kv_cache_gib': 155.37}
+STEP done
+===== VERDICT (Derenik's question) =====
+fp8_skipb         32k ms/tok: 75.38  (expect the ~62.8 #70172 regression)
+fp8_skipb_aiter   32k ms/tok: 4.68 (AITER_FA test)
+auto (bf16)       32k ms/tok: 4.77  (reference)
+  fp8_skipb              F1 mfqa/hotpot/2wiki: 0.4881/0.4018/0.4101  thru16x8k=384.6
+  fp8_skipb_aiter        F1 mfqa/hotpot/2wiki: 0.493/0.3945/0.4066  thru16x8k=2315.4
+  auto                   F1 mfqa/hotpot/2wiki: 0.4859/0.3941/0.4089  thru16x8k=1074.5
+  auto_aiter             F1 mfqa/hotpot/2wiki: 0.4922/0.4/0.404  thru16x8k=2094.0
+AITER_VERDICT: AITER_SIDESTEPS_70172
+AITER_DONE Tue Dec  8 05:30:22 UTC 2026
