@@ -19,10 +19,13 @@ double-count fix + the Wan VAE dtype test, `img/` = sample frames. Scripts: `dit
 | torch.compile(transformer) step | 387.3 ms (-13.3%) | 344.4 ms (-13.5%) |
 | torch.compile total / first-call compile | 10.13 s / 51.4 s | 4.28 s / 162.7 s |
 | torch.compile PSNR vs eager | 34.4 dB | 34.7 dB |
-| GPU time split (device kernels, 3 steps + decode) | GEMM/conv 61.0%, attention 17.3%, other 21.7% | GEMM/conv 56.8%, attention 16.7%, other 26.4% |
+| GPU time split (device kernels, window = 3 steps + one VAE decode; see per-step note below) | GEMM/conv 61.0%, attention 17.3%, other 21.7% | GEMM/conv 56.8%, attention 16.7%, other 26.4% |
 
-Amdahl: with attention at ~17% of GPU time, even an infinitely fast attention kernel caps the end-to-end gain at ~1.2x
-at these sizes. Sparse-attention claims (e.g. AMD VSA blog, forum topic 1024) apply to larger token counts.
+Per denoise step (corrected 2026-12-11 after Sergey Aleksanyan's question on the forum): the profile window is 3 steps
+plus one full VAE decode, which over-weights the VAE for Wan. Per step, attention is 213.6 ms of 446.9 ms = 48% for Wan
+(about 4.3 s of the 11.43 s 20-step run = 37%, so a perfect attention kernel caps the end-to-end gain near 1.6x, about
+1.9x on the transformer alone) and 73 ms of 398 ms = 18% for Qwen-Image (cap about 1.2x). So sparse attention is a real
+lever for Wan already at 480x832x33; GEMMs dominate Qwen-Image. Assumes constant attention time per step (fixed shape).
 
 ## Attention backends (diffusers dispatcher), ms/step and PSNR vs native
 
