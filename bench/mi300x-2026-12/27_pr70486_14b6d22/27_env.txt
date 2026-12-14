@@ -1,0 +1,5 @@
+GPU: AMD Instinct MI300X VF (gfx942:sramecc+:xnack-), 1 visible
+ROCm: ? (torch HIP 7.16.26385)
+torch: 2.14.0+rocm10.1.0
+vLLM: 0.35.0rc1.dev928+g44d15cc43 (commit 44d15cc43)
+PR #70486 head: 14b6d22a81f084c4bf3c4b9d374f7b948d2afd30
