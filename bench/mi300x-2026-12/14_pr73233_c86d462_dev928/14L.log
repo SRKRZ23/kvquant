@@ -1,0 +1,66 @@
+=== 14L waiter start Mon Dec 14 03:51:48 PM UTC 2026 ===
+=== ALL_DONE seen Mon Dec 14 09:29:48 PM UTC 2026, starting 14L ===
+vllm/models/hy_v4_flash/amd/attention.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/attention.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/attention.py: PATCHED
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py: PATCHED
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py: PATCHED
+APPLY_OK
+[serve] 14L_after  model=tencent/Hy4-flash  args: --load-format dummy --enforce-eager --trust-remote-code --language-model-only --hf-overrides "$(cat /shared-docker/65-amd-droplet-battery/results/14_over.json)"
+--- py-spy t=0s 21:30:15
+Process 174633: VLLM::EngineCore
+Python v3.14.10 (/usr/bin/python3.14)
+
+Thread 48304 (active): "MainThread"
+    DeviceContext.__torch_function__ (torch/utils/_device.py:122)
+    FlashEmbedding.__init__ (vllm/models/hy_v4_flash/common/engram.py:219)
+    FlashEngram.__init__ (vllm/models/hy_v4_flash/common/engram.py:360)
+    HYV4FlashModelMixin.init_engram (vllm/models/hy_v4_flash/common/model.py:66)
+    HYV4FlashModel.__init__ (vllm/models/hy_v4_flash/amd/model.py:80)
+    HYV4ForCausalLM.__init__ (vllm/models/hy_v4/amd/model.py:642)
+    HYV4FlashForCausalLM.__init__ (vllm/models/hy_v4_flash/amd/model.py:141)
+    initialize_model (vllm/model_executor/model_loader/utils.py:108)
+    instrument_otel.<locals>.sync_wrapper (vllm/tracing/otel.py:172)
+    init_vllm_registered_model (vllm/model_executor/models/utils.py:733)
+--- py-spy t=600s 21:40:29
+Process 174633: VLLM::EngineCore
+Python v3.14.10 (/usr/bin/python3.14)
+
+Thread 48304 (active): "MainThread"
+    HIPBackend.make_amdgcn (triton/backends/amd/compiler.py:562)
+    HIPBackend.add_stages.<locals>.<lambda> (triton/backends/amd/compiler.py:593)
+    compile (triton/compiler/compiler.py:327)
+    CachingAutotuner._precompile_config (torch/_inductor/runtime/triton_heuristics.py:1415)
+    CachingAutotuner._precompile_worker (torch/_inductor/runtime/triton_heuristics.py:827)
+    CachingAutotuner.precompile (torch/_inductor/runtime/triton_heuristics.py:804)
+    AsyncCompile.triton (torch/_inductor/async_compile.py:584)
+    <module> (cpsa6jw3gqflizzxzscska7k2i2xt6hnjbkvtxjr4gflzjglhns4.py:216)
+    _reload_python_module (torch/_inductor/runtime/compile_tasks.py:37)
+    PyCodeCache.load_by_key_path (torch/_inductor/codecache.py:4820)
+--- py-spy t=1200s 21:50:33
+Process 174633: VLLM::EngineCore
+Python v3.14.10 (/usr/bin/python3.14)
+
+Thread 48304 (active): "MainThread"
+    HIPBackend.make_amdgcn (triton/backends/amd/compiler.py:562)
+    HIPBackend.add_stages.<locals>.<lambda> (triton/backends/amd/compiler.py:593)
+    compile (triton/compiler/compiler.py:327)
+    CachingAutotuner._precompile_config (torch/_inductor/runtime/triton_heuristics.py:1415)
+    CachingAutotuner._precompile_worker (torch/_inductor/runtime/triton_heuristics.py:827)
+    CachingAutotuner.precompile (torch/_inductor/runtime/triton_heuristics.py:804)
+    AsyncCompile.triton (torch/_inductor/async_compile.py:584)
+    <module> (cpsa6jw3gqflizzxzscska7k2i2xt6hnjbkvtxjr4gflzjglhns4.py:216)
+    _reload_python_module (torch/_inductor/runtime/compile_tasks.py:37)
+    PyCodeCache.load_by_key_path (torch/_inductor/codecache.py:4820)
+[14L] startup_seconds=1520 healthy=1
+PROBE short OK prompt_tokens=5 completion_tokens=8 0.1s
+PROBE long_4k OK prompt_tokens=4401 completion_tokens=8 0.3s
+PROBE_ALL_OK
+restored vllm/models/hy_v4_flash/amd/attention.py
+restored vllm/models/hy_v4_flash/amd/compressed_indexer.py
+restored vllm/models/hy_v4_flash/amd/indexpool_ops.py
+=== 14L done Mon Dec 14 09:55:26 PM UTC 2026 ===
