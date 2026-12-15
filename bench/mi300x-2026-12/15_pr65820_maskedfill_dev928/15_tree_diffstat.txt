@@ -1,0 +1,2 @@
+ vllm/model_executor/layers/quantization/input_quant_fp8.py | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)

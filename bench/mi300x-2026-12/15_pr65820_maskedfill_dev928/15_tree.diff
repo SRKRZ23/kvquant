@@ -1,0 +1,20 @@
+diff --git a/vllm/model_executor/layers/quantization/input_quant_fp8.py b/vllm/model_executor/layers/quantization/input_quant_fp8.py
+index 1ea62aef4d..5ad1248e40 100644
+--- a/vllm/model_executor/layers/quantization/input_quant_fp8.py
++++ b/vllm/model_executor/layers/quantization/input_quant_fp8.py
+@@ -219,8 +219,13 @@ class QuantFP8(CustomOp):
+                     # Static-shape mask-multiply: boolean gather is
+                     # data-dependent and breaks torch.compile (Dynamo).
+                     rows = x.reshape(num_tokens, x.shape[-1])
+-                    keep = (~row_is_padding).to(rows.dtype).unsqueeze(-1)
+-                    x_max = (rows * keep).abs().max().unsqueeze(-1).to(torch.float32)
++                    x_max = (
++                        rows.masked_fill(row_is_padding.unsqueeze(-1), 0.0)
++                        .abs()
++                        .max()
++                        .unsqueeze(-1)
++                        .to(torch.float32)
++                    )
+ 
+             scale = (x_max / _FP8_MAX).clamp(min=_FP8_MIN_SCALING_FACTOR)
+         else:
