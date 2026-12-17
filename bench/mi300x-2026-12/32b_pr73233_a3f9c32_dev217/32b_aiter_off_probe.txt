@@ -1,0 +1,3 @@
+PROBE short OK prompt_tokens=5 completion_tokens=8 0.2s
+PROBE long_4k OK prompt_tokens=4401 completion_tokens=8 0.1s
+PROBE_ALL_OK

@@ -1,0 +1,6 @@
+arm=aiter_on_fp8ds env='VLLM_ROCM_USE_AITER=1 VLLM_ROCM_USE_AITER_TRITON_SPARSE_MLA=1' extra='--kv-cache-dtype fp8_ds_mla' startup_seconds=95 healthy=1
+(EngineCore pid=45612) INFO 12-17 13:06:58 [utils.py:486]   moe       |     1 | TritonExperts                               | language_model.model.layers.[1].mlp.experts.routed_experts
+(EngineCore pid=45612) INFO 12-17 13:06:58 [model_runner.py:481] Model loading took 10.3 GiB memory and 63.990825 seconds
+(EngineCore pid=45612) WARNING 12-17 13:07:02 [fused_moe.py:1492] Using default MoE config. Performance might be sub-opt
+(EngineCore pid=45612) INFO 12-17 13:07:04 [gpu_worker.py:906] Available KV cache memory: 176.11 GiB
+(EngineCore pid=45612) INFO 12-17 13:07:10 [core.py:440] init engine (profile, create kv cache, warmup model) took 12.58 s

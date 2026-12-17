@@ -1,0 +1,50 @@
+VZ_ETA [32b run] approx ~40-50 min (head a3f9c32: AITER on, AITER on + fp8_ds_mla, AITER off capped at 30 min)
+vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py hunk 1: applies
+vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py: PATCHED
+vllm/models/hy_v4_flash/amd/attention.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/attention.py: PATCHED
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py: PATCHED
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py: PATCHED
+APPLY_OK
+[serve] 32b_aiter_on  model=tencent/Hy4-flash  args: --load-format dummy --enforce-eager --trust-remote-code --language-model-only --hf-overrides "$(cat /shared-docker/65-amd-droplet-battery/32b_pr73233_a3f9c32/14_over.json)"
+[32b] aiter_on startup_seconds=101 healthy=1
+PROBE short OK prompt_tokens=5 completion_tokens=8 0.2s
+PROBE long_4k OK prompt_tokens=4401 completion_tokens=8 0.3s
+PROBE_ALL_OK
+arm=aiter_on env='VLLM_ROCM_USE_AITER=1 VLLM_ROCM_USE_AITER_TRITON_SPARSE_MLA=1' extra='' startup_seconds=101 healthy=1
+(EngineCore pid=45041) INFO 12-17 13:05:05 [utils.py:486]   moe       |     1 | TritonExperts             | language_model.model.layers.[1].mlp.experts.routed_experts
+(EngineCore pid=45041) INFO 12-17 13:05:05 [model_runner.py:481] Model loading took 10.3 GiB memory and 63.285587 seconds
+(EngineCore pid=45041) WARNING 12-17 13:05:10 [fused_moe.py:1492] Using default MoE config. Performance might be sub-opt
+(EngineCore pid=45041) INFO 12-17 13:05:13 [gpu_worker.py:906] Available KV cache memory: 176.11 GiB
+(EngineCore pid=45041) INFO 12-17 13:05:19 [core.py:440] init engine (profile, create kv cache, warmup model) took 13.38 s
+[serve] 32b_aiter_on_fp8ds  model=tencent/Hy4-flash  args: --load-format dummy --enforce-eager --trust-remote-code --language-model-only --kv-cache-dtype fp8_ds_mla --hf-overrides "$(cat /shared-docker/65-amd-droplet-battery/32b_pr73233_a3f9c32/14_over.json)"
+[32b] aiter_on_fp8ds startup_seconds=95 healthy=1
+PROBE short OK prompt_tokens=5 completion_tokens=8 0.2s
+PROBE long_4k OK prompt_tokens=4401 completion_tokens=8 0.3s
+PROBE_ALL_OK
+arm=aiter_on_fp8ds env='VLLM_ROCM_USE_AITER=1 VLLM_ROCM_USE_AITER_TRITON_SPARSE_MLA=1' extra='--kv-cache-dtype fp8_ds_mla' startup_seconds=95 healthy=1
+(EngineCore pid=45612) INFO 12-17 13:06:58 [utils.py:486]   moe       |     1 | TritonExperts                               | language_model.model.layers.[1].mlp.experts.routed_experts
+(EngineCore pid=45612) INFO 12-17 13:06:58 [model_runner.py:481] Model loading took 10.3 GiB memory and 63.990825 seconds
+(EngineCore pid=45612) WARNING 12-17 13:07:02 [fused_moe.py:1492] Using default MoE config. Performance might be sub-opt
+(EngineCore pid=45612) INFO 12-17 13:07:04 [gpu_worker.py:906] Available KV cache memory: 176.11 GiB
+(EngineCore pid=45612) INFO 12-17 13:07:10 [core.py:440] init engine (profile, create kv cache, warmup model) took 12.58 s
+[serve] 32b_aiter_off  model=tencent/Hy4-flash  args: --load-format dummy --enforce-eager --trust-remote-code --language-model-only --hf-overrides "$(cat /shared-docker/65-amd-droplet-battery/32b_pr73233_a3f9c32/14_over.json)"
+[32b] aiter_off startup_seconds=1454 healthy=1
+PROBE short OK prompt_tokens=5 completion_tokens=8 0.2s
+PROBE long_4k OK prompt_tokens=4401 completion_tokens=8 0.1s
+PROBE_ALL_OK
+arm=aiter_off env='' extra='' startup_seconds=1454 healthy=1
+(EngineCore pid=46164) INFO 12-17 13:08:49 [utils.py:486]   moe       |     1 | TritonExperts             | language_model.model.layers.[1].mlp.experts.routed_experts
+(EngineCore pid=46164) INFO 12-17 13:08:49 [model_runner.py:481] Model loading took 10.3 GiB memory and 63.353666 seconds
+(EngineCore pid=46164) WARNING 12-17 13:31:28 [fused_moe.py:1492] Using default MoE config. Performance might be sub-opt
+(EngineCore pid=46164) INFO 12-17 13:31:29 [gpu_worker.py:906] Available KV cache memory: 176.11 GiB
+(EngineCore pid=46164) INFO 12-17 13:31:35 [core.py:440] init engine (profile, create kv cache, warmup model) took 1366.30 s
+restored vllm/models/hy_v4_flash/amd/attention.py
+restored vllm/models/hy_v4_flash/amd/compressed_indexer.py
+restored vllm/models/hy_v4_flash/amd/indexpool_ops.py
+restored vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py
+VZ_VERDICT [32b_pr73233] run @a3f9c32: AITER on: startup_seconds=101 healthy=1; AITER on + fp8_ds_mla: startup_seconds=95 healthy=1; AITER off (cap 1800): startup_seconds=1454 healthy=1

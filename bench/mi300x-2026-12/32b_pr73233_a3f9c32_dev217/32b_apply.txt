@@ -1,0 +1,11 @@
+vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py hunk 1: applies
+vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py: PATCHED
+vllm/models/hy_v4_flash/amd/attention.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/attention.py: PATCHED
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/compressed_indexer.py: PATCHED
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 1: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py hunk 2: applies
+vllm/models/hy_v4_flash/amd/indexpool_ops.py: PATCHED
+APPLY_OK

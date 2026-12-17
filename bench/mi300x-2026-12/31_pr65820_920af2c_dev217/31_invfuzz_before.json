@@ -1,0 +1,821 @@
+{
+ "config": "q3_online_fp8_before",
+ "kw": {
+  "quantization": "fp8",
+  "model_impl": "vllm"
+ },
+ "model": "Qwen/Qwen3-8B",
+ "usable_probes": 8,
+ "fails": {
+  "solo": [
+   0,
+   8
+  ],
+  "cont_longer_t16": [
+   8,
+   8
+  ],
+  "cont_longer_t300": [
+   8,
+   8
+  ],
+  "cache_longer": [
+   0,
+   8
+  ],
+  "pad_3": [
+   8,
+   8
+  ],
+  "pad_5": [
+   8,
+   8
+  ],
+  "pad_7": [
+   8,
+   8
+  ],
+  "pad_13": [
+   8,
+   8
+  ],
+  "hot_peers": [
+   0,
+   8
+  ],
+  "aged": [
+   0,
+   8
+  ]
+ },
+ "detail": [
+  {
+   "sched": "cont_longer_t16",
+   "probe": 0,
+   "L": 700,
+   "out": "65dden\n\n static\u96c6\u56e2\u80a1\u4efd\u5e8f\u5217\u00a0Go onG\n\n",
+   "spec": {
+    "lens": [
+     3412,
+     700,
+     764
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "cont_longer_t300",
+   "probe": 0,
+   "L": 700,
+   "out": "6\u5403\u8fc7\u706b\u8f66\u6bcfiboardsToShowFP\n%@#",
+   "spec": {
+    "lens": [
+     3696,
+     700,
+     764
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "pad_3",
+   "probe": 0,
+   "L": 700,
+   "out": "6\u5bf9\u6297\n,  ,|# anonymously_switch_daemon6",
+   "spec": {
+    "lens": [
+     700,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_5",
+   "probe": 0,
+   "L": 700,
+   "out": "6\u948d\u7ce0 chattychangampcts.nl|( ,/.",
+   "spec": {
+    "lens": [
+     700,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_7",
+   "probe": 0,
+   "L": 700,
+   "out": "6XObject/- -olo Glow_bug/tiny puff_mini\u88d9\n",
+   "spec": {
+    "lens": [
+     700,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_13",
+   "probe": 0,
+   "L": 700,
+   "out": "6uD fucked={({.\ufffd\nEngine\u6b21\u8981\n committees\n;",
+   "spec": {
+    "lens": [
+     700,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "cont_longer_t16",
+   "probe": 1,
+   "L": 1300,
+   "out": "2-googletteszte_tcQn, lul Ebook.",
+   "spec": {
+    "lens": [
+     2812,
+     1300,
+     1364
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "cont_longer_t300",
+   "probe": 1,
+   "L": 1300,
+   "out": "2 CorinthiansINCT pylzc i.lytv\u044a \u0447\u043f\u0443\n\n",
+   "spec": {
+    "lens": [
+     3096,
+     1300,
+     1364
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "pad_3",
+   "probe": 1,
+   "L": 1300,
+   "out": "22\u7c7b\u98ce\u6e7f\u56e0\u5b50,39.\n\u5bf9\u4eba\u4f531 dint",
+   "spec": {
+    "lens": [
+     1300,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_5",
+   "probe": 1,
+   "L": 1300,
+   "out": "2\u534e\u800c\u4e0d\ufffd\u6263\u9664\u712f-ISDN\u63d0\u5021\u7684\u3002 \uff08",
+   "spec": {
+    "lens": [
+     1300,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_7",
+   "probe": 1,
+   "L": 1300,
+   "out": "21,affectognoclew OsmanowgroupName\naight",
+   "spec": {
+    "lens": [
+     1300,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_13",
+   "probe": 1,
+   "L": 1300,
+   "out": "2\u5957\u5496ovesr\u0131\u4fa0\u62ec Yugmd\nagar\u6240\u4ee5\u6211",
+   "spec": {
+    "lens": [
+     1300,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "cont_longer_t16",
+   "probe": 2,
+   "L": 1900,
+   "out": "1wdqwert\u76f8\u5173\u4eba\u5458\ufffd\u5a95typeparam canvassing the",
+   "spec": {
+    "lens": [
+     2212,
+     1900,
+     1964
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "cont_longer_t300",
+   "probe": 2,
+   "L": 1900,
+   "out": "1\u4f5c\u7b54_struct\n_MODIFIED IDEA Novitridek ",
+   "spec": {
+    "lens": [
+     2496,
+     1900,
+     1964
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "pad_3",
+   "probe": 2,
+   "L": 1900,
+   "out": "1\u53cd\u6b63four-disc\u8054\u8d5b\uff1f\u7cbe\u9ad3\u5728\u201c\\\\1ici",
+   "spec": {
+    "lens": [
+     1900,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_5",
+   "probe": 2,
+   "L": 1900,
+   "out": "1eaTROvel validation\u9019\u4e00\n\n[restart]]\u561b",
+   "spec": {
+    "lens": [
+     1900,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_7",
+   "probe": 2,
+   "L": 1900,
+   "out": "1\u4e00\u4e2a\u95ee\u9898\u53ef\u80fd\u6d89\u53ca\u7684ABAUBLIC_-_THE+\u864fryn",
+   "spec": {
+    "lens": [
+     1900,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_13",
+   "probe": 2,
+   "L": 1900,
+   "out": "10ffback,number \u0432\u043d\u0435\u8d4105\u7b26\ufffd detriment",
+   "spec": {
+    "lens": [
+     1900,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "cont_longer_t16",
+   "probe": 3,
+   "L": 2600,
+   "out": "2Inspectable \\\\\n(\"\\\\/-Selectable\u6982\u5ff5\u80a1\n\n#}\ufffd\ufffd\n\n",
+   "spec": {
+    "lens": [
+     1512,
+     2600,
+     2664
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "cont_longer_t300",
+   "probe": 3,
+   "L": 2600,
+   "out": "2L\u7fc09\u4e24\u5e74\u524d and \u2018 Rage Plenity PS4",
+   "spec": {
+    "lens": [
+     1796,
+     2600,
+     2664
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "pad_3",
+   "probe": 3,
+   "L": 2600,
+   "out": "2cis cata Retrying\n\u0435\u043d\u043a\u043e\u5d24 (\u75a3 Http.onreadystatechange",
+   "spec": {
+    "lens": [
+     2600,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_5",
+   "probe": 3,
+   "L": 2600,
+   "out": "2pacnen \u0434\u0435\u043a\ufffd\u4f59\u5bb6\ufffdarently_equitrixConversation",
+   "spec": {
+    "lens": [
+     2600,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_7",
+   "probe": 3,
+   "L": 2600,
+   "out": "2ected_reading/math\u4f43,\u0435\u043d\u044c\u043a\u0438\u043c\u0430HUD\n\u90fd\u8bf4",
+   "spec": {
+    "lens": [
+     2600,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_13",
+   "probe": 3,
+   "L": 2600,
+   "out": "21IALIZED\u0080\u0099\u53ea\u6015\u4e00levator\u200beccodeAfA",
+   "spec": {
+    "lens": [
+     2600,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "cont_longer_t16",
+   "probe": 4,
+   "L": 3400,
+   "out": "8 ideasangenimm_elsei \u043f\u043e\u043b\u043e\u0432wit \u1ea5y\u521a\u597d\u88ab\u91cd\u590d",
+   "spec": {
+    "lens": [
+     712,
+     3400,
+     3464
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "cont_longer_t300",
+   "probe": 4,
+   "L": 3400,
+   "out": "8(master_disierctstry Dane\\s'Cha/from the",
+   "spec": {
+    "lens": [
+     996,
+     3400,
+     3464
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "pad_3",
+   "probe": 4,
+   "L": 3400,
+   "out": "8\u2003madeis%%%%\noltaL=min_script apr",
+   "spec": {
+    "lens": [
+     3400,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_5",
+   "probe": 4,
+   "L": 3400,
+   "out": "86\u8bc3.,responsePortfolio\ntranslated_lengthsyrDACUN",
+   "spec": {
+    "lens": [
+     3400,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_7",
+   "probe": 4,
+   "L": 3400,
+   "out": "86\u5bf9\u4f60blackhol})(Y abstraction.utbxt Texture",
+   "spec": {
+    "lens": [
+     3400,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_13",
+   "probe": 4,
+   "L": 3400,
+   "out": "86\\\\ adoctr\u7119ained\n. frydinorst",
+   "spec": {
+    "lens": [
+     3400,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "cont_longer_t16",
+   "probe": 5,
+   "L": 1100,
+   "out": "16[\"odal SUSPIC7 rambling[zu]",
+   "spec": {
+    "lens": [
+     3012,
+     1100,
+     1164
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "cont_longer_t300",
+   "probe": 5,
+   "L": 1100,
+   "out": "1fal\u56de\u9996\u9304(cinema-adj_softc9\u8343\n\n",
+   "spec": {
+    "lens": [
+     3296,
+     1100,
+     1164
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "pad_3",
+   "probe": 5,
+   "L": 1100,
+   "out": "1inch\n\u86ed CoreData\nraphsonkolle\u662f\u57281",
+   "spec": {
+    "lens": [
+     1100,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_5",
+   "probe": 5,
+   "L": 1100,
+   "out": "1_visibility(\n,\u4e00\u679a\u8336\u5319Rule The unpaid foragem",
+   "spec": {
+    "lens": [
+     1100,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_7",
+   "probe": 5,
+   "L": 1100,
+   "out": "1AUT Mehrongsuoro-Csardi Ensemble Prof-oz",
+   "spec": {
+    "lens": [
+     1100,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_13",
+   "probe": 5,
+   "L": 1100,
+   "out": "1\u041a\u0410\ud53c\u5df4\u62c9\u6bcf\u4e2a\u6708\u7684\u4e0d\u540c\u65f6\u6bb5\u548c\u573a\u666f\u5de5",
+   "spec": {
+    "lens": [
+     1100,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "cont_longer_t16",
+   "probe": 6,
+   "L": 2200,
+   "out": "9}* \u4e0d\u5f97\u4e0d\u8bf48\u5b57\u7b2c\u4e00-binary\u8fd9\u4e2a\u884c\u4e1a\u5361aq\n\n",
+   "spec": {
+    "lens": [
+     1912,
+     2200,
+     2264
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "cont_longer_t300",
+   "probe": 6,
+   "L": 2200,
+   "out": "9\u7bd9\u0441\u043a\u0438\u043c \u043c\u0430\u0442\u0440\u0435\u0441.nc{st ]\n\uff08Second line",
+   "spec": {
+    "lens": [
+     2196,
+     2200,
+     2264
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "pad_3",
+   "probe": 6,
+   "L": 2200,
+   "out": "9\u70e7\u5c60\u4e0a\u4f4d\u4e03\u5206 pst1\nankaeks",
+   "spec": {
+    "lens": [
+     2200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_5",
+   "probe": 6,
+   "L": 2200,
+   "out": "9ilig.2\u4ec6erb&D\u8d85\u989d\u52aak\u0131opooh",
+   "spec": {
+    "lens": [
+     2200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_7",
+   "probe": 6,
+   "L": 2200,
+   "out": "9xECR\u68c0\u7d22\u7684\u5c31\u662f\u6d4b\u8bd5 \u3014 on \u6709\u4fe1\u5fc3",
+   "spec": {
+    "lens": [
+     2200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_13",
+   "probe": 6,
+   "L": 2200,
+   "out": "98.life-ndamnic5\u878d\u4e3a\u4e00\u4f53\u5e76",
+   "spec": {
+    "lens": [
+     2200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "cont_longer_t16",
+   "probe": 7,
+   "L": 3000,
+   "out": "2Robe\n/MPLASH ipz- \u001b[1",
+   "spec": {
+    "lens": [
+     1112,
+     3000,
+     3064
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "cont_longer_t300",
+   "probe": 7,
+   "L": 3000,
+   "out": "2iteDatabase canary badges \u00bb\n\n**S\u043e\u0444tek-Cipher",
+   "spec": {
+    "lens": [
+     1396,
+     3000,
+     3064
+    ],
+    "budget": 4096
+   }
+  },
+  {
+   "sched": "pad_3",
+   "probe": 7,
+   "L": 3000,
+   "out": "20\u6d82\u62b9\nBear\u9aa2\ufffd\ufffd #__1snow\u7684\u7cbe\u795e\u5b9e\u8d28",
+   "spec": {
+    "lens": [
+     3000,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_5",
+   "probe": 7,
+   "L": 3000,
+   "out": "2P\u30e9\u30fc\u5668\u6750\u719f\u77f3\u818f next_moveStatusLabel\n\n\n humor",
+   "spec": {
+    "lens": [
+     3000,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_7",
+   "probe": 7,
+   "L": 3000,
+   "out": "2akis ama unins /\u1420.generated @}onal\n\u4fdd\u8350\n",
+   "spec": {
+    "lens": [
+     3000,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "sched": "pad_13",
+   "probe": 7,
+   "L": 3000,
+   "out": "21 EnumJp8rd \u00dczosan\u4e09\u4ee3",
+   "spec": {
+    "lens": [
+     3000,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  }
+ ]
+}

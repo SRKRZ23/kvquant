@@ -1,0 +1,5 @@
+arm=aiter_on env='VLLM_ROCM_USE_AITER=1 VLLM_ROCM_USE_AITER_TRITON_SPARSE_MLA=1' startup_seconds=151 healthy=1
+(EngineCore pid=1113) INFO 12-17 09:44:19 [utils.py:486]   moe       |     1 | AiterUnquantizedExperts   | language_model.model.layers.[1].mlp.experts.routed_experts
+(EngineCore pid=1113) INFO 12-17 09:44:19 [model_runner.py:481] Model loading took 10.3 GiB memory and 72.038576 seconds
+(EngineCore pid=1113) INFO 12-17 09:44:45 [gpu_worker.py:906] Available KV cache memory: 176.23 GiB
+(EngineCore pid=1113) INFO 12-17 09:45:02 [core.py:440] init engine (profile, create kv cache, warmup model) took 42.27 s

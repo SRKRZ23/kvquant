@@ -1,0 +1,40 @@
+VZ_ETA [31b run] approx ~30-50 min (ccache build + fuzzer after)
+stock vllm 0.36.0rc1.dev217+g124544149
+is_padding references in stock: 411
+===== A. BEFORE skipped in 31b: reusing 31_invfuzz_before.json / 31_mask_before.json from the main run =====
+===== B. BUILD PR onto this nightly 15:35 =====
+using the PR diff at run time (199 lines, head 920af2c30f)
+pr_on_nightly_124544149
+FORM masked_fill already in the PR tree, nothing to change
+build=yes in 170 s
+built vllm 0.36.0rc1.dev217+g124544149.d20261217
+===== C. AFTER (PR build) 15:38 =====
+(MainProcess pid=3921) INFO 12-17 15:39:39 [hf.py:774] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=3921) WARNING 12-17 15:39:40 [utils.py:475] lm_head skinny-GEMM guard engaged: weight (151936, 4096) (1244659712 bytes) exceeds the weight cap 268435456 (VLLM_SKINNY_GEMM_MAX_WEIGHT_BYTES, or the hardware memory-side cache size when unset) at n=3; skipping wvSplitK for the generic GEMM fall-through
+(MainProcess pid=3921) WARNING 12-17 15:39:40 [utils.py:475] lm_head skinny-GEMM guard engaged: weight (151936, 4096) (1244659712 bytes) exceeds the weight cap 268435456 (VLLM_SKINNY_GEMM_MAX_WEIGHT_BYTES, or the hardware memory-side cache size when unset) at n=5; skipping wvSplitK for the generic GEMM fall-through
+(MainProcess pid=3921) WARNING 12-17 15:39:40 [utils.py:475] lm_head skinny-GEMM guard engaged: weight (151936, 4096) (1244659712 bytes) exceeds the weight cap 268435456 (VLLM_SKINNY_GEMM_MAX_WEIGHT_BYTES, or the hardware memory-side cache size when unset) at n=4; skipping wvSplitK for the generic GEMM fall-through
+RESULT INVFUZZ q3_online_fp8_after {"solo": "0/8", "cont_longer_t16": "0/8", "cont_longer_t300": "0/8", "cache_longer": "0/8", "pad_3": "0/8", "pad_5": "0/8", "pad_7": "0/8", "pad_13": "0/8", "hot_peers": "0/8", "aged": "0/8"}
+# 15: PR #65820 (skip padding rows in dynamic per-tensor FP8 scale) re-test on MI300X
+
+- stock: stock vllm 0.36.0rc1.dev217+g124544149; PR head 920af2c30f; build mode: pr_on_nightly_124544149
+- forward_native form tested (masked_fill, see shangrilar 12-14): FORM masked_fill already in the PR tree, nothing to change
+- build=yes in 170 s; built vllm 0.36.0rc1.dev217+g124544149.d20261217
+- fuzzer model: Qwen/Qwen3-8B, online fp8 (`quantization=fp8`), full HIP graphs, 8 usable probes
+
+| schedule | stock nightly | PR build |
+|---|---|---|
+| aged | 0/8 | 0/8 |
+| cache_longer | 0/8 | 0/8 |
+| cont_longer_t16 | 8/8 | 0/8 |
+| cont_longer_t300 | 8/8 | 0/8 |
+| hot_peers | 0/8 | 0/8 |
+| pad_13 | 8/8 | 0/8 |
+| pad_3 | 8/8 | 0/8 |
+| pad_5 | 8/8 | 0/8 |
+| pad_7 | 8/8 | 0/8 |
+| solo | 0/8 | 0/8 |
+
+get_moe_padding_mask(): stock 0 calls: 0 None, 0 tensor (0 with padding rows); PR build 0 calls: 0 None, 0 tensor (0 with padding rows)
+
+VERDICT: FIXED on this path: padded schedules fail on stock and pass on the PR build
+VZ_VERDICT [31b_pr65820_after] run: rc=0; VERDICT: FIXED on this path: padded schedules fail on stock and pass on the PR build
