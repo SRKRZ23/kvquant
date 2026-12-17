@@ -1,0 +1,3 @@
+(MainProcess pid=52406) INFO 12-17 14:54:36 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'kv_cache_dtype': 'fp8', 'enable_prefix_caching': True}
+      1 Cannot use ROCm custom paged attention
+      1 Overriding with ROCM_ATTN

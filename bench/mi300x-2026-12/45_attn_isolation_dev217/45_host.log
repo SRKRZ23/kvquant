@@ -1,0 +1,206 @@
+VZ_ETA [45 run] approx ~40-50 min (4 arms x 128K c1)
+
+[45] ===== arm=default env='' args='' 15:40 =====
+[serve] 45_default  model=Qwen/Qwen3-Coder-Next-FP8  args: 
+(MainProcess pid=54333) INFO 12-17 15:40:19 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'enable_prefix_caching': True}
+attention |    36 | GDN_ATTN                                             | model.layers.[0-46 (36)].linear_attn
+attention |    12 | ROCM_ATTN                                            | model.layers.[3-47 (12)].self_attn.attn
+linear    |   170 | unquantized [w=bfloat16]                             | model.embed_tokens, model.layers.[0-46 (36)].linear_attn.{conv1d,in_proj_ba
+linear    |   192 | TritonFp8BlockLinearKernel                           | model.layers.[0-46 (36)].linear_attn.{in_proj_qkvz,out_proj}, model.layers.
+moe       |    48 | TritonExperts [w=float8_e4m3fnuz, a=float8_e4m3fnuz] | model.layers.[0-47].mlp.experts.routed_experts
+W1217 15:40:26.202254   54463 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+W1217 15:40:26.243412   54463 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+(EngineCore pid=54463) INFO 12-17 15:41:00 [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x767852496a30>, trust_remote_code=False, seed=0, num_prompts=2, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=129024, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, random_mm_video_encode_fps=30.0, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai', base_url=None, host='127.0.0.1', port=8001, endpoint='/v1/completions', header=None, max_concurrency=1, model='Qwen/Qwen3-Coder-Next-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/shared-docker/65-amd-droplet-battery/results', result_filename='45_default_c1.json', ignore_eos=False, self_timed=None, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-adb76a31-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 3014.23it/s]
+(MainProcess pid=55459) INFO 12-17 15:43:47 [utils.py:88] Sampling input_len from [129024, 129024] and output_len from [256, 256]
+  0%|          | 0/2 [00:00<?, ?it/s]WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 1
+ 50%|█████     | 1/2 [01:03<01:03, 63.53s/it]100%|██████████| 2/2 [02:07<00:00, 63.51s/it]100%|██████████| 2/2 [02:07<00:00, 63.52s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     2         
+Failed requests:                         0         
+Maximum request concurrency:             1         
+Benchmark duration (s):                  127.03    
+Total input tokens:                      258048    
+Total generated tokens:                  512       
+Request throughput (req/s):              0.02      
+Output token throughput (tok/s):         4.03      
+Peak output token throughput (tok/s):    5.98      
+Peak concurrent requests:                2.00      
+Total token throughput (tok/s):          2035.41   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          14682.84  
+Median TTFT (ms):                        14682.84  
+P99 TTFT (ms):                           14687.12  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          191.50    
+Median TPOT (ms):                        191.50    
+P99 TPOT (ms):                           191.55    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           190.75    
+Median ITL (ms):                         191.51    
+P99 ITL (ms):                            192.07    
+==================================================
+
+[45] ===== arm=triton_attn env='' args='--attention-backend TRITON_ATTN' 15:46 =====
+[serve] 45_triton_attn  model=Qwen/Qwen3-Coder-Next-FP8  args: --attention-backend TRITON_ATTN
+(MainProcess pid=55591) INFO 12-17 15:46:19 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'TRITON_ATTN', 'enable_prefix_caching': True}
+attention |    36 | GDN_ATTN                                             | model.layers.[0-46 (36)].linear_attn
+attention |    12 | TRITON_ATTN                                          | model.layers.[3-47 (12)].self_attn.attn
+linear    |   170 | unquantized [w=bfloat16]                             | model.embed_tokens, model.layers.[0-46 (36)].linear_attn.{conv1d,in_proj_ba
+linear    |   192 | TritonFp8BlockLinearKernel                           | model.layers.[0-46 (36)].linear_attn.{in_proj_qkvz,out_proj}, model.layers.
+moe       |    48 | TritonExperts [w=float8_e4m3fnuz, a=float8_e4m3fnuz] | model.layers.[0-47].mlp.experts.routed_experts
+W1217 15:46:25.228815   55721 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+W1217 15:46:25.268411   55721 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+(EngineCore pid=55721) INFO 12-17 15:46:57 [interface.py:1231] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x767173a85900>, trust_remote_code=False, seed=0, num_prompts=2, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=129024, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, random_mm_video_encode_fps=30.0, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai', base_url=None, host='127.0.0.1', port=8001, endpoint='/v1/completions', header=None, max_concurrency=1, model='Qwen/Qwen3-Coder-Next-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/shared-docker/65-amd-droplet-battery/results', result_filename='45_triton_attn_c1.json', ignore_eos=False, self_timed=None, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-50f686f6-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 3030.75it/s]
+(MainProcess pid=56680) INFO 12-17 15:49:36 [utils.py:88] Sampling input_len from [129024, 129024] and output_len from [256, 256]
+  0%|          | 0/2 [00:00<?, ?it/s]WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 1
+ 50%|█████     | 1/2 [00:26<00:26, 26.64s/it]100%|██████████| 2/2 [00:53<00:00, 26.71s/it]100%|██████████| 2/2 [00:53<00:00, 26.70s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     2         
+Failed requests:                         0         
+Maximum request concurrency:             1         
+Benchmark duration (s):                  53.40     
+Total input tokens:                      258048    
+Total generated tokens:                  512       
+Request throughput (req/s):              0.04      
+Output token throughput (tok/s):         9.59      
+Peak output token throughput (tok/s):    108.58    
+Peak concurrent requests:                2.00      
+Total token throughput (tok/s):          4841.68   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          24376.06  
+Median TTFT (ms):                        24376.06  
+P99 TTFT (ms):                           24434.02  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          9.12      
+Median TPOT (ms):                        9.12      
+P99 TPOT (ms):                           9.12      
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           9.08      
+Median ITL (ms):                         9.12      
+P99 ITL (ms):                            9.26      
+==================================================
+
+[45] ===== arm=aiter_attn env='' args='--attention-backend ROCM_AITER_UNIFIED_ATTN' 15:50 =====
+[serve] 45_aiter_attn  model=Qwen/Qwen3-Coder-Next-FP8  args: --attention-backend ROCM_AITER_UNIFIED_ATTN
+(MainProcess pid=56813) INFO 12-17 15:50:54 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True}
+attention |    36 | GDN_ATTN                                             | model.layers.[0-46 (36)].linear_attn
+attention |    12 | ROCM_AITER_UNIFIED_ATTN                              | model.layers.[3-47 (12)].self_attn.attn
+linear    |   170 | unquantized [w=bfloat16]                             | model.embed_tokens, model.layers.[0-46 (36)].linear_attn.{conv1d,in_proj_ba
+linear    |   192 | TritonFp8BlockLinearKernel                           | model.layers.[0-46 (36)].linear_attn.{in_proj_qkvz,out_proj}, model.layers.
+moe       |    48 | TritonExperts [w=float8_e4m3fnuz, a=float8_e4m3fnuz] | model.layers.[0-47].mlp.experts.routed_experts
+W1217 15:51:00.483326   56942 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+W1217 15:51:00.520002   56942 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+(EngineCore pid=56942) INFO 12-17 15:51:33 [interface.py:1231] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x76902f6f19b0>, trust_remote_code=False, seed=0, num_prompts=2, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=129024, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, random_mm_video_encode_fps=30.0, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai', base_url=None, host='127.0.0.1', port=8001, endpoint='/v1/completions', header=None, max_concurrency=1, model='Qwen/Qwen3-Coder-Next-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/shared-docker/65-amd-droplet-battery/results', result_filename='45_aiter_attn_c1.json', ignore_eos=False, self_timed=None, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-195d14b4-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2605.16it/s]
+(MainProcess pid=57571) INFO 12-17 15:52:34 [utils.py:88] Sampling input_len from [129024, 129024] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 1
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:12<00:12, 12.07s/it]100%|██████████| 2/2 [00:24<00:00, 12.08s/it]100%|██████████| 2/2 [00:24<00:00, 12.08s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     2         
+Failed requests:                         0         
+Maximum request concurrency:             1         
+Benchmark duration (s):                  24.15     
+Total input tokens:                      258048    
+Total generated tokens:                  512       
+Request throughput (req/s):              0.08      
+Output token throughput (tok/s):         21.20     
+Peak output token throughput (tok/s):    123.52    
+Peak concurrent requests:                2.00      
+Total token throughput (tok/s):          10704.67  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          10029.01  
+Median TTFT (ms):                        10029.01  
+P99 TTFT (ms):                           10030.56  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          8.03      
+Median TPOT (ms):                        8.03      
+P99 TPOT (ms):                           8.03      
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           8.00      
+Median ITL (ms):                         8.03      
+P99 ITL (ms):                            8.14      
+==================================================
+
+[45] ===== arm=aiter_all env='VLLM_ROCM_USE_AITER=1' args='--attention-backend ROCM_AITER_UNIFIED_ATTN' 15:53 =====
+[serve] 45_aiter_all  model=Qwen/Qwen3-Coder-Next-FP8  args: --attention-backend ROCM_AITER_UNIFIED_ATTN
+(MainProcess pid=57704) INFO 12-17 15:53:23 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True}
+attention |    36 | GDN_ATTN                                                    | model.layers.[0-46 (36)].linear_attn
+attention |    12 | ROCM_AITER_UNIFIED_ATTN                                     | model.layers.[3-47 (12)].self_attn.attn
+linear    |   170 | unquantized [w=bfloat16]                                    | model.embed_tokens, model.layers.[0-46 (36)].linear_attn.{conv1d,in_
+linear    |   192 | AiterFp8BlockLinearKernel                                   | model.layers.[0-46 (36)].linear_attn.{in_proj_qkvz,out_proj}, model.
+moe       |    48 | AiterFp8BlockExperts [w=float8_e4m3fnuz, a=float8_e4m3fnuz] | model.layers.[0-47].mlp.experts.routed_experts
+W1217 15:53:29.777527   57833 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+W1217 15:53:29.814617   57833 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+(EngineCore pid=57833) INFO 12-17 15:54:03 [interface.py:1231] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7b87f38a99b0>, trust_remote_code=False, seed=0, num_prompts=2, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=129024, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, random_mm_video_encode_fps=30.0, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai', base_url=None, host='127.0.0.1', port=8001, endpoint='/v1/completions', header=None, max_concurrency=1, model='Qwen/Qwen3-Coder-Next-FP8', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/shared-docker/65-amd-droplet-battery/results', result_filename='45_aiter_all_c1.json', ignore_eos=False, self_timed=None, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-87e8e27e-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2392.98it/s]
+(MainProcess pid=58794) INFO 12-17 15:56:37 [utils.py:88] Sampling input_len from [129024, 129024] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 1
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:11<00:11, 11.80s/it]100%|██████████| 2/2 [00:23<00:00, 11.80s/it]100%|██████████| 2/2 [00:23<00:00, 11.80s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     2         
+Failed requests:                         0         
+Maximum request concurrency:             1         
+Benchmark duration (s):                  23.60     
+Total input tokens:                      258048    
+Total generated tokens:                  512       
+Request throughput (req/s):              0.08      
+Output token throughput (tok/s):         21.69     
+Peak output token throughput (tok/s):    158.38    
+Peak concurrent requests:                2.00      
+Total token throughput (tok/s):          10954.60  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          10210.27  
+Median TTFT (ms):                        10210.27  
+P99 TTFT (ms):                           10213.28  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          6.24      
+Median TPOT (ms):                        6.24      
+P99 TPOT (ms):                           6.24      
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           6.21      
+Median ITL (ms):                         6.24      
+P99 ITL (ms):                            6.33      
+==================================================
+# 45 attention isolation, Qwen3-Coder-Next-FP8, 128K input, 256 output, c1 x 2, one MI300X, same build
+
+| arm | self-attn backend | linear | moe | TTFT s | ms/token | ITL p99 ms |
+|---|---|---|---|---|---|---|
+| default | ROCM_ATTN | TritonFp8BlockLinearKernel | TritonExperts | 14.7 | 191.5 | 192.1 |
+| triton_attn | TRITON_ATTN | TritonFp8BlockLinearKernel | TritonExperts | 24.4 | 9.1 | 9.3 |
+| aiter_attn | ROCM_AITER_UNIFIED_ATTN | TritonFp8BlockLinearKernel | TritonExperts | 10.0 | 8.0 | 8.1 |
+| aiter_all | ROCM_AITER_UNIFIED_ATTN | AiterFp8BlockLinearKernel | AiterFp8BlockExperts | 10.2 | 6.2 | 6.3 |
+VZ_VERDICT [45_attn_isolation] run:  default   191.5  ms/tok;  triton_attn   9.1  ms/tok;  aiter_attn   8.0  ms/tok;  aiter_all   6.2  ms/tok; 

@@ -1,0 +1,498 @@
+{
+ "summary": {
+  "label": "turboquant_4bit_nc",
+  "model": "Qwen/Qwen3-Coder-Next-FP8",
+  "ctx": 131072,
+  "prompt_tokens_sized": 128865,
+  "n": 10,
+  "k": 4,
+  "seed": 133,
+  "mean_gap_s": 15.0,
+  "deadline": {
+   "ttft_s": 30.0,
+   "tpot_ms": 100.0
+  },
+  "req_timeout_s": 600.0,
+  "haystack_sha": "9ce8313c18d69352",
+  "schedule_sha": "95092bd8dd25f9f7",
+  "correct": 10,
+  "on_time": 6,
+  "good": 6,
+  "missing": 0,
+  "wall_s": 147.2,
+  "idle_wait_before_s": 0.0,
+  "idle_wait_after_s": 0.0
+ },
+ "rows": [
+  {
+   "q": 0,
+   "arrival_s": 0.0,
+   "depths": [
+    0.345,
+    0.543,
+    0.616,
+    0.701
+   ],
+   "needles": [
+    [
+     "LANTERN",
+     "906305"
+    ],
+    [
+     "SAFFRON",
+     "745492"
+    ],
+    [
+     "OBSIDIAN",
+     "947551"
+    ],
+    [
+     "JUNIPER",
+     "909261"
+    ]
+   ],
+   "prompt_sha": "3a9ee08d298f9be6",
+   "send_late_s": 0.0,
+   "ttft_s": 9.199,
+   "tpot_ms": 34.14,
+   "e2e_s": 11.419,
+   "out_tokens": 65,
+   "prompt_tokens": 128877,
+   "reply": "```json\n{\n  \"LANTERN\": \"906305\",\n  \"SAFFRON\": \"745492\",\n  \"OBSIDIAN\": \"947551\",\n  \"JUNIPER\": \"909261\"\n}\n```",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 1,
+   "arrival_s": 20.442,
+   "depths": [
+    0.426,
+    0.107,
+    0.845,
+    0.973
+   ],
+   "needles": [
+    [
+     "TUNDRA",
+     "329195"
+    ],
+    [
+     "JUNIPER",
+     "107059"
+    ],
+    [
+     "OBSIDIAN",
+     "495013"
+    ],
+    [
+     "HALCYON",
+     "628068"
+    ]
+   ],
+   "prompt_sha": "d3c643e813665693",
+   "send_late_s": 0.0,
+   "ttft_s": 8.486,
+   "tpot_ms": 173.67,
+   "e2e_s": 19.644,
+   "out_tokens": 65,
+   "prompt_tokens": 128876,
+   "reply": "```json\n{\n  \"TUNDRA\": \"329195\",\n  \"JUNIPER\": \"107059\",\n  \"OBSIDIAN\": \"495013\",\n  \"HALCYON\": \"628068\"\n}\n```",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 2,
+   "arrival_s": 28.28,
+   "depths": [
+    0.133,
+    0.693,
+    0.102,
+    0.968
+   ],
+   "needles": [
+    [
+     "JUNIPER",
+     "173435"
+    ],
+    [
+     "HALCYON",
+     "705610"
+    ],
+    [
+     "KESTREL",
+     "234669"
+    ],
+    [
+     "TUNDRA",
+     "751705"
+    ]
+   ],
+   "prompt_sha": "f36d71a2580156e8",
+   "send_late_s": 0.0,
+   "ttft_s": 9.508,
+   "tpot_ms": 41.01,
+   "e2e_s": 12.127,
+   "out_tokens": 64,
+   "prompt_tokens": 128873,
+   "reply": "```json\n{\n  \"JUNIPER\": \"173435\",\n  \"HALCYON\": \"705610\",\n  \"KESTREL\": \"234669\",\n  \"TUNDRA\": \"751705\"\n}\n```",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 3,
+   "arrival_s": 59.869,
+   "depths": [
+    0.396,
+    0.475,
+    0.278,
+    0.601
+   ],
+   "needles": [
+    [
+     "BASALT",
+     "343288"
+    ],
+    [
+     "CINDER",
+     "290195"
+    ],
+    [
+     "QUASAR",
+     "364460"
+    ],
+    [
+     "LANTERN",
+     "207862"
+    ]
+   ],
+   "prompt_sha": "23800bab98d4d08d",
+   "send_late_s": 0.0,
+   "ttft_s": 8.486,
+   "tpot_ms": 34.12,
+   "e2e_s": 10.603,
+   "out_tokens": 62,
+   "prompt_tokens": 128868,
+   "reply": "```json\n{\n  \"BASALT\": \"343288\",\n  \"CINDER\": \"290195\",\n  \"QUASAR\": \"364460\",\n  \"LANTERN\": \"207862\"\n}\n```",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 4,
+   "arrival_s": 71.817,
+   "depths": [
+    0.288,
+    0.591,
+    0.428,
+    0.909
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "522217"
+    ],
+    [
+     "HALCYON",
+     "676881"
+    ],
+    [
+     "QUASAR",
+     "289365"
+    ],
+    [
+     "JUNIPER",
+     "561987"
+    ]
+   ],
+   "prompt_sha": "c854c7f304d6f705",
+   "send_late_s": 0.0,
+   "ttft_s": 8.502,
+   "tpot_ms": 190.13,
+   "e2e_s": 19.382,
+   "out_tokens": 58,
+   "prompt_tokens": 128873,
+   "reply": "```json\n{\"ORCHID\": \"522217\", \"HALCYON\": \"676881\", \"QUASAR\": \"289365\", \"JUNIPER\": \"561987\"}\n```",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 5,
+   "arrival_s": 78.69,
+   "depths": [
+    0.117,
+    0.025,
+    0.661,
+    0.783
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "970256"
+    ],
+    [
+     "MERIDIAN",
+     "487364"
+    ],
+    [
+     "HALCYON",
+     "251100"
+    ],
+    [
+     "JUNIPER",
+     "139224"
+    ]
+   ],
+   "prompt_sha": "1c3a31cbaad51bb5",
+   "send_late_s": 0.0,
+   "ttft_s": 10.466,
+   "tpot_ms": 40.28,
+   "e2e_s": 13.038,
+   "out_tokens": 64,
+   "prompt_tokens": 128875,
+   "reply": "```json\n{\n  \"ORCHID\": \"970256\",\n  \"MERIDIAN\": \"487364\",\n  \"HALCYON\": \"251100\",\n  \"JUNIPER\": \"139224\"\n}\n```",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 6,
+   "arrival_s": 99.715,
+   "depths": [
+    0.757,
+    0.65,
+    0.924,
+    0.431
+   ],
+   "needles": [
+    [
+     "MERIDIAN",
+     "445821"
+    ],
+    [
+     "LANTERN",
+     "418285"
+    ],
+    [
+     "KESTREL",
+     "199093"
+    ],
+    [
+     "TUNDRA",
+     "587076"
+    ]
+   ],
+   "prompt_sha": "84d3ad8bade8b55d",
+   "send_late_s": 0.0,
+   "ttft_s": 8.61,
+   "tpot_ms": 176.52,
+   "e2e_s": 19.596,
+   "out_tokens": 63,
+   "prompt_tokens": 128868,
+   "reply": "```json\n{\n  \"MERIDIAN\": \"445821\",\n  \"LANTERN\": \"418285\",\n  \"KESTREL\": \"199093\",\n  \"TUNDRA\": \"587076\"\n}\n```",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 7,
+   "arrival_s": 102.078,
+   "depths": [
+    0.709,
+    0.193,
+    0.918,
+    0.889
+   ],
+   "needles": [
+    [
+     "CINDER",
+     "419337"
+    ],
+    [
+     "BASALT",
+     "109153"
+    ],
+    [
+     "ORCHID",
+     "808437"
+    ],
+    [
+     "QUASAR",
+     "188558"
+    ]
+   ],
+   "prompt_sha": "726b86c45a600908",
+   "send_late_s": 0.0,
+   "ttft_s": 14.979,
+   "tpot_ms": 41.07,
+   "e2e_s": 17.519,
+   "out_tokens": 62,
+   "prompt_tokens": 128870,
+   "reply": "```json\n{\n  \"CINDER\": \"419337\",\n  \"BASALT\": \"109153\",\n  \"ORCHID\": \"808437\",\n  \"QUASAR\": \"188558\"\n}\n```",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 8,
+   "arrival_s": 126.952,
+   "depths": [
+    0.189,
+    0.65,
+    0.652,
+    0.581
+   ],
+   "needles": [
+    [
+     "CINDER",
+     "829045"
+    ],
+    [
+     "QUASAR",
+     "792151"
+    ],
+    [
+     "JUNIPER",
+     "331925"
+    ],
+    [
+     "TUNDRA",
+     "662961"
+    ]
+   ],
+   "prompt_sha": "203e0e74e6fd32b2",
+   "send_late_s": 0.0,
+   "ttft_s": 8.504,
+   "tpot_ms": 176.57,
+   "e2e_s": 19.494,
+   "out_tokens": 63,
+   "prompt_tokens": 128870,
+   "reply": "```json\n{\n  \"CINDER\": \"829045\",\n  \"QUASAR\": \"792151\",\n  \"JUNIPER\": \"331925\",\n  \"TUNDRA\": \"662961\"\n}\n```",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 9,
+   "arrival_s": 135.832,
+   "depths": [
+    0.358,
+    0.264,
+    0.608,
+    0.235
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "697968"
+    ],
+    [
+     "QUASAR",
+     "978964"
+    ],
+    [
+     "KESTREL",
+     "456172"
+    ],
+    [
+     "CINDER",
+     "149846"
+    ]
+   ],
+   "prompt_sha": "4c912187a06f2a56",
+   "send_late_s": 0.0,
+   "ttft_s": 8.912,
+   "tpot_ms": 39.42,
+   "e2e_s": 11.351,
+   "out_tokens": 62,
+   "prompt_tokens": 128869,
+   "reply": "```json\n{\n  \"ORCHID\": \"697968\",\n  \"QUASAR\": \"978964\",\n  \"KESTREL\": \"456172\",\n  \"CINDER\": \"149846\"\n}\n```",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  }
+ ]
+}

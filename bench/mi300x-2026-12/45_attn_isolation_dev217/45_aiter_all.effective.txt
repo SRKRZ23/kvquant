@@ -1,0 +1,9 @@
+(MainProcess pid=57704) INFO 12-17 15:53:23 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True}
+attention |    36 | GDN_ATTN                                                    | model.layers.[0-46 (36)].linear_attn
+attention |    12 | ROCM_AITER_UNIFIED_ATTN                                     | model.layers.[3-47 (12)].self_attn.attn
+linear    |   170 | unquantized [w=bfloat16]                                    | model.embed_tokens, model.layers.[0-46 (36)].linear_attn.{conv1d,in_
+linear    |   192 | AiterFp8BlockLinearKernel                                   | model.layers.[0-46 (36)].linear_attn.{in_proj_qkvz,out_proj}, model.
+moe       |    48 | AiterFp8BlockExperts [w=float8_e4m3fnuz, a=float8_e4m3fnuz] | model.layers.[0-47].mlp.experts.routed_experts
+W1217 15:53:29.777527   57833 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+W1217 15:53:29.814617   57833 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+(EngineCore pid=57833) INFO 12-17 15:54:03 [interface.py:1231] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.

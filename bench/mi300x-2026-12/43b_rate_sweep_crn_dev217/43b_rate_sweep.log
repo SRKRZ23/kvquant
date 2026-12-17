@@ -1,0 +1,143 @@
+VZ_ETA [43b run] approx ~60 min (3 KV formats x 3 arrival rates at 128K, CRN schedule)
+
+[43b] ===== arm=auto_aiter 14:36 =====
+[serve] 43b_auto_aiter  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN
+[43b] goodq auto_aiter ctx=131072 gap=15s n=10 seed=133 14:37
+[goodq] auto_aiter ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128865 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=10.343 tpot=7.87 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=10.35 tpot=172.27 hits=4/4 bad
+  q02 arr=   28.3s ttft=13.03 tpot=8.96 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=10.358 tpot=7.88 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=10.381 tpot=192.63 hits=4/4 bad
+  q05 arr=   78.7s ttft=14.048 tpot=8.81 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=10.383 tpot=196.01 hits=4/4 bad
+  q07 arr=  102.1s ttft=18.563 tpot=8.84 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=10.389 tpot=178.01 hits=4/4 bad
+  q09 arr=  135.8s ttft=12.067 tpot=8.94 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "auto_aiter", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128865, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "95092bd8dd25f9f7", "correct": 10, "on_time": 6, "good": 6, "missing": 0, "wall_s": 148.5, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43b] goodq auto_aiter ctx=131072 gap=30s n=10 seed=133 14:40
+[goodq] auto_aiter ctx=131072 n=10 k=4 gap=30.0s seed=133 prompt=128865 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=10.423 tpot=7.89 hits=4/4 GOOD
+  q01 arr=   40.9s ttft=10.372 tpot=7.89 hits=4/4 GOOD
+  q02 arr=   56.6s ttft=10.387 tpot=7.89 hits=4/4 GOOD
+  q03 arr=  119.7s ttft=10.348 tpot=7.88 hits=4/4 GOOD
+  q04 arr=  143.6s ttft=10.36 tpot=7.87 hits=4/4 GOOD
+  q05 arr=  157.4s ttft=10.374 tpot=7.9 hits=4/4 GOOD
+  q06 arr=  199.4s ttft=10.344 tpot=177.59 hits=4/4 bad
+  q07 arr=  204.2s ttft=16.141 tpot=8.95 hits=4/4 GOOD
+  q08 arr=  253.9s ttft=10.34 tpot=7.87 hits=4/4 GOOD
+  q09 arr=  271.7s ttft=10.359 tpot=7.89 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "auto_aiter", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128865, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 30.0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "c4b72a88231052e1", "correct": 10, "on_time": 9, "good": 9, "missing": 0, "wall_s": 282.5, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43b] goodq auto_aiter ctx=131072 gap=60s n=10 seed=133 14:44
+[goodq] auto_aiter ctx=131072 n=10 k=4 gap=60.0s seed=133 prompt=128865 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=10.39 tpot=7.89 hits=4/4 GOOD
+  q01 arr=   81.8s ttft=10.35 tpot=7.9 hits=4/4 GOOD
+  q02 arr=  113.1s ttft=10.356 tpot=7.89 hits=4/4 GOOD
+  q03 arr=  239.5s ttft=10.331 tpot=7.88 hits=4/4 GOOD
+  q04 arr=  287.3s ttft=10.338 tpot=7.89 hits=4/4 GOOD
+  q05 arr=  314.8s ttft=10.342 tpot=7.89 hits=4/4 GOOD
+  q06 arr=  398.9s ttft=10.337 tpot=177.45 hits=4/4 bad
+  q07 arr=  408.3s ttft=11.409 tpot=8.93 hits=4/4 GOOD
+  q08 arr=  507.8s ttft=10.339 tpot=7.88 hits=4/4 GOOD
+  q09 arr=  543.3s ttft=10.343 tpot=7.87 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "auto_aiter", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128865, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 60.0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "0c54cdfafe491e29", "correct": 10, "on_time": 9, "good": 9, "missing": 0, "wall_s": 554.2, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[43b] ===== arm=fp8 14:54 =====
+[serve] 43b_fp8  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype fp8
+[43b] goodq fp8 ctx=131072 gap=15s n=10 seed=133 14:56
+[goodq] fp8 ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128865 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=15.477 tpot=2085.02 hits=4/4 bad
+  q01 arr=   20.4s ttft=25.453 tpot=4052.3 hits=4/4 bad
+  q02 arr=   28.3s ttft=35.728 tpot=3883.99 hits=4/4 bad
+  q03 arr=   59.9s ttft=45.094 tpot=3361.71 hits=4/4 bad
+  q04 arr=   71.8s ttft=53.473 tpot=2967.37 hits=4/4 bad
+  q05 arr=   78.7s ttft=73.33 tpot=2571.06 hits=4/4 bad
+  q06 arr=   99.7s ttft=79.288 tpot=2202.13 hits=4/4 bad
+  q07 arr=  102.1s ttft=107.203 tpot=1767.05 hits=4/4 bad
+  q08 arr=  127.0s ttft=162.315 tpot=508.25 hits=4/4 bad
+  q09 arr=  135.8s ttft=171.537 tpot=216.38 hits=4/4 bad
+[goodq] SUMMARY {"label": "fp8", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128865, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "95092bd8dd25f9f7", "correct": 10, "on_time": 0, "good": 0, "missing": 0, "wall_s": 320.8, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43b] goodq fp8 ctx=131072 gap=30s n=10 seed=133 15:01
+[goodq] fp8 ctx=131072 n=10 k=4 gap=30.0s seed=133 prompt=128865 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=15.502 tpot=214.91 hits=4/4 bad
+  q01 arr=   40.9s ttft=15.491 tpot=616.26 hits=4/4 bad
+  q02 arr=   56.6s ttft=27.654 tpot=215.39 hits=4/4 bad
+  q03 arr=  119.7s ttft=15.494 tpot=867.58 hits=4/4 bad
+  q04 arr=  143.6s ttft=25.508 tpot=475.52 hits=4/4 bad
+  q05 arr=  157.4s ttft=29.897 tpot=384.06 hits=4/4 bad
+  q06 arr=  199.4s ttft=27.538 tpot=1640.72 hits=4/4 bad
+  q07 arr=  204.2s ttft=50.19 tpot=1243.99 hits=4/4 bad
+  q08 arr=  253.9s ttft=18.994 tpot=960.05 hits=4/4 bad
+  q09 arr=  271.7s ttft=49.344 tpot=215.72 hits=4/4 bad
+[goodq] SUMMARY {"label": "fp8", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128865, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 30.0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "c4b72a88231052e1", "correct": 10, "on_time": 0, "good": 0, "missing": 0, "wall_s": 334.4, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43b] goodq fp8 ctx=131072 gap=60s n=10 seed=133 15:07
+[goodq] fp8 ctx=131072 n=10 k=4 gap=60.0s seed=133 prompt=128865 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=15.5 tpot=214.97 hits=4/4 bad
+  q01 arr=   81.8s ttft=15.474 tpot=214.99 hits=4/4 bad
+  q02 arr=  113.1s ttft=15.506 tpot=214.91 hits=4/4 bad
+  q03 arr=  239.5s ttft=15.476 tpot=214.81 hits=4/4 bad
+  q04 arr=  287.3s ttft=15.479 tpot=383.44 hits=4/4 bad
+  q05 arr=  314.8s ttft=25.417 tpot=214.91 hits=4/4 bad
+  q06 arr=  398.9s ttft=15.476 tpot=628.99 hits=4/4 bad
+  q07 arr=  408.3s ttft=33.42 tpot=215.26 hits=4/4 bad
+  q08 arr=  507.8s ttft=15.474 tpot=214.78 hits=4/4 bad
+  q09 arr=  543.3s ttft=15.503 tpot=214.79 hits=4/4 bad
+[goodq] SUMMARY {"label": "fp8", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128865, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 60.0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "0c54cdfafe491e29", "correct": 10, "on_time": 0, "good": 0, "missing": 0, "wall_s": 572.2, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[43b] ===== arm=turboquant_4bit_nc 15:16 =====
+[serve] 43b_turboquant_4bit_nc  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype turboquant_4bit_nc
+[43b] goodq turboquant_4bit_nc ctx=131072 gap=15s n=10 seed=133 15:18
+[goodq] turboquant_4bit_nc ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128865 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=9.199 tpot=34.14 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=8.486 tpot=173.67 hits=4/4 bad
+  q02 arr=   28.3s ttft=9.508 tpot=41.01 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=8.486 tpot=34.12 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=8.502 tpot=190.13 hits=4/4 bad
+  q05 arr=   78.7s ttft=10.466 tpot=40.28 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=8.61 tpot=176.52 hits=4/4 bad
+  q07 arr=  102.1s ttft=14.979 tpot=41.07 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=8.504 tpot=176.57 hits=4/4 bad
+  q09 arr=  135.8s ttft=8.912 tpot=39.42 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "turboquant_4bit_nc", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128865, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "95092bd8dd25f9f7", "correct": 10, "on_time": 6, "good": 6, "missing": 0, "wall_s": 147.2, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43b] goodq turboquant_4bit_nc ctx=131072 gap=30s n=10 seed=133 15:21
+[goodq] turboquant_4bit_nc ctx=131072 n=10 k=4 gap=30.0s seed=133 prompt=128865 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=8.529 tpot=34.15 hits=4/4 GOOD
+  q01 arr=   40.9s ttft=8.485 tpot=34.15 hits=4/4 GOOD
+  q02 arr=   56.6s ttft=8.497 tpot=34.12 hits=4/4 GOOD
+  q03 arr=  119.7s ttft=8.478 tpot=34.12 hits=4/4 GOOD
+  q04 arr=  143.6s ttft=8.489 tpot=34.09 hits=4/4 GOOD
+  q05 arr=  157.4s ttft=8.506 tpot=34.08 hits=4/4 GOOD
+  q06 arr=  199.4s ttft=8.591 tpot=190.56 hits=4/4 bad
+  q07 arr=  204.2s ttft=12.58 tpot=40.27 hits=4/4 GOOD
+  q08 arr=  253.9s ttft=8.481 tpot=34.04 hits=4/4 GOOD
+  q09 arr=  271.7s ttft=8.489 tpot=34.12 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "turboquant_4bit_nc", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128865, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 30.0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "c4b72a88231052e1", "correct": 10, "on_time": 9, "good": 9, "missing": 0, "wall_s": 282.3, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43b] goodq turboquant_4bit_nc ctx=131072 gap=60s n=10 seed=133 15:25
+[goodq] turboquant_4bit_nc ctx=131072 n=10 k=4 gap=60.0s seed=133 prompt=128865 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=8.512 tpot=34.12 hits=4/4 GOOD
+  q01 arr=   81.8s ttft=8.472 tpot=34.15 hits=4/4 GOOD
+  q02 arr=  113.1s ttft=8.481 tpot=34.11 hits=4/4 GOOD
+  q03 arr=  239.5s ttft=8.48 tpot=34.09 hits=4/4 GOOD
+  q04 arr=  287.3s ttft=8.477 tpot=34.05 hits=4/4 GOOD
+  q05 arr=  314.8s ttft=8.483 tpot=34.13 hits=4/4 GOOD
+  q06 arr=  398.9s ttft=8.467 tpot=188.0 hits=4/4 bad
+  q07 arr=  408.3s ttft=8.863 tpot=36.45 hits=4/4 GOOD
+  q08 arr=  507.8s ttft=8.474 tpot=34.05 hits=4/4 GOOD
+  q09 arr=  543.3s ttft=8.48 tpot=34.17 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "turboquant_4bit_nc", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128865, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 60.0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "0c54cdfafe491e29", "correct": 10, "on_time": 9, "good": 9, "missing": 0, "wall_s": 553.9, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+# 43b arrival-rate sweep, common random numbers (one seed, schedule scaled per rate) (ctx 131072, deadline TTFT <= 30.0 s, TPOT <= 100.0 ms)
+
+| format | mean gap (s) | offered load (req/min) | correct | correct AND on time | missing | preemptions | peak KV usage | max waiting | stats lines |
+|---|---|---|---|---|---|---|---|---|---|
+| auto_aiter | 60 | 1.0 | 10/10 | 9/10 | 0 | 0 | 6.5% | 0 | 19 |
+| auto_aiter | 30 | 2.0 | 10/10 | 9/10 | 0 | 0 | 4.1% | 0 | 17 |
+| auto_aiter | 15 | 4.0 | 10/10 | 6/10 | 0 | 0 | 6.5% | 1 | 14 |
+| fp8 | 60 | 1.0 | 10/10 | 0/10 | 0 | 0 | 3.3% | 0 | 33 |
+| fp8 | 30 | 2.0 | 10/10 | 0/10 | 0 | 0 | 6.5% | 1 | 31 |
+| fp8 | 15 | 4.0 | 10/10 | 0/10 | 0 | 0 | 14.4% | 4 | 32 |
+| turboquant_4bit_nc | 60 | 1.0 | 10/10 | 9/10 | 0 | 0 | 1.7% | 0 | 18 |
+| turboquant_4bit_nc | 30 | 2.0 | 10/10 | 9/10 | 0 | 0 | 1.7% | 0 | 18 |
+| turboquant_4bit_nc | 15 | 4.0 | 10/10 | 6/10 | 0 | 0 | 1.7% | 1 | 14 |
+
+VERDICT auto_aiter: never all on time; fp8: never all on time; turboquant_4bit_nc: never all on time
+VZ_VERDICT [43b_rate_sweep_crn] run: VERDICT auto_aiter: never all on time; fp8: never all on time; turboquant_4bit_nc: never all on time

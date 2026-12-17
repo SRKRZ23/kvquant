@@ -1,0 +1,9 @@
+(MainProcess pid=55591) INFO 12-17 15:46:19 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'TRITON_ATTN', 'enable_prefix_caching': True}
+attention |    36 | GDN_ATTN                                             | model.layers.[0-46 (36)].linear_attn
+attention |    12 | TRITON_ATTN                                          | model.layers.[3-47 (12)].self_attn.attn
+linear    |   170 | unquantized [w=bfloat16]                             | model.embed_tokens, model.layers.[0-46 (36)].linear_attn.{conv1d,in_proj_ba
+linear    |   192 | TritonFp8BlockLinearKernel                           | model.layers.[0-46 (36)].linear_attn.{in_proj_qkvz,out_proj}, model.layers.
+moe       |    48 | TritonExperts [w=float8_e4m3fnuz, a=float8_e4m3fnuz] | model.layers.[0-47].mlp.experts.routed_experts
+W1217 15:46:25.228815   55721 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+W1217 15:46:25.268411   55721 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring fo
+(EngineCore pid=55721) INFO 12-17 15:46:57 [interface.py:1231] Setting attention block size to 576 tokens to ensure that attention page size is >= mamba page size.
