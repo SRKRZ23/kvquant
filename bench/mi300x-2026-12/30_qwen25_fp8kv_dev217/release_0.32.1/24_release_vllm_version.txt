@@ -1,0 +1,4 @@
+W1214 18:54:41.429000 6 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 18:54:41.429000 6 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 18:54:41.429000 6 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+0.32.1.dev0+g5df63a720.d20261119
