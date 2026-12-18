@@ -1,0 +1,156 @@
+{
+ "arm": "stock_fp8",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "kv": "fp8",
+ "skip": "",
+ "backend": "default",
+ "vllm": "0.36.0rc1.dev355+gbbeefbde4",
+ "torch": "2.14.0+rocm10.1.0",
+ "patched": false,
+ "native_decode_calls": 3864,
+ "patched_gate_calls": 0,
+ "layouts": [
+  {
+   "site": "do_kv_cache_update",
+   "dtype": "torch.uint8",
+   "k_shape": [
+    184021,
+    4,
+    8,
+    16,
+    16
+   ],
+   "k_stride": [
+    8192,
+    2048,
+    256,
+    16,
+    1
+   ],
+   "v_shape": [
+    184021,
+    4,
+    128,
+    16
+   ],
+   "v_stride": [
+    8192,
+    2048,
+    16,
+    1
+   ],
+   "k_packed_block": 8192,
+   "v_packed_block": 8192,
+   "native_layout": true,
+   "kernel_compatible": null,
+   "k_block_contig": true,
+   "v_block_contig": true,
+   "n": 3864
+  },
+  {
+   "site": "chunked_prefill_paged_decode",
+   "dtype": "torch.float8_e4m3fnuz",
+   "k_shape": [
+    184021,
+    4,
+    8,
+    16,
+    16
+   ],
+   "k_stride": [
+    8192,
+    2048,
+    256,
+    16,
+    1
+   ],
+   "v_shape": [
+    184021,
+    4,
+    128,
+    16
+   ],
+   "v_stride": [
+    8192,
+    2048,
+    16,
+    1
+   ],
+   "k_packed_block": 8192,
+   "v_packed_block": 8192,
+   "native_layout": true,
+   "kernel_compatible": null,
+   "k_block_contig": true,
+   "v_block_contig": true,
+   "n": 3864
+  }
+ ],
+ "texts": [
+  " The sky appears blue during the day because the Earth's atmosphere scatters shorter (blue) wavelengths of light light more than longer (red) wavelengths of light during the process of scattering sunlight. This phenomenon is known as Rayleigh scattering..................",
+  " How many times does the digit 2 appear in this sequence? To count the digit 2 appears in the numbers from 1 to 30, we the numbers from 1 to 20 1 time times. in the numbers from 1 to 20 11 times. in the numbers"
+ ],
+ "profile_top": [
+  {
+   "name": "_rocm_C::wvSplitK",
+   "device_us": 214309.7,
+   "calls": 7120
+  },
+  {
+   "name": "void wvSplitK_hf_sml_<__hip_bfloat16, 64, 2, 16, 8, 2, 1>(int, int, int, int, int, int, __hip_bfloat16 const*, __hip_bfl",
+   "device_us": 214309.7,
+   "calls": 7120
+  },
+  {
+   "name": "aten::mm",
+   "device_us": 60124.4,
+   "calls": 84
+  },
+  {
+   "name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x384x32_MI16x16x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_",
+   "device_us": 38323.8,
+   "calls": 28
+  },
+  {
+   "name": "aten::add",
+   "device_us": 37970.7,
+   "calls": 7168
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(i",
+   "device_us": 36839.9,
+   "calls": 7112
+  },
+  {
+   "name": "aten::mul",
+   "device_us": 26030.5,
+   "calls": 7360
+  },
+  {
+   "name": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c",
+   "device_us": 25583.6,
+   "calls": 7168
+  },
+  {
+   "name": "_rocm_C::paged_attention",
+   "device_us": 23962.2,
+   "calls": 1792
+  },
+  {
+   "name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT192x192x64_MI16x16x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_",
+   "device_us": 21800.5,
+   "calls": 56
+  },
+  {
+   "name": "_C::silu_and_mul",
+   "device_us": 17007.5,
+   "calls": 1792
+  },
+  {
+   "name": "_ZN4vllm18act_and_mul_kernelIN3c108BFloat16E15__hip_bfloat162TnPFT_RKS4_fEXadL_ZNS_11silu_kernelIS2_EES4_S6_fEETnPFT0_RK",
+   "device_us": 17007.5,
+   "calls": 1792
+  }
+ ],
+ "error": null,
+ "wall_s": 26.8
+}

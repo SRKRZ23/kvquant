@@ -1,0 +1,62 @@
+===== 47 rattn_bf16 kv=auto backend=ROCM_ATTN 10:41 =====
+[serve] 47_rattn_bf16  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_ATTN
+      1 Cannot use ROCm custom paged attention kernel, falling back to Triton implementation
+      1 Setting attention block size to 576
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2754.43it/s]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:08<00:16,  8.48s/it] 67%|██████▋   | 2/3 [00:17<00:08,  8.51s/it]100%|██████████| 3/3 [00:25<00:00,  8.52s/it]100%|██████████| 3/3 [00:25<00:00,  8.52s/it]
+Output token throughput (tok/s):         15.03     
+Mean TTFT (ms):                          1652.29   
+Mean TPOT (ms):                          54.04     
+[47] rattn_bf16 fallback warnings: 1
+===== 47 rattn_fp8 kv=fp8 backend=ROCM_ATTN 10:45 =====
+[serve] 47_rattn_fp8  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype fp8 --attention-backend ROCM_ATTN
+      1 Cannot use ROCm custom paged attention kernel, falling back to Triton implementation
+      1 Setting attention block size to 1088
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2827.78it/s]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:09<00:18,  9.30s/it] 67%|██████▋   | 2/3 [00:18<00:09,  9.33s/it]100%|██████████| 3/3 [00:28<00:00,  9.34s/it]100%|██████████| 3/3 [00:28<00:00,  9.34s/it]
+Output token throughput (tok/s):         13.71     
+Mean TTFT (ms):                          1584.50   
+Mean TPOT (ms):                          61.04     
+[47] rattn_fp8 fallback warnings: 1
+===== 47 aiter_bf16 kv=auto backend=ROCM_AITER_UNIFIED_ATTN 10:49 =====
+[serve] 47_aiter_bf16  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN
+      1 Setting attention block size to 576
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2575.56it/s]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:02<00:04,  2.25s/it] 67%|██████▋   | 2/3 [00:04<00:02,  2.27s/it]100%|██████████| 3/3 [00:06<00:00,  2.28s/it]100%|██████████| 3/3 [00:06<00:00,  2.27s/it]
+Output token throughput (tok/s):         56.28     
+Mean TTFT (ms):                          1349.27   
+Mean TPOT (ms):                          7.28      
+[47] aiter_bf16 fallback warnings: 0
+===== 47 aiter_fp8 kv=fp8 backend=ROCM_AITER_UNIFIED_ATTN 10:53 =====
+[serve] 47_aiter_fp8  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype fp8 --attention-backend ROCM_AITER_UNIFIED_ATTN
+      1 Setting attention block size to 1088
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2822.39it/s]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:02<00:04,  2.04s/it] 67%|██████▋   | 2/3 [00:04<00:02,  2.09s/it]100%|██████████| 3/3 [00:06<00:00,  2.07s/it]100%|██████████| 3/3 [00:06<00:00,  2.07s/it]
+Output token throughput (tok/s):         61.94     
+Mean TTFT (ms):                          1144.06   
+Mean TPOT (ms):                          7.26      
+[47] aiter_fp8 fallback warnings: 0
+47_DONE
+===== 47 default_bf16 kv=auto backend=(default) 10:58 =====
+[serve] 47_default_bf16  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto
+      1 Cannot use ROCm custom paged attention kernel, falling back to Triton implementation
+      1 ROCM_ATTN backend(s)
+      1 Setting attention block size to 576
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2346.03it/s]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:08<00:16,  8.49s/it] 67%|██████▋   | 2/3 [00:17<00:08,  8.52s/it]100%|██████████| 3/3 [00:25<00:00,  8.53s/it]100%|██████████| 3/3 [00:25<00:00,  8.53s/it]
+Output token throughput (tok/s):         15.01     
+Mean TTFT (ms):                          1660.10   
+Mean TPOT (ms):                          54.08     
+[47] default_bf16 fallback warnings: 1
+===== 47 default_fp8 kv=fp8 backend=(default) 11:02 =====
+[serve] 47_default_fp8  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype fp8
+      1 Cannot use ROCm custom paged attention kernel, falling back to Triton implementation
+      1 ROCM_ATTN backend(s)
+      1 Setting attention block size to 1088
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 3052.62it/s]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:09<00:18,  9.30s/it] 67%|██████▋   | 2/3 [00:18<00:09,  9.33s/it]100%|██████████| 3/3 [00:28<00:00,  9.34s/it]100%|██████████| 3/3 [00:28<00:00,  9.34s/it]
+Output token throughput (tok/s):         13.71     
+Mean TTFT (ms):                          1583.61   
+Mean TPOT (ms):                          61.05     
+[47] default_fp8 fallback warnings: 1
+47B_DONE

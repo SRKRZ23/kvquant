@@ -1,0 +1,265 @@
+VZ_VERDICT [43c_tim_followup] kill: client + flags OK -> GO
+VZ_ETA [43c run] approx ~60-70 min (4 server configs, 6 sweep cells + 3 extra cells at 128K)
+
+[43c] ===== arm=aiter_bdefault kv=auto (--attention-backend ROCM_AITER_UNIFIED_ATTN) gaps=15 09:34 =====
+[serve] 43c_aiter_bdefault  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN
+(MainProcess pid=9663) INFO 12-18 09:34:51 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True}
+      1 Chunked prefill is enabled with max_num_batched_tokens=16384
+      1 Setting attention block size to 576
+[43c] goodq aiter_bdefault ctx=131072 gap=15s n=10 seed=133 09:38
+[goodq] aiter_bdefault ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128849 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=11.15 tpot=7.86 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=10.126 tpot=168.83 hits=4/4 bad
+  q02 arr=   28.3s ttft=12.587 tpot=8.95 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=10.115 tpot=7.88 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=10.139 tpot=171.59 hits=4/4 bad
+  q05 arr=   78.7s ttft=13.58 tpot=8.93 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=10.145 tpot=174.01 hits=4/4 bad
+  q07 arr=  102.1s ttft=18.083 tpot=8.95 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=10.141 tpot=174.15 hits=4/4 bad
+  q09 arr=  135.8s ttft=11.581 tpot=8.92 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "aiter_bdefault", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128849, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "f56bf65612da90d0", "correct": 10, "on_time": 6, "good": 6, "missing": 0, "wall_s": 148.0, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43c] goodq aiter_bdefault-s134 ctx=131072 gap=15s n=10 --seed 134 09:40
+[goodq] aiter_bdefault-s134 ctx=131072 n=10 k=4 gap=15.0s seed=134 prompt=128884 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=10.172 tpot=7.88 hits=4/4 GOOD
+  q01 arr=   47.0s ttft=10.092 tpot=7.86 hits=4/4 GOOD
+  q02 arr=   60.1s ttft=10.132 tpot=7.88 hits=4/4 GOOD
+  q03 arr=   78.8s ttft=10.127 tpot=340.55 hits=4/4 bad
+  q04 arr=   80.4s ttft=18.899 tpot=173.05 hits=4/4 bad
+  q05 arr=   83.5s ttft=26.089 tpot=10.07 hits=4/4 GOOD
+  q06 arr=  123.3s ttft=10.133 tpot=7.87 hits=4/4 GOOD
+  q07 arr=  152.8s ttft=10.12 tpot=7.88 hits=4/4 GOOD
+  q08 arr=  177.8s ttft=10.118 tpot=170.36 hits=4/4 bad
+  q09 arr=  188.3s ttft=10.314 tpot=8.0 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "aiter_bdefault-s134", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128884, "n": 10, "k": 4, "seed": 134, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "e674bf0c404d4416", "correct": 10, "on_time": 7, "good": 7, "missing": 0, "wall_s": 199.1, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43c] goodq aiter_bdefault-s135 ctx=131072 gap=15s n=10 --seed 135 09:44
+[goodq] aiter_bdefault-s135 ctx=131072 n=10 k=4 gap=15.0s seed=135 prompt=128884 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=10.168 tpot=993.35 hits=4/4 bad
+  q01 arr=    6.7s ttft=13.77 tpot=818.66 hits=4/4 bad
+  q02 arr=   11.3s ttft=19.533 tpot=725.42 hits=4/4 bad
+  q03 arr=   13.2s ttft=28.043 tpot=505.44 hits=4/4 bad
+  q04 arr=   19.2s ttft=32.454 tpot=341.51 hits=4/4 bad
+  q05 arr=   23.8s ttft=38.281 tpot=197.96 hits=4/4 bad
+  q06 arr=   54.4s ttft=18.164 tpot=12.72 hits=4/4 GOOD
+  q07 arr=   76.0s ttft=10.164 tpot=335.67 hits=4/4 bad
+  q08 arr=   79.5s ttft=16.986 tpot=175.77 hits=4/4 bad
+  q09 arr=   83.6s ttft=23.253 tpot=10.08 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "aiter_bdefault-s135", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128884, "n": 10, "k": 4, "seed": 135, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "8254817355225986", "correct": 10, "on_time": 2, "good": 2, "missing": 0, "wall_s": 107.5, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43c] goodq aiter_bdefault-o512 ctx=131072 gap=15s n=10 --seed 133 --min-tokens 512 --max-tokens 512 09:46
+[goodq] aiter_bdefault-o512 ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128884 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=10.184 tpot=8.02 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=10.145 tpot=29.27 hits=4/4 GOOD
+  q02 arr=   28.3s ttft=12.619 tpot=9.21 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=10.121 tpot=49.53 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=10.299 tpot=30.1 hits=4/4 GOOD
+  q05 arr=   78.7s ttft=13.763 tpot=10.0 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=10.165 tpot=29.28 hits=4/4 GOOD
+  q07 arr=  102.1s ttft=18.123 tpot=9.2 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=10.164 tpot=29.26 hits=4/4 GOOD
+  q09 arr=  135.8s ttft=11.613 tpot=9.19 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "aiter_bdefault-o512", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128884, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 512, "min_tokens": 512, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "9aeab5fe3d9e6851", "correct": 10, "on_time": 10, "good": 10, "missing": 0, "wall_s": 152.1, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[43c] ===== arm=aiter_b4608 kv=auto (--attention-backend ROCM_AITER_UNIFIED_ATTN --max-num-batched-tokens 4608) gaps=15 09:48 =====
+[serve] 43c_aiter_b4608  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN --max-num-batched-tokens 4608
+(MainProcess pid=11209) INFO 12-18 09:48:59 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True, 'max_num_batched_tokens': 4608}
+      1 Chunked prefill is enabled with max_num_batched_tokens=4608
+      1 Setting attention block size to 576
+[43c] goodq aiter_b4608 ctx=131072 gap=15s n=10 seed=133 09:52
+[goodq] aiter_b4608 ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128883 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=12.284 tpot=7.76 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=10.438 tpot=195.65 hits=4/4 bad
+  q02 arr=   28.3s ttft=14.84 tpot=8.39 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=10.438 tpot=7.77 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=10.476 tpot=218.84 hits=4/4 bad
+  q05 arr=   78.7s ttft=15.86 tpot=8.29 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=10.475 tpot=202.05 hits=4/4 bad
+  q07 arr=  102.1s ttft=20.376 tpot=8.37 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=10.488 tpot=222.85 hits=4/4 bad
+  q09 arr=  135.8s ttft=13.878 tpot=8.25 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "aiter_b4608", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128883, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "28406ad4338e98d1", "correct": 10, "on_time": 6, "good": 6, "missing": 0, "wall_s": 150.2, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[43c] ===== arm=aiter_b1152 kv=auto (--attention-backend ROCM_AITER_UNIFIED_ATTN --max-num-batched-tokens 1152) gaps=15 09:55 =====
+[serve] 43c_aiter_b1152  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN --max-num-batched-tokens 1152
+(MainProcess pid=12450) INFO 12-18 09:55:16 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True, 'max_num_batched_tokens': 1152}
+      1 Chunked prefill is enabled with max_num_batched_tokens=1152
+      1 Setting attention block size to 576
+[43c] goodq aiter_b1152 ctx=131072 gap=15s n=10 seed=133 09:58
+[goodq] aiter_b1152 ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128883 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=27.672 tpot=130.41 hits=4/4 bad
+  q01 arr=   20.4s ttft=35.09 tpot=126.74 hits=4/4 bad
+  q02 arr=   28.3s ttft=54.807 tpot=124.51 hits=4/4 bad
+  q03 arr=   59.9s ttft=50.619 tpot=124.83 hits=4/4 bad
+  q04 arr=   71.8s ttft=65.981 tpot=124.5 hits=4/4 bad
+  q05 arr=   78.7s ttft=86.53 tpot=126.65 hits=4/4 bad
+  q06 arr=   99.7s ttft=92.691 tpot=138.41 hits=4/4 bad
+  q07 arr=  102.1s ttft=118.173 tpot=150.66 hits=4/4 bad
+  q08 arr=  127.0s ttft=122.213 tpot=145.8 hits=4/4 bad
+  q09 arr=  135.8s ttft=141.569 tpot=7.74 hits=4/4 bad
+[goodq] SUMMARY {"label": "aiter_b1152", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128883, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "959ed46d1b8aab64", "correct": 10, "on_time": 0, "good": 0, "missing": 0, "wall_s": 277.9, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[43c] ===== arm=fp8_aiter kv=fp8 (--attention-backend ROCM_AITER_UNIFIED_ATTN) gaps=60 30 15 10:03 =====
+[serve] 43c_fp8_aiter  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype fp8 --attention-backend ROCM_AITER_UNIFIED_ATTN
+(MainProcess pid=13693) INFO 12-18 10:03:45 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'kv_cache_dtype': 'fp8', 'enable_prefix_caching': True}
+      1 Chunked prefill is enabled with max_num_batched_tokens=16384
+      1 Setting attention block size to 1088
+[43c] goodq fp8_aiter ctx=131072 gap=60s n=10 seed=133 10:07
+[goodq] fp8_aiter ctx=131072 n=10 k=4 gap=60.0s seed=133 prompt=128850 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=8.186 tpot=7.47 hits=4/4 GOOD
+  q01 arr=   81.8s ttft=6.801 tpot=7.46 hits=4/4 GOOD
+  q02 arr=  113.1s ttft=6.802 tpot=7.46 hits=4/4 GOOD
+  q03 arr=  239.5s ttft=6.789 tpot=7.45 hits=4/4 GOOD
+  q04 arr=  287.3s ttft=6.795 tpot=7.47 hits=4/4 GOOD
+  q05 arr=  314.8s ttft=6.803 tpot=7.46 hits=4/4 GOOD
+  q06 arr=  398.9s ttft=6.795 tpot=7.47 hits=4/4 GOOD
+  q07 arr=  408.3s ttft=6.817 tpot=7.46 hits=4/4 GOOD
+  q08 arr=  507.8s ttft=6.785 tpot=7.45 hits=4/4 GOOD
+  q09 arr=  543.3s ttft=6.796 tpot=7.45 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "fp8_aiter", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128850, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 60.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "3e45cafe5936f908", "correct": 10, "on_time": 10, "good": 10, "missing": 0, "wall_s": 550.6, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43c] goodq fp8_aiter ctx=131072 gap=30s n=10 seed=133 10:16
+[goodq] fp8_aiter ctx=131072 n=10 k=4 gap=30.0s seed=133 prompt=128850 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=6.825 tpot=7.47 hits=4/4 GOOD
+  q01 arr=   40.9s ttft=6.8 tpot=7.47 hits=4/4 GOOD
+  q02 arr=   56.6s ttft=6.818 tpot=7.47 hits=4/4 GOOD
+  q03 arr=  119.7s ttft=6.792 tpot=7.46 hits=4/4 GOOD
+  q04 arr=  143.6s ttft=6.806 tpot=7.47 hits=4/4 GOOD
+  q05 arr=  157.4s ttft=6.813 tpot=7.47 hits=4/4 GOOD
+  q06 arr=  199.4s ttft=6.792 tpot=118.74 hits=4/4 bad
+  q07 arr=  204.2s ttft=8.982 tpot=8.22 hits=4/4 GOOD
+  q08 arr=  253.9s ttft=6.794 tpot=7.46 hits=4/4 GOOD
+  q09 arr=  271.7s ttft=6.813 tpot=7.45 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "fp8_aiter", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128850, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 30.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "9dabb0777b02e93d", "correct": 10, "on_time": 9, "good": 9, "missing": 0, "wall_s": 278.9, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+[43c] goodq fp8_aiter ctx=131072 gap=15s n=10 seed=133 10:20
+[goodq] fp8_aiter ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128850 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=6.827 tpot=7.45 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=6.813 tpot=7.47 hits=4/4 GOOD
+  q02 arr=   28.3s ttft=6.834 tpot=7.47 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=6.809 tpot=7.46 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=6.825 tpot=128.67 hits=4/4 bad
+  q05 arr=   78.7s ttft=6.957 tpot=8.02 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=6.853 tpot=117.61 hits=4/4 bad
+  q07 arr=  102.1s ttft=11.335 tpot=8.22 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=6.818 tpot=7.47 hits=4/4 GOOD
+  q09 arr=  135.8s ttft=6.829 tpot=7.47 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "fp8_aiter", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128850, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "f046ff9e4e94becd", "correct": 10, "on_time": 8, "good": 8, "missing": 0, "wall_s": 143.1, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+# 43c arrival-rate sweep, common random numbers (one seed, schedule scaled per rate) (ctx 131072, deadline TTFT <= 30.0 s, TPOT <= 100.0 ms)
+
+| format | mean gap (s) | offered load (req/min) | correct | correct AND on time | missing | preemptions | peak KV usage | max waiting | stats lines |
+|---|---|---|---|---|---|---|---|---|---|
+| aiter_b1152 | 15 | 4.0 | 10/10 | 0/10 | 0 | 0 | 4.0% | 4 | 27 |
+| aiter_b4608 | 15 | 4.0 | 10/10 | 6/10 | 0 | 0 | 6.0% | 1 | 14 |
+| aiter_bdefault | 15 | 4.0 | 10/10 | 6/10 | 0 | 0 | 6.1% | 1 | 14 |
+| aiter_bdefault-o512 | 15 | 4.0 | 10/10 | 10/10 | 0 | 0 | 9.3% | 1 | 14 |
+| aiter_bdefault-s134 | 15 | 4.0 | 10/10 | 7/10 | 0 | 0 | 9.3% | 2 | 15 |
+| aiter_bdefault-s135 | 15 | 4.0 | 10/10 | 2/10 | 0 | 0 | 21.6% | 3 | 11 |
+| fp8_aiter | 60 | 1.0 | 10/10 | 10/10 | 0 | 0 | 1.5% | 0 | 18 |
+| fp8_aiter | 30 | 2.0 | 10/10 | 9/10 | 0 | 0 | 1.7% | 0 | 15 |
+| fp8_aiter | 15 | 4.0 | 10/10 | 8/10 | 0 | 0 | 1.9% | 0 | 13 |
+
+VERDICT aiter_b1152: never all on time; aiter_b4608: never all on time; aiter_bdefault: never all on time; aiter_bdefault-o512: all on time down to a 15 s gap; aiter_bdefault-s134: never all on time; aiter_bdefault-s135: never all on time; fp8_aiter: all on time down to a 60 s gap
+| arm | req/min | good | misses (TTFT / TPOT) | other prefills overlapping a missed answer's decode | ITL gaps 0.5-1 s | 1-2.5 s | >2.5 s | gaps >=0.5 s per miss | TPOT of misses (ms) | rule 'next prompt before I finish alone' matches |
+|---|---|---|---|---|---|---|---|---|---|---|
+| aiter_b1152 | 4 | 0/10 | 10 | - | - | - | - | - | 130, 127, 125, 125, 124, 127, 138, 151, 146, 8 | - |
+| aiter_b4608 | 4 | 6/10 | 4 (0 / 4) | [1, 1, 1, 1] | 24 | 0 | 0 | 6.0 | 196, 219, 202, 223 | 9/10 (alone 15.4 s) |
+| aiter_bdefault | 4 | 6/10 | 4 (0 / 4) | [1, 1, 1, 1] | 11 | 20 | 0 | 7.8 | 169, 172, 174, 174 | 9/10 (alone 13.2 s) |
+| aiter_bdefault-o512 | 4 | 10/10 | 0 (0 / 0) | [] | 16 | 30 | 0 | - |  | 5/10 (alone 17.2 s) |
+| aiter_bdefault-s134 | 4 | 7/10 | 3 (0 / 3) | [2, 1, 1] | 11 | 20 | 0 | 10.3 | 341, 173, 170 | 9/10 (alone 13.2 s) |
+| aiter_bdefault-s135 | 4 | 2/10 | 8 (2 / 8) | [6, 5, 4, 3, 2, 1, 2, 1] | 72 | 120 | 0 | 24.0 | 993, 819, 725, 505, 342, 198, 336, 176 | 9/10 (alone 13.2 s) |
+| fp8_aiter | 1 | 10/10 | 0 (0 / 0) | [] | 0 | 0 | 0 | - |  | 10/10 (alone 7.3 s) |
+| fp8_aiter | 2 | 9/10 | 1 (0 / 1) | [1] | 5 | 3 | 0 | 8.0 | 119 | 10/10 (alone 7.3 s) |
+| fp8_aiter | 4 | 8/10 | 2 (0 / 2) | [1, 1] | 9 | 6 | 0 | 7.5 | 129, 118 | 10/10 (alone 7.3 s) |
+
+ITL histogram bucket edges available: ['0.01', '0.025', '0.05', '0.075', '0.1', '0.15', '0.2', '0.3', '0.4', '0.5', '0.75', '1.0', '2.5', '5.0', '7.5', '10.0', '20.0', '40.0', '80.0']
+
+| arm | req/min | request | result | answer tokens | TTFT (s) | TPOT (ms) | pauses >= 0.5 s | total pause > 0.3 s (s) | longest pause (s) |
+|---|---|---|---|---|---|---|---|---|---|
+| aiter_b1152 | 4 | q00 | MISS | 65 | 27.672 | 130.41 | 0 | 0.0 | 0.153 |
+| aiter_b1152 | 4 | q01 | MISS | 65 | 35.09 | 126.74 | 0 | 0.0 | 0.16 |
+| aiter_b1152 | 4 | q02 | MISS | 64 | 54.807 | 124.51 | 0 | 0.0 | 0.147 |
+| aiter_b1152 | 4 | q03 | MISS | 62 | 50.619 | 124.83 | 0 | 0.0 | 0.148 |
+| aiter_b1152 | 4 | q04 | MISS | 64 | 65.981 | 124.5 | 0 | 0.0 | 0.149 |
+| aiter_b1152 | 4 | q05 | MISS | 58 | 86.53 | 126.65 | 0 | 0.0 | 0.143 |
+| aiter_b1152 | 4 | q06 | MISS | 57 | 92.691 | 138.41 | 0 | 0.0 | 0.153 |
+| aiter_b1152 | 4 | q07 | MISS | 62 | 118.173 | 150.66 | 0 | 0.0 | 0.163 |
+| aiter_b1152 | 4 | q08 | MISS | 57 | 122.213 | 145.8 | 0 | 0.0 | 0.16 |
+| aiter_b1152 | 4 | q09 | MISS | 62 | 141.569 | 7.74 | 0 | 0.0 | 0.008 |
+| aiter_b4608 | 4 | q00 | good | 65 | 12.284 | 7.76 | 0 | 0.0 | 0.008 |
+| aiter_b4608 | 4 | q01 | MISS | 65 | 10.438 | 195.65 | 6 | 8.9 | 0.573 |
+| aiter_b4608 | 4 | q02 | good | 64 | 14.84 | 8.39 | 0 | 0.0 | 0.009 |
+| aiter_b4608 | 4 | q03 | good | 62 | 10.438 | 7.77 | 0 | 0.0 | 0.008 |
+| aiter_b4608 | 4 | q04 | MISS | 58 | 10.476 | 218.84 | 6 | 8.9 | 0.574 |
+| aiter_b4608 | 4 | q05 | good | 58 | 15.86 | 8.29 | 0 | 0.0 | 0.009 |
+| aiter_b4608 | 4 | q06 | MISS | 63 | 10.475 | 202.05 | 6 | 8.9 | 0.573 |
+| aiter_b4608 | 4 | q07 | good | 62 | 20.376 | 8.37 | 0 | 0.0 | 0.009 |
+| aiter_b4608 | 4 | q08 | MISS | 57 | 10.488 | 222.85 | 6 | 8.9 | 0.574 |
+| aiter_b4608 | 4 | q09 | good | 62 | 13.878 | 8.25 | 0 | 0.0 | 0.009 |
+| aiter_bdefault | 4 | q00 | good | 59 | 11.15 | 7.86 | 0 | 0.0 | 0.008 |
+| aiter_bdefault | 4 | q01 | MISS | 65 | 10.126 | 168.83 | 8 | 10.3 | 1.999 |
+| aiter_bdefault | 4 | q02 | good | 64 | 12.587 | 8.95 | 0 | 0.0 | 0.009 |
+| aiter_bdefault | 4 | q03 | good | 62 | 10.115 | 7.88 | 0 | 0.0 | 0.008 |
+| aiter_bdefault | 4 | q04 | MISS | 64 | 10.139 | 171.59 | 8 | 10.3 | 2.002 |
+| aiter_bdefault | 4 | q05 | good | 64 | 13.58 | 8.93 | 0 | 0.0 | 0.009 |
+| aiter_bdefault | 4 | q06 | MISS | 63 | 10.145 | 174.01 | 8 | 10.3 | 2.001 |
+| aiter_bdefault | 4 | q07 | good | 62 | 18.083 | 8.95 | 0 | 0.0 | 0.009 |
+| aiter_bdefault | 4 | q08 | MISS | 63 | 10.141 | 174.15 | 7 | 10.2 | 2.003 |
+| aiter_bdefault | 4 | q09 | good | 62 | 11.581 | 8.92 | 0 | 0.0 | 0.009 |
+| aiter_bdefault-o512 | 4 | q00 | good | 512 | 10.184 | 8.02 | 0 | 0.0 | 0.009 |
+| aiter_bdefault-o512 | 4 | q01 | good | 512 | 10.145 | 29.27 | 8 | 10.3 | 2.004 |
+| aiter_bdefault-o512 | 4 | q02 | good | 512 | 12.619 | 9.21 | 0 | 0.0 | 0.01 |
+| aiter_bdefault-o512 | 4 | q03 | good | 512 | 10.121 | 49.53 | 15 | 20.5 | 2.005 |
+| aiter_bdefault-o512 | 4 | q04 | good | 512 | 10.299 | 30.1 | 8 | 10.3 | 2.005 |
+| aiter_bdefault-o512 | 4 | q05 | good | 512 | 13.763 | 10.0 | 0 | 0.0 | 0.022 |
+| aiter_bdefault-o512 | 4 | q06 | good | 512 | 10.165 | 29.28 | 8 | 10.3 | 2.007 |
+| aiter_bdefault-o512 | 4 | q07 | good | 512 | 18.123 | 9.2 | 0 | 0.0 | 0.011 |
+| aiter_bdefault-o512 | 4 | q08 | good | 512 | 10.164 | 29.26 | 7 | 10.2 | 2.007 |
+| aiter_bdefault-o512 | 4 | q09 | good | 512 | 11.613 | 9.19 | 0 | 0.0 | 0.01 |
+| aiter_bdefault-s134 | 4 | q00 | good | 63 | 10.172 | 7.88 | 0 | 0.0 | 0.008 |
+| aiter_bdefault-s134 | 4 | q01 | good | 56 | 10.092 | 7.86 | 0 | 0.0 | 0.008 |
+| aiter_bdefault-s134 | 4 | q02 | good | 64 | 10.132 | 7.88 | 0 | 0.0 | 0.008 |
+| aiter_bdefault-s134 | 4 | q03 | MISS | 63 | 10.127 | 340.55 | 16 | 20.6 | 2.008 |
+| aiter_bdefault-s134 | 4 | q04 | MISS | 64 | 18.899 | 173.05 | 8 | 10.3 | 2.008 |
+| aiter_bdefault-s134 | 4 | q05 | good | 63 | 26.089 | 10.07 | 0 | 0.0 | 0.011 |
+| aiter_bdefault-s134 | 4 | q06 | good | 57 | 10.133 | 7.87 | 0 | 0.0 | 0.008 |
+| aiter_bdefault-s134 | 4 | q07 | good | 62 | 10.12 | 7.88 | 0 | 0.0 | 0.008 |
+| aiter_bdefault-s134 | 4 | q08 | MISS | 64 | 10.118 | 170.36 | 7 | 10.2 | 2.005 |
+| aiter_bdefault-s134 | 4 | q09 | good | 63 | 10.314 | 8.0 | 0 | 0.0 | 0.009 |
+| aiter_bdefault-s135 | 4 | q00 | MISS | 64 | 10.168 | 993.35 | 48 | 62.4 | 2.02 |
+| aiter_bdefault-s135 | 4 | q01 | MISS | 65 | 13.77 | 818.66 | 40 | 52.0 | 2.019 |
+| aiter_bdefault-s135 | 4 | q02 | MISS | 59 | 19.533 | 725.42 | 32 | 41.7 | 2.02 |
+| aiter_bdefault-s135 | 4 | q03 | MISS | 64 | 28.043 | 505.44 | 24 | 31.3 | 2.02 |
+| aiter_bdefault-s135 | 4 | q04 | MISS | 64 | 32.454 | 341.51 | 16 | 20.9 | 2.02 |
+| aiter_bdefault-s135 | 4 | q05 | MISS | 57 | 38.281 | 197.96 | 8 | 10.4 | 2.018 |
+| aiter_bdefault-s135 | 4 | q06 | good | 57 | 18.164 | 12.72 | 0 | 0.0 | 0.016 |
+| aiter_bdefault-s135 | 4 | q07 | MISS | 64 | 10.164 | 335.67 | 16 | 20.7 | 2.008 |
+| aiter_bdefault-s135 | 4 | q08 | MISS | 63 | 16.986 | 175.77 | 8 | 10.3 | 2.008 |
+| aiter_bdefault-s135 | 4 | q09 | good | 63 | 23.253 | 10.08 | 0 | 0.0 | 0.011 |
+| fp8_aiter | 1 | q00 | good | 65 | 8.186 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 1 | q01 | good | 65 | 6.801 | 7.46 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 1 | q02 | good | 64 | 6.802 | 7.46 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 1 | q03 | good | 56 | 6.789 | 7.45 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 1 | q04 | good | 64 | 6.795 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 1 | q05 | good | 64 | 6.803 | 7.46 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 1 | q06 | good | 63 | 6.795 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 1 | q07 | good | 62 | 6.817 | 7.46 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 1 | q08 | good | 57 | 6.785 | 7.45 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 1 | q09 | good | 62 | 6.796 | 7.45 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 2 | q00 | good | 65 | 6.825 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 2 | q01 | good | 65 | 6.8 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 2 | q02 | good | 64 | 6.818 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 2 | q03 | good | 62 | 6.792 | 7.46 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 2 | q04 | good | 64 | 6.806 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 2 | q05 | good | 64 | 6.813 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 2 | q06 | MISS | 63 | 6.792 | 118.74 | 8 | 6.9 | 1.158 |
+| fp8_aiter | 2 | q07 | good | 62 | 8.982 | 8.22 | 0 | 0.0 | 0.009 |
+| fp8_aiter | 2 | q08 | good | 63 | 6.794 | 7.46 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 2 | q09 | good | 56 | 6.813 | 7.45 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 4 | q00 | good | 59 | 6.827 | 7.45 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 4 | q01 | good | 65 | 6.813 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 4 | q02 | good | 64 | 6.834 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 4 | q03 | good | 62 | 6.809 | 7.46 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 4 | q04 | MISS | 58 | 6.825 | 128.67 | 7 | 6.8 | 1.159 |
+| fp8_aiter | 4 | q05 | good | 64 | 6.957 | 8.02 | 0 | 0.0 | 0.009 |
+| fp8_aiter | 4 | q06 | MISS | 63 | 6.853 | 117.61 | 8 | 6.8 | 1.131 |
+| fp8_aiter | 4 | q07 | good | 62 | 11.335 | 8.22 | 0 | 0.0 | 0.009 |
+| fp8_aiter | 4 | q08 | good | 63 | 6.818 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_aiter | 4 | q09 | good | 62 | 6.829 | 7.47 | 0 | 0.0 | 0.008 |
+VZ_VERDICT [43c_tim_followup] run: VERDICT aiter_b1152: never all on time; aiter_b4608: never all on time; aiter_bdefault: never all on time; aiter_bdefault-o512: all on time down to a 15 s gap; aiter_bdefault-s134: never all on time; aiter_bdefault-s135: never all on time; fp8_aiter: all on time down to a 60 s gap

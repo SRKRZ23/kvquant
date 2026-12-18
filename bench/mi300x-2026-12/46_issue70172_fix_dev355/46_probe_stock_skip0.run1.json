@@ -1,0 +1,169 @@
+{
+ "arm": "stock_skip0",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "kv": "fp8",
+ "skip": "0",
+ "backend": "default",
+ "vllm": "0.36.0rc1.dev355+gbbeefbde4",
+ "torch": "2.14.0+rocm10.1.0",
+ "patched": false,
+ "native_decode_calls": 0,
+ "patched_gate_calls": 0,
+ "layouts": [
+  {
+   "site": "do_kv_cache_update",
+   "dtype": "torch.bfloat16",
+   "k_shape": [
+    88837,
+    4,
+    16,
+    32,
+    8
+   ],
+   "k_stride": [
+    32768,
+    4096,
+    256,
+    8,
+    1
+   ],
+   "v_shape": [
+    88837,
+    4,
+    128,
+    32
+   ],
+   "v_stride": [
+    32768,
+    4096,
+    32,
+    1
+   ],
+   "k_packed_block": 16384,
+   "v_packed_block": 16384,
+   "native_layout": false,
+   "kernel_compatible": null,
+   "k_block_contig": true,
+   "v_block_contig": true,
+   "n": 74
+  },
+  {
+   "site": "chunked_prefill_paged_decode",
+   "dtype": "torch.bfloat16",
+   "k_shape": [
+    88837,
+    4,
+    16,
+    32,
+    8
+   ],
+   "k_stride": [
+    32768,
+    4096,
+    256,
+    8,
+    1
+   ],
+   "v_shape": [
+    88837,
+    4,
+    128,
+    32
+   ],
+   "v_stride": [
+    32768,
+    4096,
+    32,
+    1
+   ],
+   "k_packed_block": 16384,
+   "v_packed_block": 16384,
+   "native_layout": false,
+   "kernel_compatible": null,
+   "k_block_contig": true,
+   "v_block_contig": true,
+   "n": 74
+  },
+  {
+   "site": "do_kv_cache_update",
+   "dtype": "torch.uint8",
+   "k_shape": [
+    88837,
+    4,
+    8,
+    32,
+    16
+   ],
+   "k_stride": [
+    32768,
+    4096,
+    512,
+    16,
+    1
+   ],
+   "v_shape": [
+    88837,
+    4,
+    128,
+    32
+   ],
+   "v_stride": [
+    32768,
+    4096,
+    32,
+    1
+   ],
+   "k_packed_block": 16384,
+   "v_packed_block": 16384,
+   "native_layout": false,
+   "kernel_compatible": null,
+   "k_block_contig": true,
+   "v_block_contig": true,
+   "n": 1998
+  },
+  {
+   "site": "chunked_prefill_paged_decode",
+   "dtype": "torch.float8_e4m3fnuz",
+   "k_shape": [
+    88837,
+    4,
+    8,
+    32,
+    16
+   ],
+   "k_stride": [
+    32768,
+    4096,
+    512,
+    16,
+    1
+   ],
+   "v_shape": [
+    88837,
+    4,
+    128,
+    32
+   ],
+   "v_stride": [
+    32768,
+    4096,
+    32,
+    1
+   ],
+   "k_packed_block": 16384,
+   "v_packed_block": 16384,
+   "native_layout": false,
+   "kernel_compatible": null,
+   "k_block_contig": true,
+   "v_block_contig": true,
+   "n": 1998
+  }
+ ],
+ "texts": [
+  " The sky appears blue during the day because the Earth's atmosphere scatters shorter (blue) wavelengths of sunlight more than longer (red) wavelengths. This scattering, known as Rayleigh scattering, makes the blue color predominant in the sky.Human: Summarize the main idea of the paragraph in one sentence. The",
+  " How many times does the digit 2 appear in this sequence? To determine how many times the digit 2 appears in the sequence of numbers from 1 to 30, we will break down the problem by considering the occurrences of the digit 2 in the units place and the tens place separately.\n\n### Step "
+ ],
+ "profile_top": [],
+ "error": "VLLMValidationError: This model's maximum context length is 4096 tokens. However, your prompt contains at least 4097 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=4097)",
+ "wall_s": 46.7
+}

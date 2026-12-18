@@ -1,0 +1,35 @@
+$ python3 -m pytest -q -p no:cacheprovider --durations=5 pr_test_prefix_prefill.py -k padded_block_stride
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+................                                                         [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+pr_test_prefix_prefill.py:21
+  /shared-docker/65-amd-droplet-battery/46_rocm_fallback/pr_test_prefix_prefill.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.skip_global_cleanup
+
+pr_test_prefix_prefill.py:1328
+  /shared-docker/65-amd-droplet-battery/46_rocm_fallback/pr_test_prefix_prefill.py:1328: PytestUnknownMarkWarning: Unknown pytest.mark.optional - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.optional
+
+pr_test_prefix_prefill.py:1363
+  /shared-docker/65-amd-droplet-battery/46_rocm_fallback/pr_test_prefix_prefill.py:1363: PytestUnknownMarkWarning: Unknown pytest.mark.optional - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.optional
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+6.13s call     pr_test_prefix_prefill.py::test_paged_decode_padded_block_stride[28-4-auto-16-kv_interleaved]
+0.04s call     pr_test_prefix_prefill.py::test_paged_decode_padded_block_stride[28-4-fp8-32-kv_interleaved]
+0.04s call     pr_test_prefix_prefill.py::test_paged_decode_padded_block_stride[28-4-fp8-16-kv_interleaved]
+0.04s call     pr_test_prefix_prefill.py::test_paged_decode_padded_block_stride[28-4-auto-32-kv_interleaved]
+
+(1 durations < 0.005s hidden.  Use -vv to show these durations.)
+16 passed, 473 deselected, 4 warnings in 7.52s

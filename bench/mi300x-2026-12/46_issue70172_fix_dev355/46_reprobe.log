@@ -1,0 +1,22 @@
+===== 46 reprobe stock_skip0 10:37 =====
+RESULT VZ46_PROBE {"arm": "stock_skip0", "patched": false, "native_decode_calls": 0, "error": null} layouts: [('do_kv_cache_update', 'torch.bfloat16', [32768, 4096], False, None), ('chunked_prefill_paged_decode', 'torch.bfloat16', [32768, 4096], False, None), ('do_kv_cache_update', 'torch.uint8', [32768, 4096], False, None), ('chunked_prefill_paged_decode', 'torch.float8_e4m3fnuz', [32768, 4096], 
+VZ46 APPLIED /usr/local/lib/python3.14/dist-packages/vllm/v1/attention/ops/chunked_prefill_paged_decode.py
+===== 46 reprobe patched_skip0 10:38 =====
+RESULT VZ46_PROBE {"arm": "patched_skip0", "patched": true, "native_decode_calls": 3864, "error": null} layouts: [('do_kv_cache_update', 'torch.bfloat16', [32768, 4096], False, True), ('decode_gate(patched)', 'torch.bfloat16', [32768, 4096], False, True), ('do_kv_cache_update', 'torch.uint8', [32768, 4096], False, True), ('decode_gate(patched)', 'torch.float8_e4m3fnuz', [32768, 4096], False, True)
+VZ46 REVERTED /usr/local/lib/python3.14/dist-packages/vllm/v1/attention/ops/chunked_prefill_paged_decode.py
+===== 46 reprobe stock_fp8 10:38 =====
+RESULT VZ46_PROBE {"arm": "stock_fp8", "patched": false, "native_decode_calls": 3864, "error": null} layouts: [('do_kv_cache_update', 'torch.uint8', [8192, 2048], True, None), ('chunked_prefill_paged_decode', 'torch.float8_e4m3fnuz', [8192, 2048], True, None)]
+## Checks
+
+- [x] patched probe: native decode kernel ran
+- [x] new test FAILS on stock (shows the bug)
+- [x] new test PASSES patched
+- [x] whole test file patched: no new failures
+- [x] patched skip0 TPOT within 1.25x of plain fp8
+- [x] no fallback warning in patched skip0
+- [x] GSM8K patched vs stock skip0: CI includes 0 and drop <= 0.02
+- [x] plain fp8 not slower patched (<= 1.05x)
+
+VERDICT: FIX WORKS: skip0 decode 63.39 -> 4.64 ms/token at 32K (plain fp8 4.69); accuracy and tests hold
+REPROBE_DONE
+VZ46 REVERTED /usr/local/lib/python3.14/dist-packages/vllm/v1/attention/ops/chunked_prefill_paged_decode.py

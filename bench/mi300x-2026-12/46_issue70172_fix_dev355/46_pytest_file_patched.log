@@ -1,0 +1,51 @@
+$ python3 -m pytest -q -p no:cacheprovider --durations=5 pr_test_prefix_prefill.py
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........ssss........ssss........ssss.................................... [ 14%]
+........ssss........ssss........ssss.................................... [ 29%]
+........................................................................ [ 44%]
+.........................ssss....................ssss................... [ 58%]
+.ssss........ssss........ssss........................................... [ 73%]
+.ssss........ssss........ssss........................................... [ 88%]
+.ssss....................ssss............................                [100%]
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+pr_test_prefix_prefill.py:21
+  /shared-docker/65-amd-droplet-battery/46_rocm_fallback/pr_test_prefix_prefill.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.skip_global_cleanup
+
+pr_test_prefix_prefill.py:1328
+  /shared-docker/65-amd-droplet-battery/46_rocm_fallback/pr_test_prefix_prefill.py:1328: PytestUnknownMarkWarning: Unknown pytest.mark.optional - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.optional
+
+pr_test_prefix_prefill.py:1363
+  /shared-docker/65-amd-droplet-battery/46_rocm_fallback/pr_test_prefix_prefill.py:1363: PytestUnknownMarkWarning: Unknown pytest.mark.optional - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.optional
+
+pr_test_prefix_prefill.py: 4118 warnings
+  /usr/local/lib/python3.14/dist-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+pr_test_prefix_prefill.py::test_rocm_backend_sliding_window_includes_boundary_token[1-None]
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+pr_test_prefix_prefill.py::test_rocm_backend_sliding_window_includes_boundary_token[1-None]
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+4.83s call     pr_test_prefix_prefill.py::test_qwen3_nonstandard_block_size[True-chunked_prefill_paged_decode-cuda:0-dtype0-8-4-256-1040]
+4.80s call     pr_test_prefix_prefill.py::test_contexted_kv_attention_f32[True-chunked_prefill_paged_decode-2048-cuda:0-fp8-dtype0-128-64-64]
+4.79s call     pr_test_prefix_prefill.py::test_paged_decode_sliding_window_skips_out_of_window_blocks[16]
+4.73s call     pr_test_prefix_prefill.py::test_qwen3_nonstandard_block_size[False-chunked_prefill_paged_decode-cuda:0-dtype0-8-4-256-1040]
+4.65s call     pr_test_prefix_prefill.py::test_qwen3_nonstandard_block_size[False-chunked_prefill_paged_decode-cuda:0-dtype0-8-4-256-1056]
+425 passed, 64 skipped, 4124 warnings in 1052.65s (0:17:32)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

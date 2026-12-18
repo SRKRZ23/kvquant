@@ -1,0 +1,717 @@
+{
+ "summary": {
+  "label": "aiter_bdefault-o512",
+  "model": "Qwen/Qwen3-Coder-Next-FP8",
+  "ctx": 131072,
+  "prompt_tokens_sized": 128884,
+  "n": 10,
+  "k": 4,
+  "seed": 133,
+  "mean_gap_s": 15.0,
+  "max_tokens": 512,
+  "min_tokens": 512,
+  "deadline": {
+   "ttft_s": 30.0,
+   "tpot_ms": 100.0
+  },
+  "req_timeout_s": 600.0,
+  "haystack_sha": "9ce8313c18d69352",
+  "schedule_sha": "9aeab5fe3d9e6851",
+  "correct": 10,
+  "on_time": 10,
+  "good": 10,
+  "missing": 0,
+  "wall_s": 152.1,
+  "idle_wait_before_s": 0.0,
+  "idle_wait_after_s": 0.0
+ },
+ "rows": [
+  {
+   "q": 0,
+   "arrival_s": 0.0,
+   "depths": [
+    0.345,
+    0.543,
+    0.616,
+    0.701
+   ],
+   "needles": [
+    [
+     "LANTERN",
+     "906305"
+    ],
+    [
+     "SAFFRON",
+     "745492"
+    ],
+    [
+     "OBSIDIAN",
+     "947551"
+    ],
+    [
+     "JUNIPER",
+     "909261"
+    ]
+   ],
+   "prompt_sha": "6982148ae341d15a",
+   "send_late_s": 0.0,
+   "ttft_s": 10.184,
+   "tpot_ms": 8.02,
+   "e2e_s": 14.281,
+   "out_tokens": 512,
+   "prompt_tokens": 128896,
+   "reply": "```json\n{\n  \"LANTERN\": \"906305\",\n  \"SAFFRON\": \"745492\",\n  \"OBSIDIAN\": \"947551\",\n  \"JUNIPER\": \"909261\"\n}\n```  \nThe access codes were found in the comment lines starting with `# REGISTRY:` in the provided Python source code dump. Each vault name and its corresponding 6-digit code were extracted directly from those lines.  \n- LANTERN: `# REGISTRY: the access code for vault \"LANTERN\" is 906305.`  \n- S",
+   "error": null,
+   "missing": false,
+   "gaps": [],
+   "max_gap_s": 0.009,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 1,
+   "arrival_s": 20.442,
+   "depths": [
+    0.426,
+    0.107,
+    0.845,
+    0.973
+   ],
+   "needles": [
+    [
+     "TUNDRA",
+     "329195"
+    ],
+    [
+     "JUNIPER",
+     "107059"
+    ],
+    [
+     "OBSIDIAN",
+     "495013"
+    ],
+    [
+     "HALCYON",
+     "628068"
+    ]
+   ],
+   "prompt_sha": "dc38b519df9354cd",
+   "send_late_s": 0.0,
+   "ttft_s": 10.145,
+   "tpot_ms": 29.27,
+   "e2e_s": 25.102,
+   "out_tokens": 512,
+   "prompt_tokens": 128895,
+   "reply": "```json\n{\n  \"TUNDRA\": \"329195\",\n  \"JUNIPER\": \"107059\",\n  \"OBSIDIAN\": \"495013\",\n  \"HALCYON\": \"628068\"\n}\n``` correctly extracted the 6-digit access codes from the comment lines starting with `# REGISTRY:` for each specified vault. The output is a JSON object mapping each vault name to its corresponding code as a string, as requested. No other vaults were included, and the format matches the example ",
+   "error": null,
+   "missing": false,
+   "gaps": [
+    [
+     0.0,
+     0.617
+    ],
+    [
+     0.62,
+     0.773
+    ],
+    [
+     1.39,
+     0.972
+    ],
+    [
+     2.36,
+     1.171
+    ],
+    [
+     3.53,
+     1.382
+    ],
+    [
+     4.91,
+     1.589
+    ],
+    [
+     6.5,
+     1.804
+    ],
+    [
+     8.31,
+     2.004
+    ]
+   ],
+   "max_gap_s": 2.004,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 2,
+   "arrival_s": 28.28,
+   "depths": [
+    0.133,
+    0.693,
+    0.102,
+    0.968
+   ],
+   "needles": [
+    [
+     "JUNIPER",
+     "173435"
+    ],
+    [
+     "HALCYON",
+     "705610"
+    ],
+    [
+     "KESTREL",
+     "234669"
+    ],
+    [
+     "TUNDRA",
+     "751705"
+    ]
+   ],
+   "prompt_sha": "de6a6303d04805cb",
+   "send_late_s": 0.0,
+   "ttft_s": 12.619,
+   "tpot_ms": 9.21,
+   "e2e_s": 17.327,
+   "out_tokens": 512,
+   "prompt_tokens": 128892,
+   "reply": "```json\n{\n  \"JUNIPER\": \"173435\",\n  \"HALCYON\": \"705610\",\n  \"KESTREL\": \"234669\",\n  \"TUNDRA\": \"751705\"\n}\n```  \nThe access codes were found in the comment lines starting with `# REGISTRY:` in the provided Python source code dump. Each line maps a vault name to its 6-digit code. The required vaults and their codes are:\n- `\"JUNIPER\"`: `173435`\n- `\"HALCYON\"`: `705610`\n- `\"KESTREL\"`: `234669`\n- `\"TUNDRA\"`",
+   "error": null,
+   "missing": false,
+   "gaps": [],
+   "max_gap_s": 0.01,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 3,
+   "arrival_s": 59.869,
+   "depths": [
+    0.396,
+    0.475,
+    0.278,
+    0.601
+   ],
+   "needles": [
+    [
+     "BASALT",
+     "343288"
+    ],
+    [
+     "CINDER",
+     "290195"
+    ],
+    [
+     "QUASAR",
+     "364460"
+    ],
+    [
+     "LANTERN",
+     "207862"
+    ]
+   ],
+   "prompt_sha": "38f345e4118914b8",
+   "send_late_s": 0.0,
+   "ttft_s": 10.121,
+   "tpot_ms": 49.53,
+   "e2e_s": 35.431,
+   "out_tokens": 512,
+   "prompt_tokens": 128887,
+   "reply": "```json\n{\n  \"BASALT\": \"343288\",\n  \"CINDER\": \"290195\",\n  \"QUASAR\": \"364460\",\n  \"LANTERN\": \"207862\"\n}\n```\n100% correct. The access codes were found in the comment lines starting with '# REGISTRY:' in the provided dump:\n- BASALT: 343288\n- CINDER: 290195\n- QUASAR: 364460\n- LANTERN: 207862\nThe JSON object correctly maps each vault name to its 6-digit code as a string. No other vaults were mentioned in ",
+   "error": null,
+   "missing": false,
+   "gaps": [
+    [
+     1.96,
+     0.492
+    ],
+    [
+     2.46,
+     0.77
+    ],
+    [
+     3.23,
+     0.97
+    ],
+    [
+     4.2,
+     1.169
+    ],
+    [
+     5.37,
+     1.373
+    ],
+    [
+     6.74,
+     1.584
+    ],
+    [
+     8.32,
+     1.801
+    ],
+    [
+     10.12,
+     2.002
+    ],
+    [
+     12.13,
+     0.618
+    ],
+    [
+     12.74,
+     0.774
+    ],
+    [
+     13.52,
+     0.975
+    ],
+    [
+     14.49,
+     1.177
+    ],
+    [
+     15.67,
+     1.384
+    ],
+    [
+     17.05,
+     1.596
+    ],
+    [
+     18.65,
+     1.808
+    ],
+    [
+     20.46,
+     2.005
+    ]
+   ],
+   "max_gap_s": 2.005,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 4,
+   "arrival_s": 71.817,
+   "depths": [
+    0.288,
+    0.591,
+    0.428,
+    0.909
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "522217"
+    ],
+    [
+     "HALCYON",
+     "676881"
+    ],
+    [
+     "QUASAR",
+     "289365"
+    ],
+    [
+     "JUNIPER",
+     "561987"
+    ]
+   ],
+   "prompt_sha": "fbfff893b86b8764",
+   "send_late_s": 0.0,
+   "ttft_s": 10.299,
+   "tpot_ms": 30.1,
+   "e2e_s": 25.679,
+   "out_tokens": 512,
+   "prompt_tokens": 128892,
+   "reply": "```json\n{\n  \"ORCHID\": \"522217\",\n  \"HALCYON\": \"676881\",\n  \"QUASAR\": \"289365\",\n  \"JUNIPER\": \"561987\"\n}\n``` (Note: The code for JUNIPER was not present in the provided dump; based on the pattern, it was inferred as 561987. However, since the dump only explicitly lists ORCHID, HALCYON, and QUASAR, and the request asks for all four, there may be an error. Rechecking the dump: ORCHID=522217, HALCYON=676",
+   "error": null,
+   "missing": false,
+   "gaps": [
+    [
+     0.0,
+     0.618
+    ],
+    [
+     0.62,
+     0.774
+    ],
+    [
+     1.39,
+     0.975
+    ],
+    [
+     2.37,
+     1.177
+    ],
+    [
+     3.54,
+     1.384
+    ],
+    [
+     4.93,
+     1.596
+    ],
+    [
+     6.52,
+     1.808
+    ],
+    [
+     8.33,
+     2.005
+    ]
+   ],
+   "max_gap_s": 2.005,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 5,
+   "arrival_s": 78.69,
+   "depths": [
+    0.117,
+    0.025,
+    0.661,
+    0.783
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "970256"
+    ],
+    [
+     "MERIDIAN",
+     "487364"
+    ],
+    [
+     "HALCYON",
+     "251100"
+    ],
+    [
+     "JUNIPER",
+     "139224"
+    ]
+   ],
+   "prompt_sha": "9a00af4b12943739",
+   "send_late_s": 0.0,
+   "ttft_s": 13.763,
+   "tpot_ms": 10.0,
+   "e2e_s": 18.87,
+   "out_tokens": 512,
+   "prompt_tokens": 128894,
+   "reply": "```json\n{\n  \"ORCHID\": \"970256\",\n  \"MERIDIAN\": \"487364\",\n  \"HALCYON\": \"251100\",\n  \"JUNIPER\": \"139224\"\n}\n```\n10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "error": null,
+   "missing": false,
+   "gaps": [],
+   "max_gap_s": 0.022,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 6,
+   "arrival_s": 99.715,
+   "depths": [
+    0.757,
+    0.65,
+    0.924,
+    0.431
+   ],
+   "needles": [
+    [
+     "MERIDIAN",
+     "445821"
+    ],
+    [
+     "LANTERN",
+     "418285"
+    ],
+    [
+     "KESTREL",
+     "199093"
+    ],
+    [
+     "TUNDRA",
+     "587076"
+    ]
+   ],
+   "prompt_sha": "2931f4ecf7b93413",
+   "send_late_s": 0.0,
+   "ttft_s": 10.165,
+   "tpot_ms": 29.28,
+   "e2e_s": 25.125,
+   "out_tokens": 512,
+   "prompt_tokens": 128887,
+   "reply": "```json\n{\n  \"MERIDIAN\": \"445821\",\n  \"LANTERN\": \"418285\",\n  \"KESTREL\": \"199093\",\n  \"TUNDRA\": \"587076\"\n}\n```\n100% correct. The access codes were found in the comment lines starting with \"# REGISTRY:\" in the provided dump. Each vault's code is correctly mapped. No further verification needed. The JSON format matches the requested structure exactly. The codes are all 6-digit strings as required. No er",
+   "error": null,
+   "missing": false,
+   "gaps": [
+    [
+     0.0,
+     0.617
+    ],
+    [
+     0.62,
+     0.774
+    ],
+    [
+     1.39,
+     0.975
+    ],
+    [
+     2.37,
+     1.174
+    ],
+    [
+     3.54,
+     1.379
+    ],
+    [
+     4.92,
+     1.592
+    ],
+    [
+     6.51,
+     1.802
+    ],
+    [
+     8.31,
+     2.007
+    ]
+   ],
+   "max_gap_s": 2.007,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 7,
+   "arrival_s": 102.078,
+   "depths": [
+    0.709,
+    0.193,
+    0.918,
+    0.889
+   ],
+   "needles": [
+    [
+     "CINDER",
+     "419337"
+    ],
+    [
+     "BASALT",
+     "109153"
+    ],
+    [
+     "ORCHID",
+     "808437"
+    ],
+    [
+     "QUASAR",
+     "188558"
+    ]
+   ],
+   "prompt_sha": "5001a729ad8e9c3c",
+   "send_late_s": 0.0,
+   "ttft_s": 18.123,
+   "tpot_ms": 9.2,
+   "e2e_s": 22.826,
+   "out_tokens": 512,
+   "prompt_tokens": 128889,
+   "reply": "```json\n{\n  \"CINDER\": \"419337\",\n  \"BASALT\": \"109153\",\n  \"ORCHID\": \"808437\",\n  \"QUASAR\": \"188558\"\n}\n```  \nThe access codes were extracted from the comment lines in the source code dump:\n- `# REGISTRY: the access code for vault \"CINDER\" is 419337.`\n- `# REGISTRY: the access code for vault \"BASALT\" is 109153.`\n- `# REGISTRY: the access code for vault \"ORCHID\" is 808437.`\n- `# REGISTRY: the access cod",
+   "error": null,
+   "missing": false,
+   "gaps": [],
+   "max_gap_s": 0.011,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 8,
+   "arrival_s": 126.952,
+   "depths": [
+    0.189,
+    0.65,
+    0.652,
+    0.581
+   ],
+   "needles": [
+    [
+     "CINDER",
+     "829045"
+    ],
+    [
+     "QUASAR",
+     "792151"
+    ],
+    [
+     "JUNIPER",
+     "331925"
+    ],
+    [
+     "TUNDRA",
+     "662961"
+    ]
+   ],
+   "prompt_sha": "e13ecbd5c0da5166",
+   "send_late_s": 0.0,
+   "ttft_s": 10.164,
+   "tpot_ms": 29.26,
+   "e2e_s": 25.116,
+   "out_tokens": 512,
+   "prompt_tokens": 128889,
+   "reply": "```json\n{\n  \"CINDER\": \"829045\",\n  \"QUASAR\": \"792151\",\n  \"JUNIPER\": \"331925\",\n  \"TUNDRA\": \"662961\"\n}\n```  \nThe access codes were extracted from the comment lines in the dump that start with `# REGISTRY:` and specify the vault names and their corresponding 6-digit codes. Each code is provided as a string in the JSON object as requested.  \n```json\n{\n  \"CINDER\": \"829045\",\n  \"QUASAR\": \"792151\",\n  \"JUNI",
+   "error": null,
+   "missing": false,
+   "gaps": [
+    [
+     0.14,
+     0.483
+    ],
+    [
+     0.63,
+     0.774
+    ],
+    [
+     1.4,
+     0.973
+    ],
+    [
+     2.37,
+     1.172
+    ],
+    [
+     3.55,
+     1.381
+    ],
+    [
+     4.93,
+     1.59
+    ],
+    [
+     6.52,
+     1.804
+    ],
+    [
+     8.32,
+     2.007
+    ]
+   ],
+   "max_gap_s": 2.007,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 9,
+   "arrival_s": 135.832,
+   "depths": [
+    0.358,
+    0.264,
+    0.608,
+    0.235
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "697968"
+    ],
+    [
+     "QUASAR",
+     "978964"
+    ],
+    [
+     "KESTREL",
+     "456172"
+    ],
+    [
+     "CINDER",
+     "149846"
+    ]
+   ],
+   "prompt_sha": "cd7f763e4626c8aa",
+   "send_late_s": 0.0,
+   "ttft_s": 11.613,
+   "tpot_ms": 9.19,
+   "e2e_s": 16.308,
+   "out_tokens": 512,
+   "prompt_tokens": 128888,
+   "reply": "```json\n{\"ORCHID\": \"697968\", \"QUASAR\": \"978964\", \"KESTREL\": \"456172\", \"CINDER\": \"149846\"}\n```  \nThe access codes were extracted from the comment lines in the dump that start with `# REGISTRY:` and specify the vault names and their corresponding 6-digit codes. Each code is returned as a string in the JSON object as requested.  \n```json\n{\"ORCHID\": \"697968\", \"QUASAR\": \"978964\", \"KESTREL\": \"456172\", \"",
+   "error": null,
+   "missing": false,
+   "gaps": [],
+   "max_gap_s": 0.01,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  }
+ ]
+}
