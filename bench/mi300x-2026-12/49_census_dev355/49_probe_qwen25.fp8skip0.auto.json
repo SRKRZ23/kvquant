@@ -1,0 +1,106 @@
+{
+ "cell": "qwen25.fp8skip0.auto",
+ "error": null,
+ "vllm": "0.36.0rc1.dev355+gbbeefbde4",
+ "top": [
+  {
+   "name": "vllm::unified_attention_with_output",
+   "device_us": 336917.8,
+   "calls": 1792,
+   "class": null
+  },
+  {
+   "name": "kernel_paged_attention_2d.kd",
+   "device_us": 329300.2,
+   "calls": 1792,
+   "class": "triton_fallback"
+  },
+  {
+   "name": "_rocm_C::wvSplitK",
+   "device_us": 212123.4,
+   "calls": 7120,
+   "class": null
+  },
+  {
+   "name": "void wvSplitK_hf_sml_<__hip_bfloat16, 64, 2, 16, 8, 2, 1>(int, int, int, int, int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_",
+   "device_us": 212123.4,
+   "calls": 7120,
+   "class": null
+  },
+  {
+   "name": "aten::add",
+   "device_us": 34827.9,
+   "calls": 7168,
+   "class": null
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDA",
+   "device_us": 34541.1,
+   "calls": 7112,
+   "class": null
+  },
+  {
+   "name": "aten::mul",
+   "device_us": 24725.3,
+   "calls": 7360,
+   "class": null
+  },
+  {
+   "name": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::B",
+   "device_us": 24306.8,
+   "calls": 7168,
+   "class": null
+  },
+  {
+   "name": "_C::silu_and_mul",
+   "device_us": 14704.9,
+   "calls": 1792,
+   "class": null
+  },
+  {
+   "name": "_ZN4vllm18act_and_mul_kernelIN3c108BFloat16E15__hip_bfloat162TnPFT_RKS4_fEXadL_ZNS_11silu_kernelIS2_EES4_S6_fEETnPFT0_RKSA_fEXadL_ZNS_18pack",
+   "device_us": 14704.9,
+   "calls": 1792,
+   "class": null
+  },
+  {
+   "name": "aten::cat",
+   "device_us": 14344.8,
+   "calls": 3648,
+   "class": null
+  },
+  {
+   "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 64, 64>(at::",
+   "device_us": 14192.7,
+   "calls": 3584,
+   "class": null
+  },
+  {
+   "name": "_C::rms_norm",
+   "device_us": 12832.4,
+   "calls": 3648,
+   "class": null
+  },
+  {
+   "name": "void vllm::rms_norm_kernel<c10::BFloat16, 8, 2, true>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 cons",
+   "device_us": 12832.4,
+   "calls": 3648,
+   "class": null
+  },
+  {
+   "name": "aten::neg",
+   "device_us": 10517.1,
+   "calls": 3584,
+   "class": null
+  }
+ ],
+ "attn_kernels": [
+  "kernel_paged_attention_2d.kd",
+  "_fwd_kernel.kd"
+ ],
+ "attn_us_by_class": {
+  "triton_fallback": 336917.7
+ },
+ "attn_class": "triton_fallback",
+ "wall_s": 40.3
+}

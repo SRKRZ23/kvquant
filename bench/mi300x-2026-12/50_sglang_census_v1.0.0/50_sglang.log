@@ -1,0 +1,322 @@
+VZ_VERDICT [50_census_sglang] kill: sglang does not import -> STOP
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] sglang bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+1.0.0.dev20261215+gbad1dc8b9e; backends to test: default aiter triton
+VZ_VERDICT [50_census_sglang] kill: sglang bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+1.0.0.dev20261215+gbad1dc8b9e backends [default aiter triton] -> GO
+VZ_ETA [50 sglang FULL] approx ~55 min
+===== 50 qwen25.default 20:22 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 5.610939085952879, "mean_ttft_ms": 543.1199669837952, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "qwen25.default", "model": "Qwen/Qwen2.5-7B-Instruct", "n": 250, "acc": 0.92, "errors": 0, "wall_s": 15.1}
+RESULT VZ50_CELL {"id": "qwen25.default", "serve_failed": false, "picked": null, "tpot_ms": 5.610939085952879, "gsm_acc": 0.92} warnings: 5
+===== 50 qwen25.aiter 20:31 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 5.605007250477948, "mean_ttft_ms": 534.3447923660278, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "qwen25.aiter", "model": "Qwen/Qwen2.5-7B-Instruct", "n": 250, "acc": 0.904, "errors": 0, "wall_s": 14.1}
+RESULT VZ50_CELL {"id": "qwen25.aiter", "serve_failed": false, "picked": null, "tpot_ms": 5.605007250477948, "gsm_acc": 0.904} warnings: 4
+===== 50 qwen25.triton 20:32 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 6.939078409840741, "mean_ttft_ms": 698.1019377708435, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "qwen25.triton", "model": "Qwen/Qwen2.5-7B-Instruct", "n": 250, "acc": 0.92, "errors": 0, "wall_s": 17.1}
+RESULT VZ50_CELL {"id": "qwen25.triton", "serve_failed": false, "picked": null, "tpot_ms": 6.939078409840741, "gsm_acc": 0.92} warnings: 4
+===== 50 ministral.default 20:34 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 6.697675843877116, "mean_ttft_ms": 696.8066096305847, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "ministral.default", "model": "mistralai/Ministral-8B-Instruct-2410", "n": 250, "acc": 0.904, "errors": 0, "wall_s": 15.3}
+RESULT VZ50_CELL {"id": "ministral.default", "serve_failed": false, "picked": null, "tpot_ms": 6.697675843877116, "gsm_acc": 0.904} warnings: 6
+===== 50 ministral.aiter 20:36 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 6.660809667091669, "mean_ttft_ms": 695.9062218666077, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "ministral.aiter", "model": "mistralai/Ministral-8B-Instruct-2410", "n": 250, "acc": 0.892, "errors": 0, "wall_s": 15.2}
+RESULT VZ50_CELL {"id": "ministral.aiter", "serve_failed": false, "picked": null, "tpot_ms": 6.660809667091669, "gsm_acc": 0.892} warnings: 5
+===== 50 ministral.triton 20:37 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] ministral.triton did not serve
+
+[2026-12-18 20:38:15] Received sigquit from a child process. It usually means the child failed.
+[2026-12-18 20:38:15] kill_process_tree called: parent_pid=11889, include_parent=True, pid=11889
+RESULT VZ50_CELL {"id": "ministral.triton", "serve_failed": true, "picked": null, "tpot_ms": null, "gsm_acc": null} warnings: 4
+===== 50 gptoss.default 20:38 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] gptoss.default did not serve
+  File "/sgl-workspace/sglang/python/sglang/srt/configs/model_config.py", line 2714, in _verify_quantization
+    raise ValueError(
+ValueError: Unknown quantization method: mxfp4. Must be one of ['inkling2', 'fp8', 'mxfp8', 'minimax_m3_nvfp4', 'blockwise_int8', 'modelopt', 'modelopt_fp8', 'modelopt_fp4', 'nvfp4_online', 'modelopt_mixed', 'w8a8_int8', 'w8a8_fp8', 'awq', 'awq_marlin', 'bitsandbytes', 'gguf', 'gptq_marlin', 'moe_wn
+RESULT VZ50_CELL {"id": "gptoss.default", "serve_failed": true, "picked": null, "tpot_ms": null, "gsm_acc": null} warnings: 0
+===== 50 gptoss.aiter 20:39 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] gptoss.aiter did not serve
+  File "/sgl-workspace/sglang/python/sglang/srt/configs/model_config.py", line 2714, in _verify_quantization
+    raise ValueError(
+ValueError: Unknown quantization method: mxfp4. Must be one of ['inkling2', 'fp8', 'mxfp8', 'minimax_m3_nvfp4', 'blockwise_int8', 'modelopt', 'modelopt_fp8', 'modelopt_fp4', 'nvfp4_online', 'modelopt_mixed', 'w8a8_int8', 'w8a8_fp8', 'awq', 'awq_marlin', 'bitsandbytes', 'gguf', 'gptq_marlin', 'moe_wn
+RESULT VZ50_CELL {"id": "gptoss.aiter", "serve_failed": true, "picked": null, "tpot_ms": null, "gsm_acc": null} warnings: 0
+===== 50 gptoss.triton 20:41 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] gptoss.triton did not serve
+  File "/sgl-workspace/sglang/python/sglang/srt/configs/model_config.py", line 2714, in _verify_quantization
+    raise ValueError(
+ValueError: Unknown quantization method: mxfp4. Must be one of ['inkling2', 'fp8', 'mxfp8', 'minimax_m3_nvfp4', 'blockwise_int8', 'modelopt', 'modelopt_fp8', 'modelopt_fp4', 'nvfp4_online', 'modelopt_mixed', 'w8a8_int8', 'w8a8_fp8', 'awq', 'awq_marlin', 'bitsandbytes', 'gguf', 'gptq_marlin', 'moe_wn
+RESULT VZ50_CELL {"id": "gptoss.triton", "serve_failed": true, "picked": null, "tpot_ms": null, "gsm_acc": null} warnings: 0
+===== 50 graniteh.default 20:42 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 4.64935424759632, "mean_ttft_ms": 1144.1155672073364, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "graniteh.default", "model": "ibm-granite/granite-4.0-h-tiny", "n": 250, "acc": 0.884, "errors": 0, "wall_s": 25.1}
+RESULT VZ50_CELL {"id": "graniteh.default", "serve_failed": false, "picked": null, "tpot_ms": 4.64935424759632, "gsm_acc": 0.884} warnings: 6
+===== 50 graniteh.aiter 20:44 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 4.663733046824538, "mean_ttft_ms": 262.30388879776, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "graniteh.aiter", "model": "ibm-granite/granite-4.0-h-tiny", "n": 250, "acc": 0.884, "errors": 0, "wall_s": 25.3}
+RESULT VZ50_CELL {"id": "graniteh.aiter", "serve_failed": false, "picked": null, "tpot_ms": 4.663733046824538, "gsm_acc": 0.884} warnings: 5
+===== 50 graniteh.triton 20:46 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 4.828247029011644, "mean_ttft_ms": 277.1267890930176, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "graniteh.triton", "model": "ibm-granite/granite-4.0-h-tiny", "n": 250, "acc": 0.868, "errors": 0, "wall_s": 24.5}
+RESULT VZ50_CELL {"id": "graniteh.triton", "serve_failed": false, "picked": null, "tpot_ms": 4.828247029011644, "gsm_acc": 0.868} warnings: 5
+===== 50 qwen3.default 20:48 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 6.692850683617779, "mean_ttft_ms": 697.4509954452515, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "qwen3.default", "model": "Qwen/Qwen3-8B", "n": 250, "acc": 0.96, "errors": 0, "wall_s": 17.3}
+RESULT VZ50_CELL {"id": "qwen3.default", "serve_failed": false, "picked": null, "tpot_ms": 6.692850683617779, "gsm_acc": 0.96} warnings: 4
+===== 50 qwen3.aiter 20:49 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 6.711423397064209, "mean_ttft_ms": 699.1565227508545, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "qwen3.aiter", "model": "Qwen/Qwen3-8B", "n": 250, "acc": 0.96, "errors": 0, "wall_s": 17.2}
+RESULT VZ50_CELL {"id": "qwen3.aiter", "serve_failed": false, "picked": null, "tpot_ms": 6.711423397064209, "gsm_acc": 0.96} warnings: 4
+===== 50 qwen3.triton 20:50 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 8.082094624286562, "mean_ttft_ms": 914.7534370422363, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "qwen3.triton", "model": "Qwen/Qwen3-8B", "n": 250, "acc": 0.952, "errors": 0, "wall_s": 17.9}
+RESULT VZ50_CELL {"id": "qwen3.triton", "serve_failed": false, "picked": null, "tpot_ms": 8.082094624286562, "gsm_acc": 0.952} warnings: 4
+===== 50 phi3mini.default 20:53 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 3.773266405571164, "mean_ttft_ms": 75.46108961105347, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "phi3mini.default", "model": "microsoft/Phi-3-mini-4k-instruct", "n": 250, "acc": 0.004, "errors": 0, "wall_s": 27.4}
+RESULT VZ50_CELL {"id": "phi3mini.default", "serve_failed": false, "picked": null, "tpot_ms": 3.773266405571164, "gsm_acc": 0.004} warnings: 5
+===== 50 phi3mini.aiter 20:54 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 3.763205423129825, "mean_ttft_ms": 74.63514804840088, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "phi3mini.aiter", "model": "microsoft/Phi-3-mini-4k-instruct", "n": 250, "acc": 0.004, "errors": 0, "wall_s": 27.2}
+RESULT VZ50_CELL {"id": "phi3mini.aiter", "serve_failed": false, "picked": null, "tpot_ms": 3.763205423129825, "gsm_acc": 0.004} warnings: 4
+===== 50 phi3mini.triton 20:56 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 5.359138090779462, "mean_ttft_ms": 86.53205633163452, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "phi3mini.triton", "model": "microsoft/Phi-3-mini-4k-instruct", "n": 250, "acc": 0.884, "errors": 0, "wall_s": 17.3}
+RESULT VZ50_CELL {"id": "phi3mini.triton", "serve_failed": false, "picked": null, "tpot_ms": 5.359138090779462, "gsm_acc": 0.884} warnings: 4
+===== 50 olmo3.default 20:58 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 12.188688976558176, "mean_ttft_ms": 733.7387800216675, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "olmo3.default", "model": "allenai/Olmo-3-7B-Instruct", "n": 250, "acc": 0.948, "errors": 0, "wall_s": 30.3}
+RESULT VZ50_CELL {"id": "olmo3.default", "serve_failed": false, "picked": null, "tpot_ms": 12.188688976558176, "gsm_acc": 0.948} warnings: 4
+===== 50 olmo3.aiter 21:00 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] olmo3.aiter did not serve
+
+[2026-12-18 21:01:12] Received sigquit from a child process. It usually means the child failed.
+[2026-12-18 21:01:12] kill_process_tree called: parent_pid=19290, include_parent=True, pid=19290
+RESULT VZ50_CELL {"id": "olmo3.aiter", "serve_failed": true, "picked": null, "tpot_ms": null, "gsm_acc": null} warnings: 5
+===== 50 olmo3.triton 21:01 =====
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+[50] vLLM container cannot reach 172.17.0.1:30001: stdlib client inside sglcensus (marked client=stdlib)
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT TPOT_CLIENT {"client": "stdlib", "mean_tpot_ms": 12.18216672657043, "mean_ttft_ms": 731.5800786018372, "completed": 4, "failed": 0}
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+RESULT GSM24 {"arm": "olmo3.triton", "model": "allenai/Olmo-3-7B-Instruct", "n": 250, "acc": 0.936, "errors": 0, "wall_s": 27.2}
+RESULT VZ50_CELL {"id": "olmo3.triton", "serve_failed": false, "picked": null, "tpot_ms": 12.18216672657043, "gsm_acc": 0.936} warnings: 4
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+# ROCm Fast-Path Census, SGLang bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+1.0.0.dev20261215+gbad1dc8b9e on MI300X
+
+| cell | picked | TPOT 16K x1 ms | GSM8K | warnings (first) |
+|---|---|---|---|---|
+| gptoss.aiter | - | FAILED | - | - |
+| gptoss.default | - | FAILED | - | - |
+| gptoss.triton | - | FAILED | - | - |
+| graniteh.aiter | - | 4.66 | 0.884 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| graniteh.default | - | 4.65 | 0.884 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| graniteh.triton | - | 4.83 | 0.868 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| ministral.aiter | - | 6.66 | 0.892 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| ministral.default | - | 6.70 | 0.904 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| ministral.triton | - | FAILED | - | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| olmo3.aiter | - | FAILED | - | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| olmo3.default | - | 12.19 | 0.948 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| olmo3.triton | - | 12.18 | 0.936 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| phi3mini.aiter | - | 3.76 | 0.004 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| phi3mini.default | - | 3.77 | 0.004 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| phi3mini.triton | - | 5.36 | 0.884 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| qwen25.aiter | - | 5.61 | 0.904 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| qwen25.default | - | 5.61 | 0.920 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| qwen25.triton | - | 6.94 | 0.920 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| qwen3.aiter | - | 6.71 | 0.960 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| qwen3.default | - | 6.69 | 0.960 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+| qwen3.triton | - | 8.08 | 0.952 | /opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selec |
+
+## Default backend slower than an alternative (>= 1.25x)
+
+- none
+
+## Same model, same client: vLLM (49, auto) vs SGLang (default)
+
+| model | vLLM TPOT ms | SGLang TPOT ms | vLLM / SGLang |
+|---|---|---|---|
+| ibm-granite/granite-4.0-h-tiny | 7.40 | 4.65 | 1.59x |
+| mistralai/Ministral-8B-Instruct-2410 | 35.87 | 6.70 | 5.36x |
+| allenai/Olmo-3-7B-Instruct | 12.11 | 12.19 | 0.99x |
+| microsoft/Phi-3-mini-4k-instruct | 8.04 | 3.77 | 2.13x |
+| Qwen/Qwen2.5-7B-Instruct | 4.52 | 5.61 | 0.81x |
+| Qwen/Qwen3-8B | 5.47 | 6.69 | 0.82x |
+
+VERDICT 50: 21 SGLang cells, 5 failed to serve, 0 slow defaults
+VZ_VERDICT [50_census_sglang] run: VERDICT 50: 21 SGLang cells, 5 failed to serve, 0 slow defaults
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)

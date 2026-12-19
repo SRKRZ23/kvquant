@@ -1,0 +1,233 @@
+VZ_VERDICT [55_prefill_budget] kill: client + flags OK (async=1) -> GO
+VZ_ETA [55 run] approx ~55-65 min (7 server configs x 10 requests at 128K, 15 s gaps)
+
+[55] ===== arm=bdefault kv=auto (--attention-backend ROCM_AITER_UNIFIED_ATTN) 21:31 =====
+[serve] 55_bdefault  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN
+(MainProcess pid=102255) INFO 12-18 21:32:07 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True}
+      1 max_num_batched_tokens=16384
+      1 Setting attention block size to 576
+[55] goodq bdefault ctx=131072 gap=15s n=10 seed=133 21:36
+[goodq] bdefault ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128867 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=11.602 tpot=7.78 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=10.105 tpot=168.12 hits=4/4 bad
+  q02 arr=   28.3s ttft=12.528 tpot=8.82 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=10.098 tpot=7.8 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=10.129 tpot=170.92 hits=4/4 bad
+  q05 arr=   78.7s ttft=13.536 tpot=8.8 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=10.133 tpot=173.71 hits=4/4 bad
+  q07 arr=  102.1s ttft=18.06 tpot=8.82 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=10.132 tpot=173.71 hits=4/4 bad
+  q09 arr=  135.8s ttft=11.551 tpot=8.9 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "bdefault", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128867, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "7c7b559dde3ff562", "correct": 10, "on_time": 6, "good": 6, "missing": 0, "wall_s": 147.9, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[55] ===== arm=lpt4608 kv=auto (--attention-backend ROCM_AITER_UNIFIED_ATTN --long-prefill-token-threshold 4608) 21:39 =====
+[serve] 55_lpt4608  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN --long-prefill-token-threshold 4608
+(MainProcess pid=103842) INFO 12-18 21:39:33 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True, 'long_prefill_token_threshold': 4608}
+      1 max_num_batched_tokens=16384
+      1 Setting attention block size to 576
+[55] goodq lpt4608 ctx=131072 gap=15s n=10 seed=133 21:41
+[goodq] lpt4608 ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128850 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=10.093 tpot=7.8 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=10.104 tpot=180.26 hits=4/4 bad
+  q02 arr=   28.3s ttft=13.485 tpot=8.47 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=10.105 tpot=7.81 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=10.132 tpot=183.49 hits=4/4 bad
+  q05 arr=   78.7s ttft=14.51 tpot=8.46 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=12.464 tpot=136.11 hits=4/4 bad
+  q07 arr=  102.1s ttft=18.139 tpot=8.69 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=10.133 tpot=205.32 hits=4/4 bad
+  q09 arr=  135.8s ttft=12.515 tpot=8.34 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "lpt4608", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128850, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "49e78ed323bf9245", "correct": 10, "on_time": 6, "good": 6, "missing": 0, "wall_s": 148.9, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[55] ===== arm=lpt2304 kv=auto (--attention-backend ROCM_AITER_UNIFIED_ATTN --long-prefill-token-threshold 2304) 21:44 =====
+[serve] 55_lpt2304  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN --long-prefill-token-threshold 2304
+(MainProcess pid=104778) INFO 12-18 21:44:29 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True, 'long_prefill_token_threshold': 2304}
+      1 max_num_batched_tokens=16384
+      1 Setting attention block size to 576
+[55] goodq lpt2304 ctx=131072 gap=15s n=10 seed=133 21:46
+[goodq] lpt2304 ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128850 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=10.099 tpot=7.83 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=10.082 tpot=224.31 hits=4/4 bad
+  q02 arr=   28.3s ttft=16.536 tpot=8.0 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=10.092 tpot=7.84 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=10.115 tpot=227.97 hits=4/4 bad
+  q05 arr=   78.7s ttft=17.55 tpot=7.98 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=12.704 tpot=158.05 hits=4/4 bad
+  q07 arr=  102.1s ttft=19.902 tpot=8.37 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=10.119 tpot=231.55 hits=4/4 bad
+  q09 arr=  135.8s ttft=15.559 tpot=7.94 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "lpt2304", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128850, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "20fa0da31c8e4da4", "correct": 10, "on_time": 6, "good": 6, "missing": 0, "wall_s": 151.9, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[55] ===== arm=b2304 kv=auto (--attention-backend ROCM_AITER_UNIFIED_ATTN --max-num-batched-tokens 2304) 21:49 =====
+[serve] 55_b2304  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN --max-num-batched-tokens 2304
+(MainProcess pid=105717) INFO 12-18 21:49:30 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True, 'max_num_batched_tokens': 2304}
+      1 max_num_batched_tokens=2304
+      1 Setting attention block size to 576
+[55] goodq b2304 ctx=131072 gap=15s n=10 seed=133 21:54
+[goodq] b2304 ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128849 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=16.475 tpot=7.72 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=12.801 tpot=220.78 hits=4/4 bad
+  q02 arr=   28.3s ttft=22.563 tpot=7.73 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=12.008 tpot=217.59 hits=4/4 bad
+  q04 arr=   71.8s ttft=17.029 tpot=223.88 hits=4/4 bad
+  q05 arr=   78.7s ttft=27.128 tpot=224.09 hits=4/4 bad
+  q06 arr=   99.7s ttft=23.086 tpot=223.42 hits=4/4 bad
+  q07 arr=  102.1s ttft=37.52 tpot=221.83 hits=4/4 bad
+  q08 arr=  127.0s ttft=29.603 tpot=223.1 hits=4/4 bad
+  q09 arr=  135.8s ttft=37.639 tpot=7.71 hits=4/4 bad
+[goodq] SUMMARY {"label": "b2304", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128849, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "7406e3f6d5fec080", "correct": 10, "on_time": 2, "good": 2, "missing": 0, "wall_s": 173.9, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[55] ===== arm=async_bdefault kv=auto (--attention-backend ROCM_AITER_UNIFIED_ATTN --async-scheduling) 21:57 =====
+[serve] 55_async_bdefault  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN --async-scheduling
+(MainProcess pid=107194) INFO 12-18 21:57:28 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True, 'async_scheduling': True}
+      1 max_num_batched_tokens=16384
+      1 Setting attention block size to 576
+[55] goodq async_bdefault ctx=131072 gap=15s n=10 seed=133 21:59
+[goodq] async_bdefault ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128848 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=10.123 tpot=7.84 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=10.11 tpot=168.09 hits=4/4 bad
+  q02 arr=   28.3s ttft=12.528 tpot=8.9 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=10.109 tpot=7.85 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=10.132 tpot=170.94 hits=4/4 bad
+  q05 arr=   78.7s ttft=13.535 tpot=8.88 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=10.127 tpot=191.31 hits=4/4 bad
+  q07 arr=  102.1s ttft=18.048 tpot=8.78 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=10.135 tpot=191.27 hits=4/4 bad
+  q09 arr=  135.8s ttft=11.547 tpot=8.74 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "async_bdefault", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128848, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "d19721da7e4c57f3", "correct": 10, "on_time": 6, "good": 6, "missing": 0, "wall_s": 147.9, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[55] ===== arm=async_b2304 kv=auto (--attention-backend ROCM_AITER_UNIFIED_ATTN --async-scheduling --max-num-batched-tokens 2304) 22:02 =====
+[serve] 55_async_b2304  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype auto --attention-backend ROCM_AITER_UNIFIED_ATTN --async-scheduling --max-num-batched-tokens 2304
+(MainProcess pid=108131) INFO 12-18 22:02:24 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True, 'max_num_batched_tokens': 2304, 'async_scheduling': True}
+      1 max_num_batched_tokens=2304
+      1 Setting attention block size to 576
+[55] goodq async_b2304 ctx=131072 gap=15s n=10 seed=133 22:05
+[goodq] async_b2304 ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128843 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=16.051 tpot=7.7 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=12.347 tpot=221.15 hits=4/4 bad
+  q02 arr=   28.3s ttft=22.079 tpot=7.72 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=11.991 tpot=217.32 hits=4/4 bad
+  q04 arr=   71.8s ttft=16.997 tpot=224.17 hits=4/4 bad
+  q05 arr=   78.7s ttft=27.111 tpot=223.96 hits=4/4 bad
+  q06 arr=   99.7s ttft=23.065 tpot=223.56 hits=4/4 bad
+  q07 arr=  102.1s ttft=37.509 tpot=221.7 hits=4/4 bad
+  q08 arr=  127.0s ttft=29.581 tpot=223.22 hits=4/4 bad
+  q09 arr=  135.8s ttft=37.626 tpot=7.72 hits=4/4 bad
+[goodq] SUMMARY {"label": "async_b2304", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128843, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "eb384bc605f0a195", "correct": 10, "on_time": 2, "good": 2, "missing": 0, "wall_s": 173.9, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+
+[55] ===== arm=fp8_lpt4608 kv=fp8 (--attention-backend ROCM_AITER_UNIFIED_ATTN --long-prefill-token-threshold 4608) 22:08 =====
+[serve] 55_fp8_lpt4608  model=Qwen/Qwen3-Coder-Next-FP8  args: --kv-cache-dtype fp8 --attention-backend ROCM_AITER_UNIFIED_ATTN --long-prefill-token-threshold 4608
+(MainProcess pid=109338) INFO 12-18 22:09:03 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'kv_cache_dtype': 'fp8', 'enable_prefix_caching': True, 'long_prefill_token_threshold': 4608}
+      1 max_num_batched_tokens=16384
+      1 Setting attention block size to 1088
+[55] goodq fp8_lpt4608 ctx=131072 gap=15s n=10 seed=133 22:13
+[goodq] fp8_lpt4608 ctx=131072 n=10 k=4 gap=15.0s seed=133 prompt=128884 tok deadline ttft<=30.0s tpot<=100.0ms timeout=600.0s model=Qwen/Qwen3-Coder-Next-FP8
+  q00 arr=    0.0s ttft=6.799 tpot=7.47 hits=4/4 GOOD
+  q01 arr=   20.4s ttft=8.785 tpot=134.45 hits=4/4 bad
+  q02 arr=   28.3s ttft=9.284 tpot=7.89 hits=4/4 GOOD
+  q03 arr=   59.9s ttft=6.779 tpot=7.46 hits=4/4 GOOD
+  q04 arr=   71.8s ttft=6.791 tpot=132.77 hits=4/4 bad
+  q05 arr=   78.7s ttft=8.124 tpot=7.72 hits=4/4 GOOD
+  q06 arr=   99.7s ttft=8.535 tpot=103.95 hits=4/4 bad
+  q07 arr=  102.1s ttft=11.692 tpot=7.95 hits=4/4 GOOD
+  q08 arr=  127.0s ttft=6.782 tpot=7.47 hits=4/4 GOOD
+  q09 arr=  135.8s ttft=6.799 tpot=7.46 hits=4/4 GOOD
+[goodq] SUMMARY {"label": "fp8_lpt4608", "model": "Qwen/Qwen3-Coder-Next-FP8", "ctx": 131072, "prompt_tokens_sized": 128884, "n": 10, "k": 4, "seed": 133, "mean_gap_s": 15.0, "max_tokens": 200, "min_tokens": 0, "deadline": {"ttft_s": 30.0, "tpot_ms": 100.0}, "req_timeout_s": 600.0, "haystack_sha": "9ce8313c18d69352", "schedule_sha": "c2e2a89e2cec3b2b", "correct": 10, "on_time": 7, "good": 7, "missing": 0, "wall_s": 143.1, "idle_wait_before_s": 0.0, "idle_wait_after_s": 0.0}
+# 55 arrival-rate sweep, common random numbers (one seed, schedule scaled per rate) (ctx 131072, deadline TTFT <= 30.0 s, TPOT <= 100.0 ms)
+
+| format | mean gap (s) | offered load (req/min) | correct | correct AND on time | missing | preemptions | peak KV usage | max waiting | stats lines |
+|---|---|---|---|---|---|---|---|---|---|
+| async_b2304 | 15 | 4.0 | 10/10 | 2/10 | 0 | 0 | 5.5% | 1 | 17 |
+| async_bdefault | 15 | 4.0 | 10/10 | 6/10 | 0 | 0 | 6.5% | 1 | 14 |
+| b2304 | 15 | 4.0 | 10/10 | 2/10 | 0 | 0 | 5.8% | 1 | 18 |
+| bdefault | 15 | 4.0 | 10/10 | 6/10 | 0 | 0 | 6.1% | 0 | 14 |
+| fp8_lpt4608 | 15 | 4.0 | 10/10 | 7/10 | 0 | 0 | 2.9% | 0 | 13 |
+| lpt2304 | 15 | 4.0 | 10/10 | 6/10 | 0 | 0 | 6.1% | 0 | 15 |
+| lpt4608 | 15 | 4.0 | 10/10 | 6/10 | 0 | 0 | 6.0% | 0 | 14 |
+
+VERDICT async_b2304: never all on time; async_bdefault: never all on time; b2304: never all on time; bdefault: never all on time; fp8_lpt4608: never all on time; lpt2304: never all on time; lpt4608: never all on time
+| arm | req/min | good | misses (TTFT / TPOT) | other prefills overlapping a missed answer's decode | ITL gaps 0.5-1 s | 1-2.5 s | >2.5 s | gaps >=0.5 s per miss | TPOT of misses (ms) | rule 'next prompt before I finish alone' matches |
+|---|---|---|---|---|---|---|---|---|---|---|
+| async_b2304 | 4 | 2/10 | 8 (2 / 7) | [1, 2, 3, 2, 3, 2, 1, 0] | 0 | 0 | 0 | 0.0 | 221, 217, 224, 224, 224, 222, 223, 8 | 7/10 (alone 22.6 s) |
+| async_bdefault | 4 | 6/10 | 4 (0 / 4) | [1, 1, 1, 1] | 11 | 20 | 0 | 7.8 | 168, 171, 191, 191 | 9/10 (alone 13.1 s) |
+| b2304 | 4 | 2/10 | 8 (2 / 7) | [1, 2, 3, 2, 3, 2, 1, 0] | 0 | 0 | 0 | 0.0 | 221, 218, 224, 224, 223, 222, 223, 8 | 7/10 (alone 23.1 s) |
+| bdefault | 4 | 6/10 | 4 (0 / 4) | [1, 1, 1, 1] | 11 | 20 | 0 | 7.8 | 168, 171, 174, 174 | 9/10 (alone 13.1 s) |
+| fp8_lpt4608 | 4 | 7/10 | 3 (0 / 3) | [1, 1, 1] | 1 | 0 | 0 | 0.3 | 134, 133, 104 | 9/10 (alone 7.3 s) |
+| lpt2304 | 4 | 6/10 | 4 (0 / 4) | [1, 1, 1, 1] | 0 | 0 | 0 | 0.0 | 224, 228, 158, 232 | 9/10 (alone 17.0 s) |
+| lpt4608 | 4 | 6/10 | 4 (0 / 4) | [1, 1, 1, 1] | 28 | 0 | 0 | 7.0 | 180, 183, 136, 205 | 9/10 (alone 14.0 s) |
+
+ITL histogram bucket edges available: ['0.01', '0.025', '0.05', '0.075', '0.1', '0.15', '0.2', '0.3', '0.4', '0.5', '0.75', '1.0', '2.5', '5.0', '7.5', '10.0', '20.0', '40.0', '80.0']
+
+| arm | req/min | request | result | answer tokens | TTFT (s) | TPOT (ms) | pauses >= 0.5 s | total pause > 0.3 s (s) | longest pause (s) |
+|---|---|---|---|---|---|---|---|---|---|
+| async_b2304 | 4 | q00 | good | 65 | 16.051 | 7.7 | 0 | 0.0 | 0.008 |
+| async_b2304 | 4 | q01 | MISS | 65 | 12.347 | 221.15 | 0 | 0.0 | 0.265 |
+| async_b2304 | 4 | q02 | good | 64 | 22.079 | 7.72 | 0 | 0.0 | 0.008 |
+| async_b2304 | 4 | q03 | MISS | 62 | 11.991 | 217.32 | 0 | 0.0 | 0.255 |
+| async_b2304 | 4 | q04 | MISS | 64 | 16.997 | 224.17 | 0 | 0.0 | 0.265 |
+| async_b2304 | 4 | q05 | MISS | 64 | 27.111 | 223.96 | 0 | 0.0 | 0.265 |
+| async_b2304 | 4 | q06 | MISS | 63 | 23.065 | 223.56 | 0 | 0.0 | 0.262 |
+| async_b2304 | 4 | q07 | MISS | 62 | 37.509 | 221.7 | 0 | 0.0 | 0.259 |
+| async_b2304 | 4 | q08 | MISS | 63 | 29.581 | 223.22 | 0 | 0.0 | 0.262 |
+| async_b2304 | 4 | q09 | MISS | 62 | 37.626 | 7.72 | 0 | 0.0 | 0.008 |
+| async_bdefault | 4 | q00 | good | 65 | 10.123 | 7.84 | 0 | 0.0 | 0.008 |
+| async_bdefault | 4 | q01 | MISS | 65 | 10.11 | 168.09 | 8 | 10.3 | 1.997 |
+| async_bdefault | 4 | q02 | good | 64 | 12.528 | 8.9 | 0 | 0.0 | 0.009 |
+| async_bdefault | 4 | q03 | good | 62 | 10.109 | 7.85 | 0 | 0.0 | 0.008 |
+| async_bdefault | 4 | q04 | MISS | 64 | 10.132 | 170.94 | 8 | 10.3 | 1.998 |
+| async_bdefault | 4 | q05 | good | 64 | 13.535 | 8.88 | 0 | 0.0 | 0.009 |
+| async_bdefault | 4 | q06 | MISS | 57 | 10.127 | 191.31 | 8 | 10.3 | 2.0 |
+| async_bdefault | 4 | q07 | good | 62 | 18.048 | 8.78 | 0 | 0.0 | 0.009 |
+| async_bdefault | 4 | q08 | MISS | 57 | 10.135 | 191.27 | 7 | 10.1 | 2.001 |
+| async_bdefault | 4 | q09 | good | 62 | 11.547 | 8.74 | 0 | 0.0 | 0.009 |
+| b2304 | 4 | q00 | good | 65 | 16.475 | 7.72 | 0 | 0.0 | 0.008 |
+| b2304 | 4 | q01 | MISS | 65 | 12.801 | 220.78 | 0 | 0.0 | 0.265 |
+| b2304 | 4 | q02 | good | 64 | 22.563 | 7.73 | 0 | 0.0 | 0.008 |
+| b2304 | 4 | q03 | MISS | 62 | 12.008 | 217.59 | 0 | 0.0 | 0.255 |
+| b2304 | 4 | q04 | MISS | 64 | 17.029 | 223.88 | 0 | 0.0 | 0.265 |
+| b2304 | 4 | q05 | MISS | 64 | 27.128 | 224.09 | 0 | 0.0 | 0.264 |
+| b2304 | 4 | q06 | MISS | 63 | 23.086 | 223.42 | 0 | 0.0 | 0.263 |
+| b2304 | 4 | q07 | MISS | 62 | 37.52 | 221.83 | 0 | 0.0 | 0.257 |
+| b2304 | 4 | q08 | MISS | 63 | 29.603 | 223.1 | 0 | 0.0 | 0.261 |
+| b2304 | 4 | q09 | MISS | 56 | 37.639 | 7.71 | 0 | 0.0 | 0.008 |
+| bdefault | 4 | q00 | good | 65 | 11.602 | 7.78 | 0 | 0.0 | 0.008 |
+| bdefault | 4 | q01 | MISS | 65 | 10.105 | 168.12 | 8 | 10.3 | 1.999 |
+| bdefault | 4 | q02 | good | 64 | 12.528 | 8.82 | 0 | 0.0 | 0.009 |
+| bdefault | 4 | q03 | good | 62 | 10.098 | 7.8 | 0 | 0.0 | 0.008 |
+| bdefault | 4 | q04 | MISS | 64 | 10.129 | 170.92 | 8 | 10.3 | 2.002 |
+| bdefault | 4 | q05 | good | 64 | 13.536 | 8.8 | 0 | 0.0 | 0.009 |
+| bdefault | 4 | q06 | MISS | 63 | 10.133 | 173.71 | 8 | 10.3 | 2.001 |
+| bdefault | 4 | q07 | good | 62 | 18.06 | 8.82 | 0 | 0.0 | 0.009 |
+| bdefault | 4 | q08 | MISS | 63 | 10.132 | 173.71 | 7 | 10.1 | 2.002 |
+| bdefault | 4 | q09 | good | 56 | 11.551 | 8.9 | 0 | 0.0 | 0.01 |
+| fp8_lpt4608 | 4 | q00 | good | 65 | 6.799 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_lpt4608 | 4 | q01 | MISS | 65 | 8.785 | 134.45 | 1 | 2.7 | 0.738 |
+| fp8_lpt4608 | 4 | q02 | good | 64 | 9.284 | 7.89 | 0 | 0.0 | 0.009 |
+| fp8_lpt4608 | 4 | q03 | good | 62 | 6.779 | 7.46 | 0 | 0.0 | 0.008 |
+| fp8_lpt4608 | 4 | q04 | MISS | 64 | 6.791 | 132.77 | 0 | 2.6 | 0.353 |
+| fp8_lpt4608 | 4 | q05 | good | 64 | 8.124 | 7.72 | 0 | 0.0 | 0.009 |
+| fp8_lpt4608 | 4 | q06 | MISS | 57 | 8.535 | 103.95 | 0 | 2.6 | 0.353 |
+| fp8_lpt4608 | 4 | q07 | good | 62 | 11.692 | 7.95 | 0 | 0.0 | 0.008 |
+| fp8_lpt4608 | 4 | q08 | good | 63 | 6.782 | 7.47 | 0 | 0.0 | 0.008 |
+| fp8_lpt4608 | 4 | q09 | good | 62 | 6.799 | 7.46 | 0 | 0.0 | 0.008 |
+| lpt2304 | 4 | q00 | good | 65 | 10.099 | 7.83 | 0 | 0.0 | 0.008 |
+| lpt2304 | 4 | q01 | MISS | 65 | 10.082 | 224.31 | 0 | 1.6 | 0.315 |
+| lpt2304 | 4 | q02 | good | 64 | 16.536 | 8.0 | 0 | 0.0 | 0.009 |
+| lpt2304 | 4 | q03 | good | 62 | 10.092 | 7.84 | 0 | 0.0 | 0.008 |
+| lpt2304 | 4 | q04 | MISS | 64 | 10.115 | 227.97 | 0 | 1.9 | 0.316 |
+| lpt2304 | 4 | q05 | good | 64 | 17.55 | 7.98 | 0 | 0.0 | 0.009 |
+| lpt2304 | 4 | q06 | MISS | 63 | 12.704 | 158.05 | 0 | 1.9 | 0.316 |
+| lpt2304 | 4 | q07 | good | 62 | 19.902 | 8.37 | 0 | 0.0 | 0.009 |
+| lpt2304 | 4 | q08 | MISS | 63 | 10.119 | 231.55 | 0 | 1.9 | 0.315 |
+| lpt2304 | 4 | q09 | good | 62 | 15.559 | 7.94 | 0 | 0.0 | 0.009 |
+| lpt4608 | 4 | q00 | good | 65 | 10.093 | 7.8 | 0 | 0.0 | 0.008 |
+| lpt4608 | 4 | q01 | MISS | 65 | 10.104 | 180.26 | 7 | 9.2 | 0.593 |
+| lpt4608 | 4 | q02 | good | 64 | 13.485 | 8.47 | 0 | 0.0 | 0.009 |
+| lpt4608 | 4 | q03 | good | 62 | 10.105 | 7.81 | 0 | 0.0 | 0.008 |
+| lpt4608 | 4 | q04 | MISS | 64 | 10.132 | 183.49 | 7 | 9.3 | 0.597 |
+| lpt4608 | 4 | q05 | good | 64 | 14.51 | 8.46 | 0 | 0.0 | 0.009 |
+| lpt4608 | 4 | q06 | MISS | 63 | 12.464 | 136.11 | 7 | 8.0 | 0.597 |
+| lpt4608 | 4 | q07 | good | 62 | 18.139 | 8.69 | 0 | 0.0 | 0.01 |
+| lpt4608 | 4 | q08 | MISS | 57 | 10.133 | 205.32 | 7 | 9.3 | 0.595 |
+| lpt4608 | 4 | q09 | good | 62 | 12.515 | 8.34 | 0 | 0.0 | 0.009 |
+VZ_VERDICT [55_prefill_budget] run: VERDICT async_b2304: never all on time; async_bdefault: never all on time; b2304: never all on time; bdefault: never all on time; fp8_lpt4608: never all on time; lpt2304: never all on time; lpt4608: never all on time

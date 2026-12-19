@@ -1,0 +1,10 @@
+Qwen/Qwen2.5-7B-Instruct
+Qwen/Qwen3-8B
+allenai/Olmo-3-7B-Instruct
+amd/Llama-3.3-70B-Instruct-FP8-KV
+deepseek-ai/DeepSeek-V2-Lite-Chat
+ibm-granite/granite-4.0-h-tiny
+microsoft/Phi-3-mini-4k-instruct
+microsoft/phi-2
+mistralai/Ministral-8B-Instruct-2410
+openai/gpt-oss-20b

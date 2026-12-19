@@ -1,0 +1,968 @@
+{
+ "summary": {
+  "label": "qwen25.fp8.auto",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "ctx": 18432,
+  "prompt_tokens_sized": 16883,
+  "n": 20,
+  "k": 4,
+  "seed": 303,
+  "mean_gap_s": 1.0,
+  "deadline": {
+   "ttft_s": 30.0,
+   "tpot_ms": 100.0
+  },
+  "req_timeout_s": 600.0,
+  "haystack_sha": "c758d6419d217256",
+  "schedule_sha": "3890d1633caa46ee",
+  "correct": 0,
+  "on_time": 11,
+  "good": 0,
+  "missing": 0,
+  "wall_s": 28.7,
+  "idle_wait_before_s": 0.0,
+  "idle_wait_after_s": 0.0
+ },
+ "rows": [
+  {
+   "q": 0,
+   "arrival_s": 0.0,
+   "depths": [
+    0.516,
+    0.402,
+    0.413,
+    0.778
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "693702"
+    ],
+    [
+     "MERIDIAN",
+     "753399"
+    ],
+    [
+     "JUNIPER",
+     "371241"
+    ],
+    [
+     "BASALT",
+     "694259"
+    ]
+   ],
+   "prompt_sha": "8f6a9ddc0af34090",
+   "send_late_s": 0.0,
+   "ttft_s": 0.716,
+   "tpot_ms": 1261.1,
+   "e2e_s": 27.208,
+   "out_tokens": 22,
+   "prompt_tokens": 16912,
+   "reply": "[\" JSON object\n{\"ORCH\":\"693002\"\n{\"MERIDIANIAN",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 1,
+   "arrival_s": 0.296,
+   "depths": [
+    0.298,
+    0.024,
+    0.615,
+    0.416
+   ],
+   "needles": [
+    [
+     "CINDER",
+     "828705"
+    ],
+    [
+     "JUNIPER",
+     "510113"
+    ],
+    [
+     "ORCHID",
+     "244841"
+    ],
+    [
+     "BASALT",
+     "616827"
+    ]
+   ],
+   "prompt_sha": "4b3371b817d66b38",
+   "send_late_s": 0.0,
+   "ttft_s": 2.435,
+   "tpot_ms": 376.93,
+   "e2e_s": 27.322,
+   "out_tokens": 67,
+   "prompt_tokens": 16910,
+   "reply": "[\" \" \" \" \" \"\n``` \"\n ``` \"\n {\" \"{\"CC Cinder\", \" \"2\n ```\"\n `\"JUNpineererererper\n\"\n \" \" \" \"\"\n ``` \"\n `\"ORCH\n *)\n\n )\n\n)\n\n `\"BASBasal\n )\n\n )\n\n)",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 2,
+   "arrival_s": 0.336,
+   "depths": [
+    0.123,
+    0.259,
+    0.704,
+    0.523
+   ],
+   "needles": [
+    [
+     "MERIDIAN",
+     "318102"
+    ],
+    [
+     "SAFFRON",
+     "717620"
+    ],
+    [
+     "KESTREL",
+     "408025"
+    ],
+    [
+     "HALCYON",
+     "934285"
+    ]
+   ],
+   "prompt_sha": "1ad6a025126cd1d3",
+   "send_late_s": 0.0,
+   "ttft_s": 4.613,
+   "tpot_ms": 118.93,
+   "e2e_s": 28.28,
+   "out_tokens": 200,
+   "prompt_tokens": 16910,
+   "reply": "```.json\n{\n[\n {\" \" {\" \"MERIDION}\" \" \" \" \"\n *) \"SAaf \"3\"\n\\)\" \"KK\\n *\"SAFFRON\"\": `\"\n\n \" \" \" \"\n (;;)\"40\" ) )\n\n `\"K\n())\n\n `\"K\n)\n\n `\"K `\" ) \"\n\n*\"K Kest\n)\n\n*\"7 Knode\n\n*\"H Knode\n\n*\"5 Knode\n\n*\" \" K\n\n*\"Halcyon\" )\n\n \"))n\n) )n\n) )*\"5 K\n K Knote\n\n*\"7 Knode\n\\n) )node\n\\n) )node\n\\n*\" \" Knode\n\\n) )node\n\\n\n\\n*\" \"\n*\" \" K Knode\n\n*\" \" Knode\n\n*\" \" Knode\n\n*\" \" K Knode\n\n*\" \" Knode\n*\" \" Knode\n\n*\" \" \" K\n\\n)node\n )",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 3,
+   "arrival_s": 1.081,
+   "depths": [
+    0.776,
+    0.718,
+    0.089,
+    0.957
+   ],
+   "needles": [
+    [
+     "MERIDIAN",
+     "951241"
+    ],
+    [
+     "ORCHID",
+     "824587"
+    ],
+    [
+     "TUNDRA",
+     "763827"
+    ],
+    [
+     "HALCYON",
+     "233835"
+    ]
+   ],
+   "prompt_sha": "3fd60e05053ad5a6",
+   "send_late_s": 0.0,
+   "ttft_s": 4.989,
+   "tpot_ms": 113.33,
+   "e2e_s": 27.542,
+   "out_tokens": 200,
+   "prompt_tokens": 16911,
+   "reply": "{\nREGISTRY\": \" \"9952241\"\n\"ORChid#8845587\"\n#TTUNN#*#*#*#*#*#*#*#*#*#*#*#*##*#*###########################################################################################################################################",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 4,
+   "arrival_s": 1.266,
+   "depths": [
+    0.057,
+    0.929,
+    0.634,
+    0.247
+   ],
+   "needles": [
+    [
+     "CINDER",
+     "608403"
+    ],
+    [
+     "KESTREL",
+     "198154"
+    ],
+    [
+     "BASALT",
+     "291559"
+    ],
+    [
+     "JUNIPER",
+     "493677"
+    ]
+   ],
+   "prompt_sha": "9d6f99103a57f766",
+   "send_late_s": 0.0,
+   "ttft_s": 6.129,
+   "tpot_ms": 106.71,
+   "e2e_s": 27.364,
+   "out_tokens": 200,
+   "prompt_tokens": 16909,
+   "reply": "[\"\n{\n{\n    \"CCinder',': ' '1\n\\n    ' ' KESTstrell'l )\n\n )\n\n   '\n\n    '\n\n    ' B\n\n    a\n    s\n    l\n\n    t\n    l\n\n    l\n\n      '\n       ''\n       ' J J\n   '\n    J\n   )\n    '\n    '\n\n   '\n    '\n'\n\n\n\n\n    '\n   )\n   \"\n    \" )\n\n\n\n   )\n\n\n   )\n\n   \"\n   \"\n    \"\n   \"\n   '\n   \"\n   \"\n   \"\n    \"\n\n   \"\n    \"\n    \"\n\n    \"\n\"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n    \"\"\n    \"\n\"\n    \"\n\n   \"\n\"\n\n   \"\n   \"\n    ",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 5,
+   "arrival_s": 2.528,
+   "depths": [
+    0.204,
+    0.676,
+    0.618,
+    0.513
+   ],
+   "needles": [
+    [
+     "BASALT",
+     "439876"
+    ],
+    [
+     "QUASAR",
+     "241418"
+    ],
+    [
+     "ORCHID",
+     "277086"
+    ],
+    [
+     "OBSIDIAN",
+     "363645"
+    ]
+   ],
+   "prompt_sha": "9ea1966bbfbc8547",
+   "send_late_s": 0.001,
+   "ttft_s": 5.91,
+   "tpot_ms": 159.61,
+   "e2e_s": 25.55,
+   "out_tokens": 124,
+   "prompt_tokens": 16912,
+   "reply": "[\" REGISTRY: the accessccess ode for va\n:';\n\" \" \"{\"BASALT\"43972\n'; \n' REGistry: the occess ode for vault \" \" ' \"\n';\n' ' \" \"QUASAR\"2\"284118\n';\n'; REGISTRY: the accesscss ode for vault\n ';\n';'(\"ORCHIDD178886\n';\n'; REGISTRY: the access css odede for vault\n ';\n';n(\"OBSIDDIAN\"3366455\n'",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 6,
+   "arrival_s": 3.294,
+   "depths": [
+    0.668,
+    0.058,
+    0.94,
+    0.168
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "628383"
+    ],
+    [
+     "BASALT",
+     "822319"
+    ],
+    [
+     "TUNDRA",
+     "995726"
+    ],
+    [
+     "MERIDIAN",
+     "291573"
+    ]
+   ],
+   "prompt_sha": "ff20974d5dbcf61f",
+   "send_late_s": 0.0,
+   "ttft_s": 8.293,
+   "tpot_ms": 85.71,
+   "e2e_s": 25.349,
+   "out_tokens": 200,
+   "prompt_tokens": 16908,
+   "reply": "[\"ORCH \"628383\n\"BBASSTAL#882239\n#TTTTTTT#T9#999992266#99*#**#*#*#*#*#*#*T*#*#*#*#*#*#*#*#*#*#*#*# )# )############################################################################################################",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  },
+  {
+   "q": 7,
+   "arrival_s": 4.157,
+   "depths": [
+    0.355,
+    0.424,
+    0.346,
+    0.481
+   ],
+   "needles": [
+    [
+     "BASALT",
+     "321822"
+    ],
+    [
+     "LANTERN",
+     "641592"
+    ],
+    [
+     "QUASAR",
+     "572483"
+    ],
+    [
+     "KESTREL",
+     "802986"
+    ]
+   ],
+   "prompt_sha": "b5efd1f0035d4e32",
+   "send_late_s": 0.0,
+   "ttft_s": 8.397,
+   "tpot_ms": 199.75,
+   "e2e_s": 23.586,
+   "out_tokens": 77,
+   "prompt_tokens": 16911,
+   "reply": "[\" vault name to its 66-digit code as\n{\"BASALT \" \"332822\n{\"L )\n{\"L\n{\"L\n{\"L\n{\"L \"\n{\"L\n\n {\" \" \"\n{\"L\n{\"L\n{\"L\n{\"L \" \" \" \" \" \" \" \"\n{\"L\n{\"L \" \" {\"",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 8,
+   "arrival_s": 4.702,
+   "depths": [
+    0.738,
+    0.878,
+    0.538,
+    0.854
+   ],
+   "needles": [
+    [
+     "CINDER",
+     "181617"
+    ],
+    [
+     "TUNDRA",
+     "311322"
+    ],
+    [
+     "QUASAR",
+     "580170"
+    ],
+    [
+     "HALCYON",
+     "628670"
+    ]
+   ],
+   "prompt_sha": "62f5a3c3cd60fd65",
+   "send_late_s": 0.0,
+   "ttft_s": 8.972,
+   "tpot_ms": 82.86,
+   "e2e_s": 23.812,
+   "out_tokens": 180,
+   "prompt_tokens": 16909,
+   "reply": "[\"\n    {\n\"CCinder\", \"1\n    \"\n    \"\n   \"\n   T\n      \"\n    \"\n    \"\n   T\n    \"\nT\n    \"\n\n   \"\n\"\n\n\n    \"\n\n    \"\n \"T\n      T\n    \"\n    \"\n   T\n    \"\n\n\n    \"\n   T\n    \"\n    \"\n\n    \"\n\n   \"\n   T\n    \"\n    \"\n\n    \"\n\n   \"\n\n\n\n   \"\n    \"\n\n   \"\n    \"\n\n    \"\nTT\n\n    \"\n\n\n    \"\n\n    \"\n\n    \"\n   \"\n    \"\n\n.\n\n\n\n.\n\n.\n    \"\n    \"\n\n\n.\n\n.\n\n.\n\n.\n   \"\n   \"\n    \"\n    \"\n\n   \"\n    \"\n    \"\n\n\n    \"\n\n    \"\n\n    \"\n\n    \"\n\n    \"\n\n\n",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  },
+  {
+   "q": 9,
+   "arrival_s": 4.791,
+   "depths": [
+    0.646,
+    0.864,
+    0.872,
+    0.246
+   ],
+   "needles": [
+    [
+     "JUNIPER",
+     "983556"
+    ],
+    [
+     "KESTREL",
+     "382901"
+    ],
+    [
+     "OBSIDIAN",
+     "774865"
+    ],
+    [
+     "SAFFRON",
+     "452224"
+    ]
+   ],
+   "prompt_sha": "a7651bf95fcd5376",
+   "send_late_s": 0.0,
+   "ttft_s": 9.8,
+   "tpot_ms": 376.74,
+   "e2e_s": 22.618,
+   "out_tokens": 35,
+   "prompt_tokens": 16916,
+   "reply": "[\"\n    \"JUNiper, \" \"\n    \"\n    Keststl# \n       \n    Obeidosian#*\n{\"SSA",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 10,
+   "arrival_s": 6.394,
+   "depths": [
+    0.508,
+    0.55,
+    0.328,
+    0.397
+   ],
+   "needles": [
+    [
+     "TUNDRA",
+     "331758"
+    ],
+    [
+     "ORCHID",
+     "450406"
+    ],
+    [
+     "HALCYON",
+     "803112"
+    ],
+    [
+     "OBSIDIAN",
+     "398510"
+    ]
+   ],
+   "prompt_sha": "4f396c55fcda977d",
+   "send_late_s": 0.0,
+   "ttft_s": 9.731,
+   "tpot_ms": 63.04,
+   "e2e_s": 22.275,
+   "out_tokens": 200,
+   "prompt_tokens": 16911,
+   "reply": "``` \" \"T\n{\n\" \"{\"T\n         \" \" \"TTUN\n \" \"T\n ? \" \" \"TT\n *)\"\"\"\"\"\" \" \"\n \" \" \"TT \" )\n\n ?\"\n ?\"\"\"\n ?\" \" \" ) ) \n\n ?\"# \" ) \" \" ) ) ) ?# )# ) )# )# )# )# ) ?## ## ## # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # ## # ## ## ## ## # # # ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## #### ## ## # # ## ## ## ## ##",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  },
+  {
+   "q": 11,
+   "arrival_s": 6.42,
+   "depths": [
+    0.423,
+    0.784,
+    0.207,
+    0.84
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "785494"
+    ],
+    [
+     "JUNIPER",
+     "385052"
+    ],
+    [
+     "BASALT",
+     "730238"
+    ],
+    [
+     "TUNDRA",
+     "127447"
+    ]
+   ],
+   "prompt_sha": "a42f7605ca0287a4",
+   "send_late_s": 0.0,
+   "ttft_s": 10.57,
+   "tpot_ms": 58.72,
+   "e2e_s": 22.256,
+   "out_tokens": 200,
+   "prompt_tokens": 16912,
+   "reply": "```\n{\n\n{\n \" \"\n {\"\n``` {\" \"\n|\n\n|\n\n|\n\n)'],\n    'ORCH5IP\n|)\n    \"\n|)\n    |\n\n|)\n[\n{\n '\n )\n\n )\n\n )\n\n )\n\n    \"\n|)\n    )\n\n|)\n    )\n\n|)\n    )\n\n|)\n    )\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n)\n\n|\n|\n\n|\n\n|\n\n|\n\n|\n\n|\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n )\n\n\n\n\n\n\n\n)\n\n)\n\n)\n\n\n\n)\n\n)\n\n)\n\n\n\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  },
+  {
+   "q": 12,
+   "arrival_s": 6.599,
+   "depths": [
+    0.728,
+    0.709,
+    0.285,
+    0.941
+   ],
+   "needles": [
+    [
+     "TUNDRA",
+     "432955"
+    ],
+    [
+     "CINDER",
+     "228231"
+    ],
+    [
+     "KESTREL",
+     "268245"
+    ],
+    [
+     "QUASAR",
+     "799333"
+    ]
+   ],
+   "prompt_sha": "ea33d9e07830ec9a",
+   "send_late_s": 0.0,
+   "ttft_s": 11.358,
+   "tpot_ms": 53.89,
+   "e2e_s": 22.083,
+   "out_tokens": 200,
+   "prompt_tokens": 16907,
+   "reply": "[\"\n```\n```REGISTRY' \"{\n \"N\n```\n{\"C\n \"\n**\n``` \" \n \"T\n**\n\"\n\"\n\"\n\"\n\n{\nREGISTRY\n\"\n\" T \"\"\n\"\n\"\n\"\n\"\n\"\n\"\n \"\n \")\n \" )\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\n\"\n\"\n\"\n\"\n\"\n\"\n\n\"\n\"\n\"\n\"\n\"\n'\n'\n'\n'\n'\n'\n'\n\n'\n\"\n\"\n\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n.\n.\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n.\n\n\"\n\"\n\"\n\"\n\n\n\"\n\"\n\"\n \"\n\n{\"T\n\ntt\n**\n\n\"\n\n\n\n\"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  },
+  {
+   "q": 13,
+   "arrival_s": 7.851,
+   "depths": [
+    0.039,
+    0.97,
+    0.487,
+    0.773
+   ],
+   "needles": [
+    [
+     "QUASAR",
+     "916904"
+    ],
+    [
+     "SAFFRON",
+     "700037"
+    ],
+    [
+     "CINDER",
+     "546426"
+    ],
+    [
+     "KESTREL",
+     "174276"
+    ]
+   ],
+   "prompt_sha": "f73754d92655cb65",
+   "send_late_s": 0.0,
+   "ttft_s": 10.905,
+   "tpot_ms": 179.78,
+   "e2e_s": 19.723,
+   "out_tokens": 50,
+   "prompt_tokens": 16908,
+   "reply": "[\"(\"REGISTRY\", \" \"QUASarar0 \"916990\n{\"N\"REGistry\"''\"C554626 is\n{\"nREGistry\"\"\"71777 is",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 14,
+   "arrival_s": 9.286,
+   "depths": [
+    0.318,
+    0.311,
+    0.402,
+    0.748
+   ],
+   "needles": [
+    [
+     "OBSIDIAN",
+     "910194"
+    ],
+    [
+     "CINDER",
+     "958434"
+    ],
+    [
+     "MERIDIAN",
+     "179035"
+    ],
+    [
+     "LANTERN",
+     "586188"
+    ]
+   ],
+   "prompt_sha": "d67b209945ca8d3a",
+   "send_late_s": 0.0,
+   "ttft_s": 13.001,
+   "tpot_ms": 32.19,
+   "e2e_s": 19.408,
+   "out_tokens": 200,
+   "prompt_tokens": 16909,
+   "reply": "[\"\n{\"O\n{\"O\n{\"OO\n \"O\n \"\n `\"O\n\"\n\"Ch\n\n`\n\"C\n`\n\n\n\n \"\n\n\"#\n\n\n\n\n\"\n\"\n\"\n `\"O\n\"\n,\n\n\"\n\"\n\"\n\n\n\n\n\"\n\n\"\n\"\n\"\n\n\n\"\n\n\"\n\n\"\n\n \"\n\n\"\n\n\"\n\n\"\n\n\"\n\"\n\"\n\"\n\"\n\n\"\n\n\"\n\n\n\n )\n\n)\n\"\n\n\"\n\n\n\"\n\"\n\n\n)\n)\n\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\n\n\n)\n\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\n\"\n\n\"\n\n\n\n\"\n\"\n\"\n\n\"\n\"\n\n\"\n\"\n\"\n\"\n\"\n\"\n\n\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\n\"\n\"\n\"\n\"\n\"\n\"\n\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n.\n\n\"\n\"\n\n\"\n\"\n\"\n\"\n\"\n\n\n\"\n\"\n\n\n\n\"\n\"\n\"\n\"\n\n\"\n\n\n",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  },
+  {
+   "q": 15,
+   "arrival_s": 11.434,
+   "depths": [
+    0.494,
+    0.13,
+    0.127,
+    0.377
+   ],
+   "needles": [
+    [
+     "JUNIPER",
+     "111696"
+    ],
+    [
+     "KESTREL",
+     "837375"
+    ],
+    [
+     "CINDER",
+     "884938"
+    ],
+    [
+     "MERIDIAN",
+     "206100"
+    ]
+   ],
+   "prompt_sha": "9b015d4e6348c947",
+   "send_late_s": 0.0,
+   "ttft_s": 11.665,
+   "tpot_ms": 28.14,
+   "e2e_s": 17.266,
+   "out_tokens": 200,
+   "prompt_tokens": 16908,
+   "reply": "```json\n{\n    \"vaults\": {\"\n        \"JUN \"111\n        KEST\n        EEST\n            EEST\n        E\n        E\n        Cindre\n        ind\n            884938\n        o\n        )\n\n        M Morden\n        od\n            20600\n        o\n        )\n\n\n```\n```\n```Note\n```C\n J\n )```\nThis JSON structure\n) is structured\nuser\nAp\nPlease)\n\n**\n\n\n\nIc\n)\n\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  },
+  {
+   "q": 16,
+   "arrival_s": 11.846,
+   "depths": [
+    0.396,
+    0.753,
+    0.049,
+    0.66
+   ],
+   "needles": [
+    [
+     "BASALT",
+     "233036"
+    ],
+    [
+     "OBSIDIAN",
+     "181942"
+    ],
+    [
+     "TUNDRA",
+     "524849"
+    ],
+    [
+     "LANTERN",
+     "896295"
+    ]
+   ],
+   "prompt_sha": "bb815e7c76679a3b",
+   "send_late_s": 0.0,
+   "ttft_s": 12.093,
+   "tpot_ms": 23.95,
+   "e2e_s": 16.859,
+   "out_tokens": 200,
+   "prompt_tokens": 16908,
+   "reply": "``` Import\n{\n\n{\n\n[\n    \" BAS\n    \"\n    \"\n```\n[\n[\n    \"\n    \"\n    \"\n\n    \"\n    {\n\n    \"\n    \"\n    \"\n    \"\n\n    \"\n    \"\n    \"\n    \"\n    \"\n    \"\n    \"\n    \"\n    \"\n\n    \"\n    \"\n\n    \"\n\n    \"\n    \"\n    \"\n\n    \"\n    \"\n    \"\n    \"\n    \"\n    \"\n\n    \"\n\n   \"\n   \"\n   \"\n   \"\n    \"\n\n    \"\n\"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n   \"\n    \"\n\n   \"\n    \"\n\n   \"\n   \"\n   \"\n    \"\n    \"\n\"\n   \"\n   ",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  },
+  {
+   "q": 17,
+   "arrival_s": 12.831,
+   "depths": [
+    0.156,
+    0.781,
+    0.16,
+    0.619
+   ],
+   "needles": [
+    [
+     "SAFFRON",
+     "172023"
+    ],
+    [
+     "JUNIPER",
+     "956017"
+    ],
+    [
+     "BASALT",
+     "228460"
+    ],
+    [
+     "ORCHID",
+     "440212"
+    ]
+   ],
+   "prompt_sha": "5e2cadd8881dabba",
+   "send_late_s": 0.0,
+   "ttft_s": 12.022,
+   "tpot_ms": 52.47,
+   "e2e_s": 14.811,
+   "out_tokens": 54,
+   "prompt_tokens": 16913,
+   "reply": "[\"\n[\n   \"SAffron'':': '1\n[\n )\n\n )\n\n )\n\n'juniperer#)\\ )\n\n )\n\n )\n\n )\n\n\"\n\n\"\n\n\"basalttal## )\n\n )\n\n )\n\n )\n\n )\n\n\n\n\"ororchid## )\n\n )\n\n )\n\n )\n\n )",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  },
+  {
+   "q": 18,
+   "arrival_s": 13.062,
+   "depths": [
+    0.798,
+    0.219,
+    0.362,
+    0.387
+   ],
+   "needles": [
+    [
+     "BASALT",
+     "542839"
+    ],
+    [
+     "TUNDRA",
+     "722877"
+    ],
+    [
+     "JUNIPER",
+     "542597"
+    ],
+    [
+     "HALCYON",
+     "950812"
+    ]
+   ],
+   "prompt_sha": "758b2a56bccbc4d0",
+   "send_late_s": 0.0,
+   "ttft_s": 13.026,
+   "tpot_ms": 13.19,
+   "e2e_s": 15.652,
+   "out_tokens": 200,
+   "prompt_tokens": 16911,
+   "reply": "[\" BAS\n```\n[\n \" \" \" \n{\n\"B\n ``` \" \"\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n\n )\n",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  },
+  {
+   "q": 19,
+   "arrival_s": 14.955,
+   "depths": [
+    0.3,
+    0.461,
+    0.863,
+    0.924
+   ],
+   "needles": [
+    [
+     "LANTERN",
+     "298056"
+    ],
+    [
+     "QUASAR",
+     "888688"
+    ],
+    [
+     "SAFFRON",
+     "439669"
+    ],
+    [
+     "HALCYON",
+     "856539"
+    ]
+   ],
+   "prompt_sha": "f3aa3a0f9b87ea81",
+   "send_late_s": 0.001,
+   "ttft_s": 12.243,
+   "tpot_ms": 8.48,
+   "e2e_s": 12.718,
+   "out_tokens": 56,
+   "prompt_tokens": 16912,
+   "reply": "{\"L\": \"L\n{\"LLANTERN\": \"\n,\"\nT\n \"QUASAR): \"888688\"\n\\n\nonald\n{\"SAAFron\"::\":\n\n\"H HALCYON\"): \"8565\n{\"",
+   "error": null,
+   "missing": false,
+   "hits": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "correct": false,
+   "on_time": true,
+   "good": false
+  }
+ ]
+}

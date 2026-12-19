@@ -1,0 +1,3 @@
+(MainProcess pid=108131) INFO 12-18 22:02:24 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-Coder-Next-FP8', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-Coder-Next-FP8', 'max_model_len': 262144, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'enable_prefix_caching': True, 'max_num_batched_tokens': 2304, 'async_scheduling': True}
+      1 max_num_batched_tokens=2304
+      1 Setting attention block size to 576

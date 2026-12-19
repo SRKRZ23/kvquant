@@ -1,0 +1,12 @@
+ministral.fp8.auto
+ministral.fp8.ROCM_AITER_UNIFIED_ATTN
+qwen25.fp8skip0.auto
+qwen25.fp8skip0.ROCM_AITER_UNIFIED_ATTN
+qwen3.spec.auto
+qwen3.spec.TRITON_ATTN
+ministral.base.auto
+ministral.base.ROCM_AITER_UNIFIED_ATTN
+qwen3.bs64.auto
+qwen3.bs64.ROCM_AITER_UNIFIED_ATTN
+qwen25.bs64.auto
+qwen25.bs64.ROCM_AITER_UNIFIED_ATTN

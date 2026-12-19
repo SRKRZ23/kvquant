@@ -1,0 +1,26 @@
+{
+ "id": "olmo3.aiter",
+ "engine": "sglang",
+ "model": "allenai/Olmo-3-7B-Instruct",
+ "group": "olmo3",
+ "backend": "aiter",
+ "serve_failed": true,
+ "picked": null,
+ "warnings": [
+  "/opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0",
+  "[2026-12-18 21:00:48] Disable hybrid SWA memory for Olmo2ForCausalLM on the aiter attention backend.",
+  "[2026-12-18 21:01:09 PID19368] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).",
+  "on_decode_radix_cache_prompt_only': False, 'checkpoint_prepare_on_startup': False, 'lm_head_vp_size': 1, 'enable_flashindexer': False, 'training_free_loop': None, 'shared_experts_dwdp_size': None, 'max_running_requests_cap': None, 'enable_dp_attention': False}",
+  "warnings.warn(\"Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0\", UserWarning)"
+ ],
+ "errors": [
+  "[2026-12-18 21:01:12 PID19368] Scheduler hit an exception: Traceback (most recent call last):",
+  "raise ValueError(",
+  "ValueError: aiter paged decode cannot honor sliding-window attention (layer 0 has sliding_window_size=4095). Enable the unified attention path (SGLANG_USE_AITER_UNIFIED_ATTN=1) or select a different attention backend."
+ ],
+ "tpot_ms": null,
+ "client": "vllm-bench",
+ "ttft_ms": null,
+ "gsm_acc": null,
+ "gsm_correct": null
+}

@@ -1,0 +1,968 @@
+{
+ "summary": {
+  "label": "qwen25.base.auto",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "ctx": 18432,
+  "prompt_tokens_sized": 16883,
+  "n": 20,
+  "k": 4,
+  "seed": 303,
+  "mean_gap_s": 1.0,
+  "deadline": {
+   "ttft_s": 30.0,
+   "tpot_ms": 100.0
+  },
+  "req_timeout_s": 600.0,
+  "haystack_sha": "c758d6419d217256",
+  "schedule_sha": "3890d1633caa46ee",
+  "correct": 20,
+  "on_time": 6,
+  "good": 6,
+  "missing": 0,
+  "wall_s": 26.1,
+  "idle_wait_before_s": 0.0,
+  "idle_wait_after_s": 0.0
+ },
+ "rows": [
+  {
+   "q": 0,
+   "arrival_s": 0.0,
+   "depths": [
+    0.516,
+    0.402,
+    0.413,
+    0.778
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "693702"
+    ],
+    [
+     "MERIDIAN",
+     "753399"
+    ],
+    [
+     "JUNIPER",
+     "371241"
+    ],
+    [
+     "BASALT",
+     "694259"
+    ]
+   ],
+   "prompt_sha": "8f6a9ddc0af34090",
+   "send_late_s": 0.001,
+   "ttft_s": 0.721,
+   "tpot_ms": 427.99,
+   "e2e_s": 25.985,
+   "out_tokens": 60,
+   "prompt_tokens": 16912,
+   "reply": "{\n    \"ORCHID\": \"693702\",\n    \"MERIDIAN\": \"753399\",\n    \"JUNIPER\": \"371241\",\n    \"BASALT\": \"694259\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 1,
+   "arrival_s": 0.296,
+   "depths": [
+    0.298,
+    0.024,
+    0.615,
+    0.416
+   ],
+   "needles": [
+    [
+     "CINDER",
+     "828705"
+    ],
+    [
+     "JUNIPER",
+     "510113"
+    ],
+    [
+     "ORCHID",
+     "244841"
+    ],
+    [
+     "BASALT",
+     "616827"
+    ]
+   ],
+   "prompt_sha": "4b3371b817d66b38",
+   "send_late_s": 0.0,
+   "ttft_s": 2.4,
+   "tpot_ms": 401.53,
+   "e2e_s": 25.7,
+   "out_tokens": 59,
+   "prompt_tokens": 16910,
+   "reply": "{\n    \"CINDER\": \"828705\",\n    \"JUNIPER\": \"510113\",\n    \"ORCHID\": \"244841\",\n    \"BASALT\": \"616827\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 2,
+   "arrival_s": 0.336,
+   "depths": [
+    0.123,
+    0.259,
+    0.704,
+    0.523
+   ],
+   "needles": [
+    [
+     "MERIDIAN",
+     "318102"
+    ],
+    [
+     "SAFFRON",
+     "717620"
+    ],
+    [
+     "KESTREL",
+     "408025"
+    ],
+    [
+     "HALCYON",
+     "934285"
+    ]
+   ],
+   "prompt_sha": "1ad6a025126cd1d3",
+   "send_late_s": 0.0,
+   "ttft_s": 4.343,
+   "tpot_ms": 367.52,
+   "e2e_s": 25.671,
+   "out_tokens": 59,
+   "prompt_tokens": 16910,
+   "reply": "{\n    \"MERIDIAN\": \"318102\",\n    \"SAFFRON\": \"717620\",\n    \"KESTREL\": \"408025\",\n    \"HALCYON\": \"934285\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 3,
+   "arrival_s": 1.081,
+   "depths": [
+    0.776,
+    0.718,
+    0.089,
+    0.957
+   ],
+   "needles": [
+    [
+     "MERIDIAN",
+     "951241"
+    ],
+    [
+     "ORCHID",
+     "824587"
+    ],
+    [
+     "TUNDRA",
+     "763827"
+    ],
+    [
+     "HALCYON",
+     "233835"
+    ]
+   ],
+   "prompt_sha": "3fd60e05053ad5a6",
+   "send_late_s": 0.0,
+   "ttft_s": 4.674,
+   "tpot_ms": 388.17,
+   "e2e_s": 24.87,
+   "out_tokens": 53,
+   "prompt_tokens": 16911,
+   "reply": "{\"MERIDIAN\": \"951241\", \"ORCHID\": \"824587\", \"TUNDRA\": \"763827\", \"HALCYON\": \"233835\"}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 4,
+   "arrival_s": 1.266,
+   "depths": [
+    0.057,
+    0.929,
+    0.634,
+    0.247
+   ],
+   "needles": [
+    [
+     "CINDER",
+     "608403"
+    ],
+    [
+     "KESTREL",
+     "198154"
+    ],
+    [
+     "BASALT",
+     "291559"
+    ],
+    [
+     "JUNIPER",
+     "493677"
+    ]
+   ],
+   "prompt_sha": "9d6f99103a57f766",
+   "send_late_s": 0.0,
+   "ttft_s": 5.705,
+   "tpot_ms": 328.38,
+   "e2e_s": 24.761,
+   "out_tokens": 59,
+   "prompt_tokens": 16909,
+   "reply": "{\n    \"CINDER\": \"608403\",\n    \"KESTREL\": \"198154\",\n    \"BASALT\": \"291559\",\n    \"JUNIPER\": \"493677\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 5,
+   "arrival_s": 2.528,
+   "depths": [
+    0.204,
+    0.676,
+    0.618,
+    0.513
+   ],
+   "needles": [
+    [
+     "BASALT",
+     "439876"
+    ],
+    [
+     "QUASAR",
+     "241418"
+    ],
+    [
+     "ORCHID",
+     "277086"
+    ],
+    [
+     "OBSIDIAN",
+     "363645"
+    ]
+   ],
+   "prompt_sha": "9ea1966bbfbc8547",
+   "send_late_s": 0.0,
+   "ttft_s": 5.453,
+   "tpot_ms": 306.03,
+   "e2e_s": 23.519,
+   "out_tokens": 60,
+   "prompt_tokens": 16912,
+   "reply": "{\n    \"BASALT\": \"439876\",\n    \"QUASAR\": \"241418\",\n    \"ORCHID\": \"277086\",\n    \"OBSIDIAN\": \"363645\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 6,
+   "arrival_s": 3.294,
+   "depths": [
+    0.668,
+    0.058,
+    0.94,
+    0.168
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "628383"
+    ],
+    [
+     "BASALT",
+     "822319"
+    ],
+    [
+     "TUNDRA",
+     "995726"
+    ],
+    [
+     "MERIDIAN",
+     "291573"
+    ]
+   ],
+   "prompt_sha": "ff20974d5dbcf61f",
+   "send_late_s": 0.0,
+   "ttft_s": 7.488,
+   "tpot_ms": 263.02,
+   "e2e_s": 22.753,
+   "out_tokens": 59,
+   "prompt_tokens": 16908,
+   "reply": "{\n    \"ORCHID\": \"628383\",\n    \"BASALT\": \"822319\",\n    \"TUNDRA\": \"995726\",\n    \"MERIDIAN\": \"291573\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 7,
+   "arrival_s": 4.157,
+   "depths": [
+    0.355,
+    0.424,
+    0.346,
+    0.481
+   ],
+   "needles": [
+    [
+     "BASALT",
+     "321822"
+    ],
+    [
+     "LANTERN",
+     "641592"
+    ],
+    [
+     "QUASAR",
+     "572483"
+    ],
+    [
+     "KESTREL",
+     "802986"
+    ]
+   ],
+   "prompt_sha": "b5efd1f0035d4e32",
+   "send_late_s": 0.0,
+   "ttft_s": 7.562,
+   "tpot_ms": 247.04,
+   "e2e_s": 21.899,
+   "out_tokens": 59,
+   "prompt_tokens": 16911,
+   "reply": "{\n    \"BASALT\": \"321822\",\n    \"LANTERN\": \"641592\",\n    \"QUASAR\": \"572483\",\n    \"KESTREL\": \"802986\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 8,
+   "arrival_s": 4.702,
+   "depths": [
+    0.738,
+    0.878,
+    0.538,
+    0.854
+   ],
+   "needles": [
+    [
+     "CINDER",
+     "181617"
+    ],
+    [
+     "TUNDRA",
+     "311322"
+    ],
+    [
+     "QUASAR",
+     "580170"
+    ],
+    [
+     "HALCYON",
+     "628670"
+    ]
+   ],
+   "prompt_sha": "62f5a3c3cd60fd65",
+   "send_late_s": 0.0,
+   "ttft_s": 8.06,
+   "tpot_ms": 233.08,
+   "e2e_s": 21.354,
+   "out_tokens": 58,
+   "prompt_tokens": 16909,
+   "reply": "{\n    \"CINDER\": \"181617\",\n    \"TUNDRA\": \"311322\",\n    \"QUASAR\": \"580170\",\n    \"HALCYON\": \"628670\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 9,
+   "arrival_s": 4.791,
+   "depths": [
+    0.646,
+    0.864,
+    0.872,
+    0.246
+   ],
+   "needles": [
+    [
+     "JUNIPER",
+     "983556"
+    ],
+    [
+     "KESTREL",
+     "382901"
+    ],
+    [
+     "OBSIDIAN",
+     "774865"
+    ],
+    [
+     "SAFFRON",
+     "452224"
+    ]
+   ],
+   "prompt_sha": "a7651bf95fcd5376",
+   "send_late_s": 0.0,
+   "ttft_s": 8.859,
+   "tpot_ms": 207.2,
+   "e2e_s": 21.3,
+   "out_tokens": 61,
+   "prompt_tokens": 16916,
+   "reply": "{\n    \"JUNIPER\": \"983556\",\n    \"KESTREL\": \"382901\",\n    \"OBSIDIAN\": \"774865\",\n    \"SAFFRON\": \"452224\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 10,
+   "arrival_s": 6.394,
+   "depths": [
+    0.508,
+    0.55,
+    0.328,
+    0.397
+   ],
+   "needles": [
+    [
+     "TUNDRA",
+     "331758"
+    ],
+    [
+     "ORCHID",
+     "450406"
+    ],
+    [
+     "HALCYON",
+     "803112"
+    ],
+    [
+     "OBSIDIAN",
+     "398510"
+    ]
+   ],
+   "prompt_sha": "4f396c55fcda977d",
+   "send_late_s": 0.0,
+   "ttft_s": 8.661,
+   "tpot_ms": 186.9,
+   "e2e_s": 19.697,
+   "out_tokens": 60,
+   "prompt_tokens": 16911,
+   "reply": "{\n    \"TUNDRA\": \"331758\",\n    \"ORCHID\": \"450406\",\n    \"HALCYON\": \"803112\",\n    \"OBSIDIAN\": \"398510\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 11,
+   "arrival_s": 6.42,
+   "depths": [
+    0.423,
+    0.784,
+    0.207,
+    0.84
+   ],
+   "needles": [
+    [
+     "ORCHID",
+     "785494"
+    ],
+    [
+     "JUNIPER",
+     "385052"
+    ],
+    [
+     "BASALT",
+     "730238"
+    ],
+    [
+     "TUNDRA",
+     "127447"
+    ]
+   ],
+   "prompt_sha": "a42f7605ca0287a4",
+   "send_late_s": 0.0,
+   "ttft_s": 9.466,
+   "tpot_ms": 172.96,
+   "e2e_s": 19.679,
+   "out_tokens": 60,
+   "prompt_tokens": 16912,
+   "reply": "{\n    \"ORCHID\": \"785494\",\n    \"JUNIPER\": \"385052\",\n    \"BASALT\": \"730238\",\n    \"TUNDRA\": \"127447\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 12,
+   "arrival_s": 6.599,
+   "depths": [
+    0.728,
+    0.709,
+    0.285,
+    0.941
+   ],
+   "needles": [
+    [
+     "TUNDRA",
+     "432955"
+    ],
+    [
+     "CINDER",
+     "228231"
+    ],
+    [
+     "KESTREL",
+     "268245"
+    ],
+    [
+     "QUASAR",
+     "799333"
+    ]
+   ],
+   "prompt_sha": "ea33d9e07830ec9a",
+   "send_late_s": 0.001,
+   "ttft_s": 10.203,
+   "tpot_ms": 180.86,
+   "e2e_s": 19.438,
+   "out_tokens": 52,
+   "prompt_tokens": 16907,
+   "reply": "{\"TUNDRA\": \"432955\", \"CINDER\": \"228231\", \"KESTREL\": \"268245\", \"QUASAR\": \"799333\"}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 13,
+   "arrival_s": 7.851,
+   "depths": [
+    0.039,
+    0.97,
+    0.487,
+    0.773
+   ],
+   "needles": [
+    [
+     "QUASAR",
+     "916904"
+    ],
+    [
+     "SAFFRON",
+     "700037"
+    ],
+    [
+     "CINDER",
+     "546426"
+    ],
+    [
+     "KESTREL",
+     "174276"
+    ]
+   ],
+   "prompt_sha": "f73754d92655cb65",
+   "send_late_s": 0.0,
+   "ttft_s": 9.73,
+   "tpot_ms": 149.31,
+   "e2e_s": 18.248,
+   "out_tokens": 58,
+   "prompt_tokens": 16908,
+   "reply": "{\n    \"QUASAR\": \"916904\",\n    \"SAFFRON\": \"700037\",\n    \"CINDER\": \"546426\",\n    \"KESTREL\": \"174276\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": false,
+   "good": false
+  },
+  {
+   "q": 14,
+   "arrival_s": 9.286,
+   "depths": [
+    0.318,
+    0.311,
+    0.402,
+    0.748
+   ],
+   "needles": [
+    [
+     "OBSIDIAN",
+     "910194"
+    ],
+    [
+     "CINDER",
+     "958434"
+    ],
+    [
+     "MERIDIAN",
+     "179035"
+    ],
+    [
+     "LANTERN",
+     "586188"
+    ]
+   ],
+   "prompt_sha": "d67b209945ca8d3a",
+   "send_late_s": 0.0,
+   "ttft_s": 11.533,
+   "tpot_ms": 91.16,
+   "e2e_s": 16.827,
+   "out_tokens": 59,
+   "prompt_tokens": 16909,
+   "reply": "{\n    \"OBSIDIAN\": \"910194\",\n    \"CINDER\": \"958434\",\n    \"MERIDIAN\": \"179035\",\n    \"LANTERN\": \"586188\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 15,
+   "arrival_s": 11.434,
+   "depths": [
+    0.494,
+    0.13,
+    0.127,
+    0.377
+   ],
+   "needles": [
+    [
+     "JUNIPER",
+     "111696"
+    ],
+    [
+     "KESTREL",
+     "837375"
+    ],
+    [
+     "CINDER",
+     "884938"
+    ],
+    [
+     "MERIDIAN",
+     "206100"
+    ]
+   ],
+   "prompt_sha": "9b015d4e6348c947",
+   "send_late_s": 0.0,
+   "ttft_s": 10.17,
+   "tpot_ms": 77.74,
+   "e2e_s": 14.686,
+   "out_tokens": 59,
+   "prompt_tokens": 16908,
+   "reply": "{\n    \"JUNIPER\": \"111696\",\n    \"KESTREL\": \"837375\",\n    \"CINDER\": \"884938\",\n    \"MERIDIAN\": \"206100\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 16,
+   "arrival_s": 11.846,
+   "depths": [
+    0.396,
+    0.753,
+    0.049,
+    0.66
+   ],
+   "needles": [
+    [
+     "BASALT",
+     "233036"
+    ],
+    [
+     "OBSIDIAN",
+     "181942"
+    ],
+    [
+     "TUNDRA",
+     "524849"
+    ],
+    [
+     "LANTERN",
+     "896295"
+    ]
+   ],
+   "prompt_sha": "bb815e7c76679a3b",
+   "send_late_s": 0.0,
+   "ttft_s": 10.569,
+   "tpot_ms": 69.19,
+   "e2e_s": 14.245,
+   "out_tokens": 54,
+   "prompt_tokens": 16908,
+   "reply": "{\"BASALT\": \"233036\", \"OBSIDIAN\": \"181942\", \"TUNDRA\": \"524849\", \"LANTERN\": \"896295\"}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 17,
+   "arrival_s": 12.831,
+   "depths": [
+    0.156,
+    0.781,
+    0.16,
+    0.619
+   ],
+   "needles": [
+    [
+     "SAFFRON",
+     "172023"
+    ],
+    [
+     "JUNIPER",
+     "956017"
+    ],
+    [
+     "BASALT",
+     "228460"
+    ],
+    [
+     "ORCHID",
+     "440212"
+    ]
+   ],
+   "prompt_sha": "5e2cadd8881dabba",
+   "send_late_s": 0.0,
+   "ttft_s": 10.477,
+   "tpot_ms": 47.89,
+   "e2e_s": 13.308,
+   "out_tokens": 60,
+   "prompt_tokens": 16913,
+   "reply": "{\n    \"SAFFRON\": \"172023\",\n    \"JUNIPER\": \"956017\",\n    \"BASALT\": \"228460\",\n    \"ORCHID\": \"440212\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 18,
+   "arrival_s": 13.062,
+   "depths": [
+    0.798,
+    0.219,
+    0.362,
+    0.387
+   ],
+   "needles": [
+    [
+     "BASALT",
+     "542839"
+    ],
+    [
+     "TUNDRA",
+     "722877"
+    ],
+    [
+     "JUNIPER",
+     "542597"
+    ],
+    [
+     "HALCYON",
+     "950812"
+    ]
+   ],
+   "prompt_sha": "758b2a56bccbc4d0",
+   "send_late_s": 0.0,
+   "ttft_s": 11.424,
+   "tpot_ms": 28.01,
+   "e2e_s": 13.083,
+   "out_tokens": 60,
+   "prompt_tokens": 16911,
+   "reply": "{\n    \"BASALT\": \"542839\",\n    \"TUNDRA\": \"722877\",\n    \"JUNIPER\": \"542597\",\n    \"HALCYON\": \"950812\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  },
+  {
+   "q": 19,
+   "arrival_s": 14.955,
+   "depths": [
+    0.3,
+    0.461,
+    0.863,
+    0.924
+   ],
+   "needles": [
+    [
+     "LANTERN",
+     "298056"
+    ],
+    [
+     "QUASAR",
+     "888688"
+    ],
+    [
+     "SAFFRON",
+     "439669"
+    ],
+    [
+     "HALCYON",
+     "856539"
+    ]
+   ],
+   "prompt_sha": "f3aa3a0f9b87ea81",
+   "send_late_s": 0.0,
+   "ttft_s": 10.59,
+   "tpot_ms": 10.23,
+   "e2e_s": 11.19,
+   "out_tokens": 59,
+   "prompt_tokens": 16912,
+   "reply": "{\n    \"LANTERN\": \"298056\",\n    \"QUASAR\": \"888688\",\n    \"SAFFRON\": \"439669\",\n    \"HALCYON\": \"856539\"\n}",
+   "error": null,
+   "missing": false,
+   "hits": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "on_time": true,
+   "good": true
+  }
+ ]
+}

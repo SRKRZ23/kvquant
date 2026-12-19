@@ -1,0 +1,109 @@
+{
+ "cell": "qwen3.spec.auto",
+ "error": null,
+ "vllm": "0.36.0rc1.dev355+gbbeefbde4",
+ "top": [
+  {
+   "name": "vllm::unified_attention_with_output",
+   "device_us": 584635.3,
+   "calls": 2268,
+   "class": null
+  },
+  {
+   "name": "_fwd_kernel.kd",
+   "device_us": 584635.3,
+   "calls": 2268,
+   "class": "triton_fallback"
+  },
+  {
+   "name": "_rocm_C::wvSplitK",
+   "device_us": 262763.4,
+   "calls": 9073,
+   "class": null
+  },
+  {
+   "name": "void wvSplitK_hf_sml_<__hip_bfloat16, 64, 4, 16, 8, 1, 4>(int, int, int, int, int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_",
+   "device_us": 130325.0,
+   "calls": 2232,
+   "class": null
+  },
+  {
+   "name": "void wvSplitK_hf_big_<__hip_bfloat16, 64, 2, 16, 8, 2, 4>(int, int, int, int, int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_",
+   "device_us": 65243.9,
+   "calls": 2232,
+   "class": null
+  },
+  {
+   "name": "void wvSplitK_hf_sml_<__hip_bfloat16, 64, 2, 16, 8, 2, 4>(int, int, int, int, int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_",
+   "device_us": 62978.4,
+   "calls": 4464,
+   "class": null
+  },
+  {
+   "name": "hipPointerGetAttribute",
+   "device_us": 28932.7,
+   "calls": 32505,
+   "class": null
+  },
+  {
+   "name": "_rocm_C::paged_attention",
+   "device_us": 21729.4,
+   "calls": 2268,
+   "class": "hip_native"
+  },
+  {
+   "name": "aten::mm",
+   "device_us": 21621.9,
+   "calls": 62,
+   "class": null
+  },
+  {
+   "name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x16x64_MI16x16x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CL",
+   "device_us": 21621.9,
+   "calls": 62,
+   "class": null
+  },
+  {
+   "name": "aten::copy_",
+   "device_us": 19499.2,
+   "calls": 5287,
+   "class": null
+  },
+  {
+   "name": "_C::fused_add_rms_norm",
+   "device_us": 18458.6,
+   "calls": 4536,
+   "class": null
+  },
+  {
+   "name": "std::enable_if<(((8)>(0)))&&_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BF",
+   "device_us": 18458.6,
+   "calls": 4536,
+   "class": null
+  },
+  {
+   "name": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorI",
+   "device_us": 17251.4,
+   "calls": 4536,
+   "class": null
+  },
+  {
+   "name": "_C::rms_norm",
+   "device_us": 14653.8,
+   "calls": 4599,
+   "class": null
+  }
+ ],
+ "attn_kernels": [
+  "_fwd_kernel.kd",
+  "_rocm_C::paged_attention",
+  "void paged_attention_ll4mi_QKV_mfma4_kernel<__hip_bfloat16, __hip_bfloat16, (vllm::Fp8KVCacheDataType)0, __hip_bfloat16, 16, 128, 256, false",
+  "void paged_attention_ll4mi_reduce_kernel<__hip_bfloat16, __hip_bfloat16, 128, 128, 256, 1>(__hip_bfloat16*, float const*, float const*, __hi"
+ ],
+ "attn_us_by_class": {
+  "triton_fallback": 584635.3,
+  "hip_native": 43458.8
+ },
+ "attn_class": "triton_fallback",
+ "wall_s": 38.8
+}

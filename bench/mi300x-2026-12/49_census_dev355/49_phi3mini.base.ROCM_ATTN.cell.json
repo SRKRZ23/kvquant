@@ -1,0 +1,37 @@
+{
+ "id": "phi3mini.base.ROCM_ATTN",
+ "model_key": "phi3mini",
+ "model": "microsoft/Phi-3-mini-4k-instruct",
+ "group": "phi3mini.base",
+ "group_label": "defaults",
+ "backend": "ROCM_ATTN",
+ "args": [
+  "--attention-backend",
+  "ROCM_ATTN"
+ ],
+ "env": {},
+ "in_len": 3584,
+ "max_len": 4096,
+ "expected": [
+  "sliding window",
+  "head size 96"
+ ],
+ "gqa": 1,
+ "hd": 96,
+ "serve_failed": false,
+ "same_as": "phi3mini.base.auto",
+ "tpot_ms": null,
+ "tpot_p99_ms": null,
+ "ttft_ms": null,
+ "bench_failed": null,
+ "tok_s_c32": null,
+ "gsm_n": null,
+ "gsm_acc": null,
+ "gsm_errors": null,
+ "gsm_correct": null,
+ "power_w_c1": null,
+ "j_per_tok_c1": null,
+ "power_w_c32": null,
+ "j_per_tok_c32": null,
+ "needle": null
+}

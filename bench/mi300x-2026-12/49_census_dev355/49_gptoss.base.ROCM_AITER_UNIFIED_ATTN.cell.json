@@ -1,0 +1,37 @@
+{
+ "id": "gptoss.base.ROCM_AITER_UNIFIED_ATTN",
+ "model_key": "gptoss",
+ "model": "openai/gpt-oss-20b",
+ "group": "gptoss.base",
+ "group_label": "defaults",
+ "backend": "ROCM_AITER_UNIFIED_ATTN",
+ "args": [
+  "--attention-backend",
+  "ROCM_AITER_UNIFIED_ATTN"
+ ],
+ "env": {},
+ "in_len": 16000,
+ "max_len": 20480,
+ "expected": [
+  "sliding window",
+  "attention sinks"
+ ],
+ "gqa": 8,
+ "hd": 64,
+ "serve_failed": false,
+ "same_as": "gptoss.base.auto",
+ "tpot_ms": null,
+ "tpot_p99_ms": null,
+ "ttft_ms": null,
+ "bench_failed": null,
+ "tok_s_c32": null,
+ "gsm_n": null,
+ "gsm_acc": null,
+ "gsm_errors": null,
+ "gsm_correct": null,
+ "power_w_c1": null,
+ "j_per_tok_c1": null,
+ "power_w_c32": null,
+ "j_per_tok_c32": null,
+ "needle": null
+}

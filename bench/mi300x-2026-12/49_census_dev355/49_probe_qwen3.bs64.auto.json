@@ -1,0 +1,106 @@
+{
+ "cell": "qwen3.bs64.auto",
+ "error": null,
+ "vllm": "0.36.0rc1.dev355+gbbeefbde4",
+ "top": [
+  {
+   "name": "vllm::unified_attention_with_output",
+   "device_us": 361965.3,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "kernel_paged_attention_2d.kd",
+   "device_us": 353262.4,
+   "calls": 2304,
+   "class": "triton_fallback"
+  },
+  {
+   "name": "_rocm_C::wvSplitK",
+   "device_us": 226556.0,
+   "calls": 9136,
+   "class": null
+  },
+  {
+   "name": "void wvSplitK_hf_sml_<__hip_bfloat16, 64, 2, 16, 8, 2, 1>(int, int, int, int, int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_",
+   "device_us": 226556.0,
+   "calls": 9136,
+   "class": null
+  },
+  {
+   "name": "_C::fused_add_rms_norm",
+   "device_us": 17664.7,
+   "calls": 4608,
+   "class": null
+  },
+  {
+   "name": "std::enable_if<(((8)>(0)))&&_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BF",
+   "device_us": 17664.7,
+   "calls": 4608,
+   "class": null
+  },
+  {
+   "name": "_C::rms_norm",
+   "device_us": 14516.8,
+   "calls": 4672,
+   "class": null
+  },
+  {
+   "name": "void vllm::rms_norm_kernel<c10::BFloat16, 8, 2, true>(c10::BFloat16*, c10::BFloat16 const*, long, long, long, long, long, c10::BFloat16 cons",
+   "device_us": 14516.8,
+   "calls": 4672,
+   "class": null
+  },
+  {
+   "name": "hipPointerGetAttribute",
+   "device_us": 13383.9,
+   "calls": 40876,
+   "class": null
+  },
+  {
+   "name": "_C::silu_and_mul",
+   "device_us": 12622.1,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "_ZN4vllm18act_and_mul_kernelIN3c108BFloat16E15__hip_bfloat162TnPFT_RKS4_fEXadL_ZNS_11silu_kernelIS2_EES4_S6_fEETnPFT0_RKSA_fEXadL_ZNS_18pack",
+   "device_us": 12622.1,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "_C::rotary_embedding",
+   "device_us": 9578.5,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "void vllm::rotary_embedding_kernel<c10::BFloat16, c10::BFloat16, true>(long const*, c10::BFloat16*, c10::BFloat16*, c10::BFloat16 const*, in",
+   "device_us": 9578.5,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "_fwd_kernel.kd",
+   "device_us": 8702.9,
+   "calls": 36,
+   "class": "triton_fallback"
+  },
+  {
+   "name": "vllm::unified_kv_cache_update",
+   "device_us": 7217.8,
+   "calls": 2304,
+   "class": null
+  }
+ ],
+ "attn_kernels": [
+  "kernel_paged_attention_2d.kd",
+  "_fwd_kernel.kd"
+ ],
+ "attn_us_by_class": {
+  "triton_fallback": 361965.30000000005
+ },
+ "attn_class": "triton_fallback",
+ "wall_s": 35.7
+}

@@ -1,0 +1,107 @@
+{
+ "cell": "ministral.fp8.ROCM_AITER_UNIFIED_ATTN",
+ "error": null,
+ "vllm": "0.36.0rc1.dev355+gbbeefbde4",
+ "top": [
+  {
+   "name": "_rocm_C::wvSplitK",
+   "device_us": 228025.1,
+   "calls": 9136,
+   "class": null
+  },
+  {
+   "name": "void wvSplitK_hf_sml_<__hip_bfloat16, 64, 2, 16, 8, 2, 1>(int, int, int, int, int, int, __hip_bfloat16 const*, __hip_bfloat16 const*, __hip_",
+   "device_us": 228025.1,
+   "calls": 9136,
+   "class": null
+  },
+  {
+   "name": "vllm::unified_attention_with_output",
+   "device_us": 26867.4,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "_C::fused_add_rms_norm",
+   "device_us": 17937.3,
+   "calls": 4608,
+   "class": null
+  },
+  {
+   "name": "std::enable_if<(((8)>(0)))&&_typeConvert<c10::BFloat16>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, 8, true>(c10::BF",
+   "device_us": 17937.3,
+   "calls": 4608,
+   "class": null
+  },
+  {
+   "name": "kernel_unified_attention_3d_num_query_heads_32_num_queries_per_kv_4_BLOCK_SIZE_64_TILE_SIZE_64_HEAD_SIZE_128_V_HEAD_SIZE_128_NUM_SEGMENTS_PE",
+   "device_us": 15576.9,
+   "calls": 2268,
+   "class": "triton_unified"
+  },
+  {
+   "name": "_C::silu_and_mul",
+   "device_us": 12151.8,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "_ZN4vllm18act_and_mul_kernelIN3c108BFloat16E15__hip_bfloat162TnPFT_RKS4_fEXadL_ZNS_11silu_kernelIS2_EES4_S6_fEETnPFT0_RKSA_fEXadL_ZNS_18pack",
+   "device_us": 12151.8,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "_C_cache_ops::reshape_and_cache_flash",
+   "device_us": 9171.6,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "void vllm::reshape_and_cache_flash_kernel<__hip_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__hip_bfloat16 const*, __hip_bfloat16 ",
+   "device_us": 9171.6,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "reduce_segments_num_query_heads_32_TILE_SIZE_64_HEAD_SIZE_128_V_HEAD_SIZE_128_NUM_SEGMENTS_PER_SEQ_64_SEGMENT_BLOCK_0_BLOCK_D_0.kd",
+   "device_us": 8961.3,
+   "calls": 2277,
+   "class": null
+  },
+  {
+   "name": "_C::rotary_embedding",
+   "device_us": 8580.8,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "void vllm::rotary_embedding_kernel<c10::BFloat16, c10::BFloat16, true>(long const*, c10::BFloat16*, c10::BFloat16*, c10::BFloat16 const*, in",
+   "device_us": 8580.8,
+   "calls": 2304,
+   "class": null
+  },
+  {
+   "name": "hipPointerGetAttribute",
+   "device_us": 6452.7,
+   "calls": 44876,
+   "class": null
+  },
+  {
+   "name": "_C::static_scaled_fp8_quant",
+   "device_us": 5833.5,
+   "calls": 2304,
+   "class": null
+  }
+ ],
+ "attn_kernels": [
+  "kernel_unified_attention_3d_num_query_heads_32_num_queries_per_kv_4_BLOCK_SIZE_64_TILE_SIZE_64_HEAD_SIZE_128_V_HEAD_SIZE_128_NUM_SEGMENTS_PE",
+  "kernel_unified_attention_2d_num_query_heads_32_num_queries_per_kv_4_BLOCK_SIZE_64_TILE_SIZE_64_HEAD_SIZE_128_HEAD_SIZE_PADDED_128_V_HEAD_SIZ",
+  "kernel_unified_attention_3d_num_query_heads_32_num_queries_per_kv_4_BLOCK_SIZE_64_TILE_SIZE_64_HEAD_SIZE_128_V_HEAD_SIZE_128_NUM_SEGMENTS_PE"
+ ],
+ "attn_us_by_class": {
+  "triton_unified": 17906.100000000002
+ },
+ "attn_class": "triton_unified",
+ "wall_s": 67.4
+}

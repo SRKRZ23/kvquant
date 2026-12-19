@@ -1,0 +1,56 @@
+{
+ "id": "gptoss.base.ROCM_ATTN",
+ "model_key": "gptoss",
+ "model": "openai/gpt-oss-20b",
+ "group": "gptoss.base",
+ "group_label": "defaults",
+ "backend": "ROCM_ATTN",
+ "args": [
+  "--attention-backend",
+  "ROCM_ATTN"
+ ],
+ "env": {},
+ "in_len": 16000,
+ "max_len": 20480,
+ "expected": [
+  "sliding window",
+  "attention sinks"
+ ],
+ "gqa": 8,
+ "hd": 64,
+ "serve_failed": true,
+ "same_as": null,
+ "backends": [],
+ "picked": null,
+ "fallback_warnings": [],
+ "guard_reasons": [],
+ "block_lines": [],
+ "other_fallback_lines": [
+  "(EngineCore pid=55588) ERROR 12-18 17:37:58 [core.py:1824] ValueError: Selected backend AttentionBackendEnum.ROCM_ATTN is not valid for this configuration. Reason: ['attention sinks not supported']",
+  "ValueError: Selected backend AttentionBackendEnum.ROCM_ATTN is not valid for this configuration. Reason: ['attention sinks not supported']"
+ ],
+ "errors": [
+  "Traceback (most recent call last):",
+  "raise ValueError(",
+  "ValueError: Selected backend AttentionBackendEnum.ROCM_ATTN is not valid for this configuration. Reason: ['attention sinks not supported']",
+  "Traceback (most recent call last):",
+  "raise RuntimeError(",
+  "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+ ],
+ "kv_cache_tokens": null,
+ "max_concurrency": null,
+ "tpot_ms": null,
+ "tpot_p99_ms": null,
+ "ttft_ms": null,
+ "bench_failed": null,
+ "tok_s_c32": null,
+ "gsm_n": null,
+ "gsm_acc": null,
+ "gsm_errors": null,
+ "gsm_correct": null,
+ "power_w_c1": null,
+ "j_per_tok_c1": null,
+ "power_w_c32": null,
+ "j_per_tok_c32": null,
+ "needle": null
+}

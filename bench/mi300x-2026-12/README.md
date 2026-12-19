@@ -15,6 +15,11 @@ vllm 0.35.0rc1.dev597+g2ef14f90f, torch 2.14.0+rocm10.1.0. Benchmarks are `vllm 
 | `46_issue70172_fix_dev355/` | 2026-12-18, vLLM 0.36.0rc1.dev355, Python 3.14.10: fix for #70172 (native ROCm paged decode for padded/interleaved KV blocks). Stock vs patched: Qwen2.5-7B 63.39 -> 4.64 ms/token at 32K, Qwen3-8B 80.82 -> 5.70, GSM8K and lm_eval unchanged, PR test fails stock / passes patched. Summary: `46_summary.md` | vllm-project/vllm#75569, #70172 |
 | `43c_tim_followup_dev355/` | 2026-12-18: follow-ups to the 43b arrival-rate sweep: prefill chunk size, other seeds, 512-token answers, fp8 KV on AITER unified, per-request pauses. Summary: `README.md` | Medium reply |
 | `47_hybrid_block_fallback_dev355/` | 2026-12-18: Qwen3-Coder-Next-FP8 default backend (ROCM_ATTN, Triton fallback at attention block 576/1088) vs ROCM_AITER_UNIFIED_ATTN: 54-61 vs 7.3 ms/token at 32K | vllm-project/vllm#61433, #72679 |
+| `48_owed_dev355/` | 2026-12-18: fp8 KV + skip layer 0 under load (64 x 2K): AITER unified 1868, stock ROCM_ATTN 1537, #75569 1671 tok/s; #75569 with `--block-size 32` keeps the HIP kernel (4.60 ms/token) | AMD forum t/11159, vllm-project/vllm#75569 |
+| `49_census_dev355/` | 2026-12-18: 10 models x backends census, TPOT, GSM8K, J/token; 11 slow default picks, all ROCM_ATTN HIP-kernel skips | vllm-project/vllm#61433 |
+| `50_sglang_census_v1.0.0/` | 2026-12-18: SGLang 1.0.0 census, same models; Phi-3-mini incoherent on aiter | SGLang issue |
+| `51_fastpath_guard_dev355/` | 2026-12-18: logging why the ROCm custom paged attention kernel is skipped: 6/6 causes, +0.0% overhead | vLLM PR |
+| `55_prefill_budget_dev355/` | 2026-12-18: per-request prefill budget and async scheduling at 4 req/min, 128K | Medium (TechFlows) |
 
 Notes:
 - `10_fp8_plain_*` files were produced by a run labelled `fp8skip0` whose skip-layers flag was not applied

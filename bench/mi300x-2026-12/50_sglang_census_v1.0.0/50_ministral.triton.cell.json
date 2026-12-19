@@ -1,0 +1,25 @@
+{
+ "id": "ministral.triton",
+ "engine": "sglang",
+ "model": "mistralai/Ministral-8B-Instruct-2410",
+ "group": "ministral",
+ "backend": "triton",
+ "serve_failed": true,
+ "picked": null,
+ "warnings": [
+  "/opt/venv/lib/python3.12/site-packages/apex/transformer/functional/fused_rope.py:49: UserWarning: Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0",
+  "CausalLM: layer_types puts layers [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35] in the wrong KV pool for the attention the model builds. Pass --disable-hybrid-swa-memory to serve it from a single KV pool.",
+  "on_decode_radix_cache_prompt_only': False, 'checkpoint_prepare_on_startup': False, 'lm_head_vp_size': 1, 'enable_flashindexer': False, 'training_free_loop': None, 'shared_experts_dwdp_size': None, 'max_running_requests_cap': None, 'enable_dp_attention': False}",
+  "warnings.warn(\"Aiter backend is selected for fused RoPE. This has lower precision. To disable aiter, export USE_ROCM_AITER_ROPE_BACKEND=0\", UserWarning)"
+ ],
+ "errors": [
+  "[2026-12-18 20:38:15 PID11967] Scheduler hit an exception: Traceback (most recent call last):",
+  "raise ValueError(",
+  "ValueError: MistralForCausalLM: layer_types puts layers [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35] in the wrong KV pool for the attention the model builds. Pass --disable-hybrid-swa-memory to serve it from a single KV pool."
+ ],
+ "tpot_ms": null,
+ "client": "vllm-bench",
+ "ttft_ms": null,
+ "gsm_acc": null,
+ "gsm_correct": null
+}

@@ -1,0 +1,349 @@
+[
+ {
+  "group": "ministral.fp8",
+  "label": "fp8 KV",
+  "model": "mistralai/Ministral-8B-Instruct-2410",
+  "auto_picked": [
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 43.50321940157164,
+  "best_backend": "ROCM_AITER_UNIFIED_ATTN",
+  "best_tpot": 5.055296917322896,
+  "ratio": 8.61,
+  "gsm_auto": null,
+  "gsm_best": null,
+  "gsm_paired_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "slow_cell": "ministral.fp8.auto",
+  "best_cell": "ministral.fp8.ROCM_AITER_UNIFIED_ATTN",
+  "auto_fallback": true,
+  "expected": [
+   "sliding window"
+  ],
+  "guard_reasons": [
+   "sliding window"
+  ],
+  "j_auto": 18.5537,
+  "j_best": 7.2424,
+  "energy_ratio": 2.56
+ },
+ {
+  "group": "qwen25.fp8skip0",
+  "label": "fp8 KV, layer 0 bf16",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "auto_picked": [
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 33.71484464173054,
+  "best_backend": "ROCM_AITER_UNIFIED_ATTN",
+  "best_tpot": 4.367157529525965,
+  "ratio": 7.72,
+  "gsm_auto": 0.912,
+  "gsm_best": 0.92,
+  "gsm_paired_diff": [
+   0.008,
+   -0.02,
+   0.036
+  ],
+  "slow_cell": "qwen25.fp8skip0.auto",
+  "best_cell": "qwen25.fp8skip0.ROCM_AITER_UNIFIED_ATTN",
+  "auto_fallback": true,
+  "expected": [
+   "padded KV blocks (skip layers), fixed by #75569 at the default block size"
+  ],
+  "guard_reasons": [
+   "KV cache blocks are not packed (padded or K/V interleaved)"
+  ],
+  "j_auto": 14.4207,
+  "j_best": 6.5012,
+  "energy_ratio": 2.22
+ },
+ {
+  "group": "qwen3.spec",
+  "label": "ngram spec decode (3 tokens)",
+  "model": "Qwen/Qwen3-8B",
+  "auto_picked": [
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 17.09980025787545,
+  "best_backend": "TRITON_ATTN",
+  "best_tpot": 2.2499430314952393,
+  "ratio": 7.6,
+  "gsm_auto": 0.96,
+  "gsm_best": 0.964,
+  "gsm_paired_diff": [
+   0.004,
+   -0.012,
+   0.024
+  ],
+  "slow_cell": "qwen3.spec.auto",
+  "best_cell": "qwen3.spec.TRITON_ATTN",
+  "auto_fallback": false,
+  "expected": [
+   "multi-token verify queries (spec decode)"
+  ],
+  "guard_reasons": [],
+  "j_auto": 11.0726,
+  "j_best": 9.8667,
+  "energy_ratio": 1.12
+ },
+ {
+  "group": "ministral.base",
+  "label": "defaults",
+  "model": "mistralai/Ministral-8B-Instruct-2410",
+  "auto_picked": [
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 35.86832984252024,
+  "best_backend": "ROCM_AITER_UNIFIED_ATTN",
+  "best_tpot": 5.423394070866501,
+  "ratio": 6.61,
+  "gsm_auto": null,
+  "gsm_best": null,
+  "gsm_paired_diff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "slow_cell": "ministral.base.auto",
+  "best_cell": "ministral.base.ROCM_AITER_UNIFIED_ATTN",
+  "auto_fallback": true,
+  "expected": [
+   "sliding window"
+  ],
+  "guard_reasons": [
+   "sliding window"
+  ],
+  "j_auto": 16.8573,
+  "j_best": 7.3793,
+  "energy_ratio": 2.28
+ },
+ {
+  "group": "qwen3.bs64",
+  "label": "--block-size 64",
+  "model": "Qwen/Qwen3-8B",
+  "auto_picked": [
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 33.7729334232271,
+  "best_backend": "ROCM_AITER_UNIFIED_ATTN",
+  "best_tpot": 5.5474201555113725,
+  "ratio": 6.09,
+  "gsm_auto": 0.964,
+  "gsm_best": 0.96,
+  "gsm_paired_diff": [
+   -0.004,
+   -0.02,
+   0.012
+  ],
+  "slow_cell": "qwen3.bs64.auto",
+  "best_cell": "qwen3.bs64.ROCM_AITER_UNIFIED_ATTN",
+  "auto_fallback": true,
+  "expected": [
+   "block size 64"
+  ],
+  "guard_reasons": [
+   "block size 64 (supported: 16, 32)"
+  ],
+  "j_auto": 16.491,
+  "j_best": 7.4777,
+  "energy_ratio": 2.21
+ },
+ {
+  "group": "qwen25.bs64",
+  "label": "--block-size 64",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "auto_picked": [
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 26.720227078739992,
+  "best_backend": "ROCM_AITER_UNIFIED_ATTN",
+  "best_tpot": 4.493697637795369,
+  "ratio": 5.95,
+  "gsm_auto": 0.92,
+  "gsm_best": 0.92,
+  "gsm_paired_diff": [
+   0.0,
+   -0.012,
+   0.012
+  ],
+  "slow_cell": "qwen25.bs64.auto",
+  "best_cell": "qwen25.bs64.ROCM_AITER_UNIFIED_ATTN",
+  "auto_fallback": true,
+  "expected": [
+   "block size 64"
+  ],
+  "guard_reasons": [
+   "block size 64 (supported: 16, 32)"
+  ],
+  "j_auto": 12.5119,
+  "j_best": 6.1491,
+  "energy_ratio": 2.03
+ },
+ {
+  "group": "phi3mini.base",
+  "label": "defaults",
+  "model": "microsoft/Phi-3-mini-4k-instruct",
+  "auto_picked": [
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 8.035572984255392,
+  "best_backend": "TRITON_ATTN",
+  "best_tpot": 3.032965407480627,
+  "ratio": 2.65,
+  "gsm_auto": 0.872,
+  "gsm_best": 0.872,
+  "gsm_paired_diff": [
+   0.0,
+   -0.02,
+   0.02
+  ],
+  "slow_cell": "phi3mini.base.auto",
+  "best_cell": "phi3mini.base.TRITON_ATTN",
+  "auto_fallback": true,
+  "expected": [
+   "sliding window",
+   "head size 96"
+  ],
+  "guard_reasons": [
+   "head size 96 (supported: 64, 128)",
+   "sliding window"
+  ],
+  "j_auto": 4.1157,
+  "j_best": 2.6028,
+  "energy_ratio": 1.58
+ },
+ {
+  "group": "graniteh.fp8",
+  "label": "fp8 KV",
+  "model": "ibm-granite/granite-4.0-h-tiny",
+  "auto_picked": [
+   "MAMBA2_ATTN",
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 8.279305842522914,
+  "best_backend": "ROCM_AITER_UNIFIED_ATTN",
+  "best_tpot": 3.1724556535420816,
+  "ratio": 2.61,
+  "gsm_auto": 0.884,
+  "gsm_best": 0.9,
+  "gsm_paired_diff": [
+   0.016,
+   -0.008,
+   0.04
+  ],
+  "slow_cell": "graniteh.fp8.auto",
+  "best_cell": "graniteh.fp8.ROCM_AITER_UNIFIED_ATTN",
+  "auto_fallback": true,
+  "expected": [
+   "hybrid page (block enlarged to the mamba page)"
+  ],
+  "guard_reasons": [
+   "KV cache blocks are not packed (padded or K/V interleaved)",
+   "block size 800 (supported: 16, 32)",
+   "block size 800 is not a power of 2"
+  ],
+  "j_auto": 3.6609,
+  "j_best": 2.1655,
+  "energy_ratio": 1.69
+ },
+ {
+  "group": "phi2.base",
+  "label": "defaults",
+  "model": "microsoft/phi-2",
+  "auto_picked": [
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 6.261630484251922,
+  "best_backend": "ROCM_AITER_UNIFIED_ATTN",
+  "best_tpot": 2.5443889704676375,
+  "ratio": 2.46,
+  "gsm_auto": 0.08,
+  "gsm_best": 0.068,
+  "gsm_paired_diff": [
+   -0.012,
+   -0.032,
+   0.008
+  ],
+  "slow_cell": "phi2.base.auto",
+  "best_cell": "phi2.base.ROCM_AITER_UNIFIED_ATTN",
+  "auto_fallback": true,
+  "expected": [
+   "head size 80"
+  ],
+  "guard_reasons": [
+   "head size 80 (supported: 64, 128)"
+  ],
+  "j_auto": 2.7878,
+  "j_best": 1.8592,
+  "energy_ratio": 1.5
+ },
+ {
+  "group": "graniteh.base",
+  "label": "defaults",
+  "model": "ibm-granite/granite-4.0-h-tiny",
+  "auto_picked": [
+   "MAMBA2_ATTN",
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 7.395268726374675,
+  "best_backend": "ROCM_AITER_UNIFIED_ATTN",
+  "best_tpot": 3.216052098428832,
+  "ratio": 2.3,
+  "gsm_auto": 0.888,
+  "gsm_best": 0.88,
+  "gsm_paired_diff": [
+   -0.008,
+   -0.032,
+   0.016
+  ],
+  "slow_cell": "graniteh.base.auto",
+  "best_cell": "graniteh.base.ROCM_AITER_UNIFIED_ATTN",
+  "auto_fallback": true,
+  "expected": [
+   "hybrid page (block enlarged to the mamba page)"
+  ],
+  "guard_reasons": [
+   "KV cache blocks are not packed (padded or K/V interleaved)",
+   "block size 400 (supported: 16, 32)",
+   "block size 400 is not a power of 2"
+  ],
+  "j_auto": 3.3915,
+  "j_best": 2.3846,
+  "energy_ratio": 1.42
+ },
+ {
+  "group": "olmo3.base",
+  "label": "defaults",
+  "model": "allenai/Olmo-3-7B-Instruct",
+  "auto_picked": [
+   "ROCM_ATTN"
+  ],
+  "auto_tpot": 12.114183377953728,
+  "best_backend": "ROCM_AITER_UNIFIED_ATTN",
+  "best_tpot": 5.509429629919252,
+  "ratio": 2.2,
+  "gsm_auto": 0.88,
+  "gsm_best": 0.904,
+  "gsm_paired_diff": [
+   0.024,
+   -0.004,
+   0.052
+  ],
+  "slow_cell": "olmo3.base.auto",
+  "best_cell": "olmo3.base.ROCM_AITER_UNIFIED_ATTN",
+  "auto_fallback": true,
+  "expected": [
+   "sliding window"
+  ],
+  "guard_reasons": [
+   "sliding window"
+  ],
+  "j_auto": 10.1362,
+  "j_best": 6.6759,
+  "energy_ratio": 1.52
+ }
+]
