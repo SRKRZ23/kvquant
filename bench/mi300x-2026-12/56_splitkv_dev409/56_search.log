@@ -1,0 +1,103 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[56] ministral.fp8: nq=32 nkv=8 hd=128 sw=32768 block=16 kv=fp8 (0s)
+W1219 06:44:56.952504     753 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 228025664 (priority and CU-mask from the descriptor are not preserved)
+Cannot use ROCm custom paged attention kernel, falling back to Triton implementation.
+RESULT VZ56_SHAPE ministral.fp8|b1|ctx2048 stock=0.2781ms best=0.0831ms (s=64 t=16 w=8 st=1) x3.35
+RESULT VZ56_SHAPE ministral.fp8|b4|ctx2048 stock=0.2744ms best=0.0719ms (s=32 t=16 w=2 st=1) x3.82
+RESULT VZ56_SHAPE ministral.fp8|b16|ctx2048 stock=0.2792ms best=0.0732ms (s=16 t=64 w=4 st=2) x3.82
+RESULT VZ56_SHAPE ministral.fp8|b32|ctx2048 stock=0.2956ms best=0.1109ms (s=32 t=16 w=2 st=1) x2.66
+RESULT VZ56_SHAPE ministral.fp8|b64|ctx2048 stock=0.3407ms best=0.1918ms (s=8 t=16 w=2 st=1) x1.78
+RESULT VZ56_SHAPE ministral.fp8|b1|ctx16384 stock=1.5589ms best=0.0709ms (s=64 t=16 w=4 st=1) x21.98
+RESULT VZ56_SHAPE ministral.fp8|b4|ctx16384 stock=1.5925ms best=0.1177ms (s=32 t=32 w=2 st=1) x13.53
+RESULT VZ56_SHAPE ministral.fp8|b16|ctx16384 stock=1.6643ms best=0.3600ms (s=32 t=16 w=2 st=1) x4.62
+RESULT VZ56_SHAPE ministral.fp8|b32|ctx16384 stock=1.6678ms best=0.6770ms (s=32 t=32 w=2 st=1) x2.46
+RESULT VZ56_SHAPE ministral.fp8|b64|ctx16384 stock=2.1536ms best=1.2637ms (s=32 t=16 w=2 st=1) x1.70
+[56] ministral.base: nq=32 nkv=8 hd=128 sw=32768 block=16 kv=auto (81s)
+RESULT VZ56_SHAPE ministral.base|b1|ctx2048 stock=0.2424ms best=0.0707ms (s=8 t=16 w=4 st=2) x3.43
+RESULT VZ56_SHAPE ministral.base|b4|ctx2048 stock=0.2462ms best=0.0691ms (s=16 t=32 w=2 st=1) x3.56
+RESULT VZ56_SHAPE ministral.base|b16|ctx2048 stock=0.2682ms best=0.0778ms (s=8 t=16 w=4 st=1) x3.45
+RESULT VZ56_SHAPE ministral.base|b32|ctx2048 stock=0.2731ms best=0.1223ms (s=4 t=16 w=2 st=1) x2.23
+RESULT VZ56_SHAPE ministral.base|b64|ctx2048 stock=0.3072ms best=0.2043ms (s=2 t=32 w=2 st=1) x1.50
+RESULT VZ56_SHAPE ministral.base|b1|ctx16384 stock=1.3634ms best=0.0613ms (s=64 t=32 w=4 st=1) x22.23
+RESULT VZ56_SHAPE ministral.base|b4|ctx16384 stock=1.4264ms best=0.1222ms (s=32 t=16 w=2 st=1) x11.68
+RESULT VZ56_SHAPE ministral.base|b16|ctx16384 stock=1.4764ms best=0.3850ms (s=64 t=32 w=2 st=1) x3.83
+RESULT VZ56_SHAPE ministral.base|b32|ctx16384 stock=1.5273ms best=0.7107ms (s=32 t=16 w=2 st=1) x2.15
+RESULT VZ56_SHAPE ministral.base|b64|ctx16384 stock=1.8727ms best=1.6691ms (s=32 t=16 w=2 st=1) x1.12
+[56] qwen3.bs64: nq=32 nkv=8 hd=128 sw=0 block=64 kv=auto (173s)
+RESULT VZ56_SHAPE qwen3.bs64|b1|ctx2048 stock=0.1836ms best=0.0718ms (s=16 t=32 w=4 st=1) x2.56
+RESULT VZ56_SHAPE qwen3.bs64|b4|ctx2048 stock=0.1919ms best=0.0716ms (s=32 t=16 w=4 st=2) x2.68
+RESULT VZ56_SHAPE qwen3.bs64|b16|ctx2048 stock=0.2095ms best=0.0784ms (s=32 t=16 w=2 st=1) x2.67
+RESULT VZ56_SHAPE qwen3.bs64|b32|ctx2048 stock=0.2357ms best=0.1215ms (s=2 t=64 w=4 st=1) x1.94
+RESULT VZ56_SHAPE qwen3.bs64|b64|ctx2048 stock=0.2923ms best=0.2135ms (s=2 t=32 w=2 st=1) x1.37
+RESULT VZ56_SHAPE qwen3.bs64|b1|ctx16384 stock=0.8648ms best=0.0626ms (s=64 t=64 w=4 st=2) x13.81
+RESULT VZ56_SHAPE qwen3.bs64|b4|ctx16384 stock=0.9101ms best=0.1194ms (s=16 t=64 w=4 st=1) x7.62
+RESULT VZ56_SHAPE qwen3.bs64|b16|ctx16384 stock=0.9188ms best=0.3955ms (s=32 t=32 w=2 st=1) x2.32
+RESULT VZ56_SHAPE qwen3.bs64|b32|ctx16384 stock=1.1008ms best=0.7379ms (s=32 t=64 w=2 st=1) x1.49
+RESULT VZ56_SHAPE qwen3.bs64|b64|ctx16384 stock=2.0864ms best=1.7762ms (s=32 t=16 w=2 st=1) x1.17
+[56] qwen25.bs64: nq=28 nkv=4 hd=128 sw=0 block=64 kv=auto (266s)
+RESULT VZ56_SHAPE qwen25.bs64|b1|ctx2048 stock=0.1801ms best=0.0735ms (s=16 t=32 w=4 st=1) x2.45
+RESULT VZ56_SHAPE qwen25.bs64|b4|ctx2048 stock=0.1813ms best=0.0734ms (s=32 t=32 w=8 st=1) x2.47
+RESULT VZ56_SHAPE qwen25.bs64|b16|ctx2048 stock=0.2050ms best=0.0605ms (s=32 t=16 w=4 st=2) x3.39
+RESULT VZ56_SHAPE qwen25.bs64|b32|ctx2048 stock=0.2035ms best=0.0797ms (s=4 t=64 w=4 st=1) x2.55
+RESULT VZ56_SHAPE qwen25.bs64|b64|ctx2048 stock=0.2116ms best=0.1248ms (s=2 t=64 w=4 st=1) x1.70
+RESULT VZ56_SHAPE qwen25.bs64|b1|ctx16384 stock=0.8588ms best=0.0691ms (s=64 t=64 w=8 st=1) x12.42
+RESULT VZ56_SHAPE qwen25.bs64|b4|ctx16384 stock=0.8946ms best=0.0803ms (s=64 t=32 w=2 st=1) x11.13
+RESULT VZ56_SHAPE qwen25.bs64|b16|ctx16384 stock=0.9111ms best=0.2154ms (s=16 t=32 w=2 st=1) x4.23
+RESULT VZ56_SHAPE qwen25.bs64|b32|ctx16384 stock=0.9253ms best=0.4036ms (s=32 t=32 w=4 st=1) x2.29
+RESULT VZ56_SHAPE qwen25.bs64|b64|ctx16384 stock=1.1157ms best=0.7520ms (s=32 t=64 w=2 st=1) x1.48
+[56] phi3mini.base: nq=32 nkv=32 hd=96 sw=2047 block=16 kv=auto (333s)
+RESULT VZ56_SHAPE phi3mini.base|b1|ctx1024 stock=0.1612ms best=0.0728ms (s=4 t=32 w=4 st=2) x2.21
+RESULT VZ56_SHAPE phi3mini.base|b4|ctx1024 stock=0.1767ms best=0.0629ms (s=32 t=16 w=2 st=1) x2.81
+RESULT VZ56_SHAPE phi3mini.base|b16|ctx1024 stock=0.2084ms best=0.0995ms (s=4 t=16 w=2 st=1) x2.09
+RESULT VZ56_SHAPE phi3mini.base|b32|ctx1024 stock=0.2826ms best=0.1635ms (s=2 t=16 w=2 st=1) x1.73
+RESULT VZ56_SHAPE phi3mini.base|b64|ctx1024 stock=0.4030ms best=0.2991ms (s=4 t=16 w=2 st=1) x1.35
+RESULT VZ56_SHAPE phi3mini.base|b1|ctx3584 stock=0.2399ms best=0.0709ms (s=32 t=32 w=4 st=2) x3.38
+RESULT VZ56_SHAPE phi3mini.base|b4|ctx3584 stock=0.2600ms best=0.0740ms (s=4 t=16 w=4 st=2) x3.51
+RESULT VZ56_SHAPE phi3mini.base|b16|ctx3584 stock=0.2877ms best=0.1662ms (s=4 t=16 w=2 st=1) x1.73
+RESULT VZ56_SHAPE phi3mini.base|b32|ctx3584 stock=0.4346ms best=0.3117ms (s=8 t=16 w=2 st=1) x1.39
+RESULT VZ56_SHAPE phi3mini.base|b64|ctx3584 stock=0.7491ms best=0.5721ms (s=4 t=32 w=2 st=1) x1.31
+[56] phi2.base: nq=32 nkv=32 hd=80 sw=0 block=16 kv=auto (391s)
+RESULT VZ56_SHAPE phi2.base|b1|ctx1024 stock=0.1572ms best=0.0736ms (s=4 t=64 w=4 st=2) x2.14
+RESULT VZ56_SHAPE phi2.base|b4|ctx1024 stock=0.1625ms best=0.0675ms (s=32 t=16 w=4 st=2) x2.41
+RESULT VZ56_SHAPE phi2.base|b16|ctx1024 stock=0.1941ms best=0.0887ms (s=4 t=16 w=2 st=1) x2.19
+RESULT VZ56_SHAPE phi2.base|b32|ctx1024 stock=0.2776ms best=0.1483ms (s=2 t=16 w=2 st=1) x1.87
+RESULT VZ56_SHAPE phi2.base|b64|ctx1024 stock=0.3814ms best=0.2767ms (s=4 t=32 w=2 st=1) x1.38
+RESULT VZ56_SHAPE phi2.base|b1|ctx1920 stock=0.2256ms best=0.0710ms (s=16 t=16 w=2 st=1) x3.18
+RESULT VZ56_SHAPE phi2.base|b4|ctx1920 stock=0.2372ms best=0.0627ms (s=16 t=16 w=2 st=1) x3.79
+RESULT VZ56_SHAPE phi2.base|b16|ctx1920 stock=0.2630ms best=0.1407ms (s=4 t=16 w=2 st=1) x1.87
+RESULT VZ56_SHAPE phi2.base|b32|ctx1920 stock=0.4039ms best=0.2558ms (s=8 t=32 w=2 st=1) x1.58
+RESULT VZ56_SHAPE phi2.base|b64|ctx1920 stock=0.6245ms best=0.4810ms (s=8 t=16 w=2 st=1) x1.30
+[56] olmo3.base: nq=32 nkv=32 hd=128 sw=4096 block=16 kv=auto (458s)
+RESULT VZ56_SHAPE olmo3.base|b1|ctx2048 stock=0.2462ms best=0.0704ms (s=8 t=64 w=4 st=2) x3.50
+RESULT VZ56_SHAPE olmo3.base|b4|ctx2048 stock=0.2816ms best=0.0812ms (s=32 t=16 w=4 st=1) x3.47
+RESULT VZ56_SHAPE olmo3.base|b16|ctx2048 stock=0.2991ms best=0.1995ms (s=16 t=16 w=2 st=1) x1.50
+RESULT VZ56_SHAPE olmo3.base|b32|ctx2048 stock=0.4864ms best=0.3559ms (s=8 t=16 w=2 st=1) x1.37
+RESULT VZ56_SHAPE olmo3.base|b64|ctx2048 stock=0.8106ms best=0.6835ms (s=4 t=16 w=2 st=1) x1.19
+RESULT VZ56_SHAPE olmo3.base|b1|ctx16384 stock=0.4251ms best=0.0664ms (s=32 t=64 w=4 st=1) x6.40
+RESULT VZ56_SHAPE olmo3.base|b4|ctx16384 stock=0.4438ms best=0.1157ms (s=64 t=16 w=2 st=1) x3.84
+RESULT VZ56_SHAPE olmo3.base|b16|ctx16384 stock=0.5086ms best=0.4341ms (s=8 t=16 w=2 st=1) x1.17
+RESULT VZ56_SHAPE olmo3.base|b32|ctx16384 stock=0.8861ms best=0.8385ms (s=8 t=16 w=2 st=1) x1.06
+RESULT VZ56_SHAPE olmo3.base|b64|ctx16384 stock=1.5760ms best=1.5760ms (stock) x1.00
+[56] graniteh.base: nq=12 nkv=4 hd=128 sw=0 block=400 kv=auto (552s)
+RESULT VZ56_SHAPE graniteh.base|b1|ctx2048 stock=0.2181ms best=0.0766ms (s=4 t=32 w=8 st=1) x2.85
+RESULT VZ56_SHAPE graniteh.base|b4|ctx2048 stock=0.2265ms best=0.0761ms (s=16 t=16 w=4 st=1) x2.98
+RESULT VZ56_SHAPE graniteh.base|b16|ctx2048 stock=0.2282ms best=0.0760ms (s=16 t=64 w=4 st=1) x3.00
+RESULT VZ56_SHAPE graniteh.base|b32|ctx2048 stock=0.2382ms best=0.0858ms (s=32 t=32 w=4 st=2) x2.78
+RESULT VZ56_SHAPE graniteh.base|b64|ctx2048 stock=0.2457ms best=0.1267ms (s=2 t=32 w=4 st=1) x1.94
+RESULT VZ56_SHAPE graniteh.base|b1|ctx16384 stock=1.1404ms best=0.0801ms (s=64 t=16 w=4 st=2) x14.24
+RESULT VZ56_SHAPE graniteh.base|b4|ctx16384 stock=1.1700ms best=0.0914ms (s=64 t=64 w=2 st=1) x12.81
+RESULT VZ56_SHAPE graniteh.base|b16|ctx16384 stock=1.1756ms best=0.2241ms (s=16 t=32 w=2 st=1) x5.25
+RESULT VZ56_SHAPE graniteh.base|b32|ctx16384 stock=1.1855ms best=0.4109ms (s=32 t=32 w=2 st=1) x2.88
+RESULT VZ56_SHAPE graniteh.base|b64|ctx16384 stock=1.3031ms best=0.7775ms (s=32 t=32 w=2 st=1) x1.68
+[56] graniteh.fp8: nq=12 nkv=4 hd=128 sw=0 block=800 kv=fp8 (622s)
+RESULT VZ56_SHAPE graniteh.fp8|b1|ctx2048 stock=0.2446ms best=0.0742ms (s=8 t=64 w=8 st=1) x3.30
+RESULT VZ56_SHAPE graniteh.fp8|b4|ctx2048 stock=0.2456ms best=0.0750ms (s=16 t=64 w=4 st=1) x3.28
+RESULT VZ56_SHAPE graniteh.fp8|b16|ctx2048 stock=0.2518ms best=0.0733ms (s=8 t=64 w=4 st=1) x3.43
+RESULT VZ56_SHAPE graniteh.fp8|b32|ctx2048 stock=0.2561ms best=0.0808ms (s=4 t=64 w=4 st=1) x3.17
+RESULT VZ56_SHAPE graniteh.fp8|b64|ctx2048 stock=0.2634ms best=0.1179ms (s=32 t=16 w=2 st=1) x2.23
+RESULT VZ56_SHAPE graniteh.fp8|b1|ctx16384 stock=1.3046ms best=0.0829ms (s=64 t=64 w=4 st=2) x15.74
+RESULT VZ56_SHAPE graniteh.fp8|b4|ctx16384 stock=1.3171ms best=0.0808ms (s=32 t=64 w=4 st=1) x16.30
+RESULT VZ56_SHAPE graniteh.fp8|b16|ctx16384 stock=1.3400ms best=0.2149ms (s=64 t=32 w=2 st=1) x6.23
+RESULT VZ56_SHAPE graniteh.fp8|b32|ctx16384 stock=1.3482ms best=0.3781ms (s=64 t=16 w=2 st=1) x3.57
+RESULT VZ56_SHAPE graniteh.fp8|b64|ctx16384 stock=1.3829ms best=0.6909ms (s=32 t=32 w=2 st=1) x2.00
+RESULT VZ56_RULE k=1.5 fit_ok=True cfgs=20 table=[{"k": 0.5, "geomean_vs_stock": 0.5784, "worst_vs_stock": 1.0}, {"k": 1, "geomean_vs_stock": 0.4601, "worst_vs_stock": 1.0}, {"k": 1.5, "geomean_vs_stock": 0.4063, "worst_vs_stock": 1.0}, {"k": 2, "geomean_vs_stock": 0.4063, "worst_vs_stock": 1.0}, {"k": 3, "geomean_vs_stock": 0.3792, "worst_vs_stock": 1.08}, {"k": 4, "geomean_vs_stock": 0.3792, "worst_vs_stock": 1.08}, {"k": 6, "geomean_vs_stock": Infinity, "worst_vs_stock": Infinity}, {"k": 8, "geomean_vs_stock": Infinity, "worst_vs_stock": Infinity}]

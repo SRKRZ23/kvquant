@@ -20,6 +20,8 @@ vllm 0.35.0rc1.dev597+g2ef14f90f, torch 2.14.0+rocm10.1.0. Benchmarks are `vllm 
 | `50_sglang_census_v1.0.0/` | 2026-12-18: SGLang 1.0.0 census, same models; Phi-3-mini incoherent on aiter | SGLang issue |
 | `51_fastpath_guard_dev355/` | 2026-12-18: logging why the ROCm custom paged attention kernel is skipped: 6/6 causes, +0.0% overhead | vLLM PR |
 | `55_prefill_budget_dev355/` | 2026-12-18: per-request prefill budget and async scheduling at 4 req/min, 128K | Medium (TechFlows) |
+| `56_splitkv_dev409/` | 2026-12-19: split-KV (flash-decoding) for the ROCM_ATTN Triton fallback decode: 90-shape kernel search, 5 models end to end vs stock and AITER unified, GSM8K 250, J/token | vllm-project/vllm#53384 |
+| `57_sglang_v1.0.1/` | 2026-12-19: SGLang 1.0.1 recheck, Phi-3-mini on aiter still incoherent (GSM8K 0.016, 0.004 with CUDA graphs off) vs triton 0.864; check_env | sgl-project/sglang#59561 |
 
 Notes:
 - `10_fp8_plain_*` files were produced by a run labelled `fp8skip0` whose skip-layers flag was not applied

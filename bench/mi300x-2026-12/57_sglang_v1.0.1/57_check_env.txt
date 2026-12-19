@@ -1,0 +1,50 @@
+bash: /opt/venv/lib/python3.12/site-packages/torch/lib/libtinfo.so.6: no version information available (required by bash)
+Python: 3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]
+ROCM available: True
+GPU 0: AMD Instinct MI300X VF
+GPU 0 Compute Capability: 9.4
+ROCM_HOME: /opt/rocm-7.2.4
+HIPCC: HIP version: 7.2.53211-97f5574fe2
+ROCM Driver Version: 6.19.14.31400000
+PyTorch: 2.11.0+rocm7.2
+sglang: 1.0.1
+sglang-kernel: 0.4.12
+flashinfer_python: Module Not Found
+flashinfer_cubin: Module Not Found
+flashinfer_jit_cache: Module Not Found
+triton: 3.7.0+amd.rocm7.2.0.git89002410
+transformers: 5.19.0
+torchao: Module Not Found
+numpy: 2.3.5
+aiohttp: 3.14.5
+fastapi: 0.168.3
+huggingface_hub: 1.33.0
+interegular: 0.3.3
+meteorjson: 3.13.0
+modelscope: 1.40.3
+outlines: 0.1.11
+packaging: 26.4
+psutil: 7.2.2
+pydantic: 2.14.4
+python-multipart: 0.0.37
+pyzmq: 27.3.0
+uvicorn: 0.58.0
+uvloop: 0.24.0
+vllm: Module Not Found
+xgrammar: 0.2.9
+openai: 2.6.1
+tiktoken: 0.14.0
+anthropic: 2.23.0
+litellm: Module Not Found
+torchcodec: Module Not Found
+AMD Topology: 
+
+
+============================ ROCm System Management Interface ============================
+=============================== Link Type between two GPUs ===============================
+       GPU0         
+GPU0   0            
+================================== End of ROCm SMI Log ===================================
+
+Hypervisor vendor:: KVM
+ulimit soft: 1024
