@@ -6,6 +6,6 @@ The server was bound to 127.0.0.1, so TPOT was measured with a small stdlib clie
 (`scripts/tpot_client.py`, marked `client: stdlib` in each `*.cell.json`), not with `vllm bench serve`.
 
 Notable: Phi-3-mini-4k-instruct returns incoherent text on the default (aiter) and aiter backends, GSM8K 0.004, and
-0.884 on triton (`50_phi3mini.*_gsm.json` has every answer). gpt-oss-20b did not serve on any backend; Ministral-8B on
+0.884 on triton (`50_phi3mini.*_gsm.json` has per-question correctness and three sample answers). gpt-oss-20b did not serve on any backend; Ministral-8B on
 triton and OLMo-3-7B on aiter did not serve (see `*.server.log`). Summary: `50_summary.md` (its first line carries a
 harmless shell warning from the image).
