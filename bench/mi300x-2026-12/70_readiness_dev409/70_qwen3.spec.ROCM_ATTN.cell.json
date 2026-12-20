@@ -1,0 +1,40 @@
+{
+ "id": "qwen3.spec.ROCM_ATTN",
+ "model_key": "qwen3",
+ "model": "Qwen/Qwen3-8B",
+ "group": "qwen3.spec",
+ "group_key": "spec",
+ "group_label": "ngram spec decode (3 tokens)",
+ "backend": "ROCM_ATTN",
+ "args": [
+  "--speculative-config",
+  "{\"method\": \"ngram\", \"num_speculative_tokens\": 3, \"prompt_lookup_max\": 4}",
+  "--attention-backend",
+  "ROCM_ATTN"
+ ],
+ "env": {},
+ "in_len": 16000,
+ "max_len": 20480,
+ "expected": [
+  "multi-token verify queries (spec decode)"
+ ],
+ "gqa": 4,
+ "hd": 128,
+ "ref": "qwen3.base.auto",
+ "needle": null,
+ "serve_failed": false,
+ "same_as": "qwen3.spec.auto",
+ "tpot_ms": null,
+ "tpot_p99_ms": null,
+ "ttft_ms": null,
+ "bench_failed": null,
+ "tok_s_c32": null,
+ "gsm_n": null,
+ "gsm_acc": null,
+ "gsm_errors": null,
+ "gsm_correct": null,
+ "power_w_c1": null,
+ "j_per_tok_c1": null,
+ "power_w_c32": null,
+ "j_per_tok_c32": null
+}

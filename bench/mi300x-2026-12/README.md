@@ -22,6 +22,10 @@ vllm 0.35.0rc1.dev597+g2ef14f90f, torch 2.14.0+rocm10.1.0. Benchmarks are `vllm 
 | `55_prefill_budget_dev355/` | 2026-12-18: per-request prefill budget and async scheduling at 4 req/min, 128K | Medium (TechFlows) |
 | `56_splitkv_dev409/` | 2026-12-19: split-KV (flash-decoding) for the ROCM_ATTN Triton fallback decode: 90-shape kernel search, 5 models end to end vs stock and AITER unified, GSM8K 250, J/token | vllm-project/vllm#53384 |
 | `57_sglang_v1.0.1/` | 2026-12-19: SGLang 1.0.1 recheck, Phi-3-mini on aiter still incoherent (GSM8K 0.016, 0.004 with CUDA graphs off) vs triton 0.864; check_env | sgl-project/sglang#59561 |
+| `69_pr70448_dev409/` | 2026-12-19: vLLM PR #70448 on gfx942: before the patch the sparse-indexer model exits at startup, after it serves with AITER on and off (Mistral-Large-4 dummy weights, 2 layers, 8k ctx, unit tests before/after) | vllm-project/vllm#70448 |
+| `70_readiness_dev409/` | 2026-12-19: MI300X readiness gate on nightly 0.36.0rc1.dev409: 36 serving cells (6 models x attention backends x bf16 / fp8 KV / ngram spec decode), GSM8K 500, TPOT c1, throughput c32, prefix-cache repeat, needle; 27 of 71 MI300 CI shards; backend picks from the server logs (`70_backend_picks.txt`) | vllm-project/vllm#61433 |
+| `80_prcheck_dev409/` | 2026-12-19: PR tests before/after on gfx942 for #74524 (with an fp8_mqa_logits microbench, `bench_74524.py`) and #75553 | vllm-project/vllm#74524, #75553 |
+| `81_bnb_nf4_gfx942/` | 2026-12-19: bitsandbytes NF4/FP4 Linear4bit on MI300X, 1728 cases per arm, 0.50.2 and 0.51.0: no reproduction of #2160 on gfx942 | bitsandbytes-foundation/bitsandbytes#2160 |
 
 Notes:
 - `10_fp8_plain_*` files were produced by a run labelled `fp8skip0` whose skip-layers flag was not applied

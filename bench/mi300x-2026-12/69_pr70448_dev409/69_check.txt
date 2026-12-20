@@ -1,0 +1,4 @@
+vllm/_aiter_ops.py hunk 1: applies
+vllm/model_executor/layers/sparse_attn_indexer.py hunk 1: applies
+vllm/model_executor/layers/sparse_attn_indexer.py hunk 2: applies
+APPLY_OK

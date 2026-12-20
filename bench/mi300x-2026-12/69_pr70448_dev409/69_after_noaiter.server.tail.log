@@ -1,0 +1,60 @@
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /load, Methods: GET
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /version, Methods: GET
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /kv_event_sources, Methods: GET
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /health, Methods: GET
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /health_generate, Methods: GET
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /metrics, Methods: GET
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /tokenize, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /detokenize, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/models, Methods: GET
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/systemone, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/decisions, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /ping, Methods: GET
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /ping, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /invocations, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/responses, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/completions, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/messages, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /generative_scoring, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /inference/v1/render_fingerprint, Methods: GET (disabled)
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/messages/render, Methods: POST (disabled)
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/responses/render, Methods: POST (disabled)
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /v1/completions/derender, Methods: POST (disabled)
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /inference/v1/generate, Methods: POST (disabled)
+(APIServer pid=116106) INFO 12-19 16:40:10 [launcher.py:229] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+INFO:     Started server process [116106]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:60310 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60322 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60326 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=116106) INFO 12-19 16:40:17 [launcher.py:276] [shutdown] API server: shutdown triggered
+(APIServer pid=116106) INFO 12-19 16:40:17 [launcher.py:320] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=116106) INFO 12-19 16:40:17 [core_client.py:850] [shutdown] MPClient: start timeout=0s
+(APIServer pid=116106) INFO 12-19 16:40:17 [core_client.py:852] [shutdown] MPClient: stopping engine manager
+(APIServer pid=116106) INFO 12-19 16:40:17 [utils.py:369] [shutdown] EngineCore process manager: using 15.0s cleanup grace after immediate request abort
+(APIServer pid=116106) INFO 12-19 16:40:17 [utils.py:760] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=116267) INFO 12-19 16:40:17 [core.py:1772] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=116267) INFO 12-19 16:40:17 [core.py:2002] [shutdown] EngineCore: start mode=abort timeout=0s in-flight requests count=0
+(EngineCore pid=116267) INFO 12-19 16:40:17 [core.py:2031] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=116267) INFO 12-19 16:40:17 [core.py:1820] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=116106) INFO 12-19 16:40:19 [core_client.py:854] [shutdown] MPClient: engine manager stopped
+(APIServer pid=116106) INFO 12-19 16:40:19 [core_client.py:855] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=116106) INFO 12-19 16:40:19 [core_client.py:857] [shutdown] MPClient: complete
+(APIServer pid=116106) INFO 12-19 16:40:19 [launcher.py:332] [shutdown] API server: engine client stopped
+(APIServer pid=116106) INFO 12-19 16:40:19 [launcher.py:339] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=116106) INFO 12-19 16:40:19 [launcher.py:368] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.

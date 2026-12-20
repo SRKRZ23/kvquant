@@ -1,0 +1,38 @@
+{
+ "id": "dsv2lite.base.TRITON_MLA",
+ "model_key": "dsv2lite",
+ "model": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+ "group": "dsv2lite.base",
+ "group_key": "base",
+ "group_label": "defaults",
+ "backend": "TRITON_MLA",
+ "args": [
+  "--attention-backend",
+  "TRITON_MLA"
+ ],
+ "env": {},
+ "in_len": 16000,
+ "max_len": 20480,
+ "expected": [
+  "MLA model (ROCM_ATTN not used)"
+ ],
+ "gqa": 1,
+ "hd": 128,
+ "ref": "dsv2lite.base.auto",
+ "needle": null,
+ "serve_failed": false,
+ "same_as": "dsv2lite.base.auto",
+ "tpot_ms": null,
+ "tpot_p99_ms": null,
+ "ttft_ms": null,
+ "bench_failed": null,
+ "tok_s_c32": null,
+ "gsm_n": null,
+ "gsm_acc": null,
+ "gsm_errors": null,
+ "gsm_correct": null,
+ "power_w_c1": null,
+ "j_per_tok_c1": null,
+ "power_w_c32": null,
+ "j_per_tok_c32": null
+}

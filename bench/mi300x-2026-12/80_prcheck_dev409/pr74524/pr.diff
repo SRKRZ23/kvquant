@@ -1,0 +1,80 @@
+diff --git a/tests/v1/attention/test_rocm_aiter_mla_sparse.py b/tests/v1/attention/test_rocm_aiter_mla_sparse.py
+index ed582bc5569d..8aa64061911a 100644
+--- a/tests/v1/attention/test_rocm_aiter_mla_sparse.py
++++ b/tests/v1/attention/test_rocm_aiter_mla_sparse.py
+@@ -1,6 +1,8 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
++import sys
++import types
+ from types import SimpleNamespace
+ 
+ import pytest
+@@ -53,3 +55,42 @@ def fake_fp8_mqa_logits(*args, clean_logits):
+ 
+     assert result is expected
+     assert captured["clean_logits"] is False
++
++
++def test_rocm_fp8_mqa_logits_gfx942_disables_clean_logits(monkeypatch):
++    captured = {}
++    expected = torch.empty((1, 1))
++
++    def fake_flydsl_fp8_mqa_logits(*args, clean_logits=True):
++        captured["clean_logits"] = clean_logits
++        return expected
++
++    fake_flydsl = types.ModuleType("aiter.ops.flydsl")
++    monkeypatch.setattr(
++        fake_flydsl,
++        "flydsl_fp8_mqa_logits",
++        fake_flydsl_fp8_mqa_logits,
++        raising=False,
++    )
++
++    monkeypatch.setattr(sparse_mod, "_ON_GFX942", True)
++    monkeypatch.setattr(rocm_aiter_ops, "is_enabled", lambda: True)
++    monkeypatch.setitem(sys.modules, "aiter.ops.flydsl", fake_flydsl)
++
++    q = torch.empty((1, 1, 1))
++    k_fp8 = torch.empty((1, 1))
++    scale = torch.empty((1,))
++    weights = torch.empty((1, 1))
++    cu_seqlen_ks = torch.zeros((1,), dtype=torch.int32)
++    cu_seqlen_ke = torch.ones((1,), dtype=torch.int32)
++
++    result = sparse_mod.rocm_fp8_mqa_logits(
++        q,
++        (k_fp8, scale),
++        weights,
++        cu_seqlen_ks,
++        cu_seqlen_ke,
++    )
++
++    assert result is expected
++    assert captured["clean_logits"] is False
+diff --git a/vllm/v1/attention/ops/rocm_aiter_mla_sparse.py b/vllm/v1/attention/ops/rocm_aiter_mla_sparse.py
+index 6aacfee01f71..ffa2374d7625 100644
+--- a/vllm/v1/attention/ops/rocm_aiter_mla_sparse.py
++++ b/vllm/v1/attention/ops/rocm_aiter_mla_sparse.py
+@@ -1082,7 +1082,9 @@ def rocm_fp8_mqa_logits(
+             shape [M], dtype int32.
+ 
+     Returns:
+-        Logits tensor of shape [M, N], dtype `torch.float32`.
++        Logits tensor of shape [M, N], dtype `torch.float32`. The AITER paths
++        leave entries outside `[cu_seqlen_ks, cu_seqlen_ke)` unset; only the
++        torch fallback fills them with `-inf`. Callers must mask to the window.
+ 
+     """
+     from vllm._aiter_ops import rocm_aiter_ops
+@@ -1093,7 +1095,7 @@ def rocm_fp8_mqa_logits(
+         from aiter.ops.flydsl import flydsl_fp8_mqa_logits
+ 
+         return flydsl_fp8_mqa_logits(
+-            q, k_fp8, scale, weights, cu_seqlen_ks, cu_seqlen_ke
++            q, k_fp8, scale, weights, cu_seqlen_ks, cu_seqlen_ke, clean_logits=False
+         )
+ 
+     if get_cdna_version() >= 4 and rocm_aiter_ops.is_enabled():

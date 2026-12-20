@@ -1,0 +1,95 @@
+70_dsv2lite.base.auto: INFO [startup.py:96] non-default args: {'model_tag': 'deepseek-ai/DeepSeek-V2-Lite-Chat', 'api_server_count': 1, 'port': 8001, 'model': 'deepseek-ai/DeepSeek-V2-Lite-Chat', 'max_model_len': 20480}
+70_dsv2lite.base.auto: INFO [utils.py:486] Backends selected for DeepseekV2ForCausalLM (deepseek-ai/DeepSeek-V2-Lite-Chat):
+70_dsv2lite.base.ROCM_AITER_MLA: INFO [startup.py:96] non-default args: {'model_tag': 'deepseek-ai/DeepSeek-V2-Lite-Chat', 'api_server_count': 1, 'port': 8001, 'model': 'deepseek-ai/DeepSeek-V2-Lite-Chat', 'max_model_len': 20480, 'attention_backend': 'ROCM_AITER_MLA'}
+70_dsv2lite.base.ROCM_AITER_MLA: INFO [utils.py:486] Backends selected for DeepseekV2ForCausalLM (deepseek-ai/DeepSeek-V2-Lite-Chat):
+70_dsv2lite.fp8.auto: INFO [startup.py:96] non-default args: {'model_tag': 'deepseek-ai/DeepSeek-V2-Lite-Chat', 'api_server_count': 1, 'port': 8001, 'model': 'deepseek-ai/DeepSeek-V2-Lite-Chat', 'max_model_len': 20480, 'kv_cache_dtype': 'fp8'}
+70_dsv2lite.fp8.auto: INFO [utils.py:486] Backends selected for DeepseekV2ForCausalLM (deepseek-ai/DeepSeek-V2-Lite-Chat):
+70_gptoss.base.aiter_env: INFO [startup.py:96] non-default args: {'model_tag': 'openai/gpt-oss-20b', 'api_server_count': 1, 'port': 8001, 'model': 'openai/gpt-oss-20b', 'max_model_len': 20480}
+70_gptoss.base.aiter_env: INFO [rocm.py:946] Found incompatible backend(s) [ROCM_ATTN, TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_AITER_FA out of potential backends: ['ROCM_AITER_FA', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_gptoss.base.aiter_env: INFO [rocm.py:946] Found incompatible backend(s) [ROCM_ATTN, TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_AITER_FA out of potential backends: ['ROCM_AITER_FA', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_gptoss.base.aiter_env: INFO [utils.py:486] Backends selected for GptOssForCausalLM (openai/gpt-oss-20b):
+70_gptoss.base.aiter_env: No tuned Triton config for kernel '_moe_wgrad_kernel' in '/usr/local/lib/python3.14/dist-packages/aiter/ops/triton/configs/gfx942/triton/moe/moe_wgrad/DEFAULT.json'; using fallback BLOCK_SIZE_N: 128, BLOCK_SIZE_K: 128, num_warps: 8, num_ctas: 1, num_stages: 2, maxnreg: None
+70_gptoss.base.auto: INFO [startup.py:96] non-default args: {'model_tag': 'openai/gpt-oss-20b', 'api_server_count': 1, 'port': 8001, 'model': 'openai/gpt-oss-20b', 'max_model_len': 20480}
+70_gptoss.base.auto: INFO [rocm.py:946] Found incompatible backend(s) [ROCM_ATTN, TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_AITER_UNIFIED_ATTN out of potential backends: ['ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_gptoss.base.auto: INFO [rocm.py:946] Found incompatible backend(s) [ROCM_ATTN, TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_AITER_UNIFIED_ATTN out of potential backends: ['ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_gptoss.base.auto: INFO [utils.py:486] Backends selected for GptOssForCausalLM (openai/gpt-oss-20b):
+70_gptoss.base.TRITON_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'openai/gpt-oss-20b', 'api_server_count': 1, 'port': 8001, 'model': 'openai/gpt-oss-20b', 'max_model_len': 20480, 'attention_backend': 'TRITON_ATTN'}
+70_gptoss.base.TRITON_ATTN: INFO [utils.py:486] Backends selected for GptOssForCausalLM (openai/gpt-oss-20b):
+70_gptoss.fp8.auto: INFO [startup.py:96] non-default args: {'model_tag': 'openai/gpt-oss-20b', 'api_server_count': 1, 'port': 8001, 'model': 'openai/gpt-oss-20b', 'max_model_len': 20480, 'kv_cache_dtype': 'fp8'}
+70_gptoss.fp8.auto: INFO [rocm.py:946] Found incompatible backend(s) [ROCM_ATTN, TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_AITER_UNIFIED_ATTN out of potential backends: ['ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_gptoss.fp8.auto: INFO [rocm.py:946] Found incompatible backend(s) [ROCM_ATTN, TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_AITER_UNIFIED_ATTN out of potential backends: ['ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_gptoss.fp8.auto: INFO [utils.py:486] Backends selected for GptOssForCausalLM (openai/gpt-oss-20b):
+70_graniteh.base.auto: INFO [startup.py:96] non-default args: {'model_tag': 'ibm-granite/granite-4.0-h-tiny', 'api_server_count': 1, 'port': 8001, 'model': 'ibm-granite/granite-4.0-h-tiny', 'max_model_len': 20480}
+70_graniteh.base.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_graniteh.base.auto: INFO [utils.py:486] Backends selected for GraniteMoeHybridForCausalLM (ibm-granite/granite-4.0-h-tiny):
+70_graniteh.base.auto: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_graniteh.fp8.auto: INFO [startup.py:96] non-default args: {'model_tag': 'ibm-granite/granite-4.0-h-tiny', 'api_server_count': 1, 'port': 8001, 'model': 'ibm-granite/granite-4.0-h-tiny', 'max_model_len': 20480, 'kv_cache_dtype': 'fp8'}
+70_graniteh.fp8.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_graniteh.fp8.auto: INFO [utils.py:486] Backends selected for GraniteMoeHybridForCausalLM (ibm-granite/granite-4.0-h-tiny):
+70_graniteh.fp8.auto: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_graniteh.fp8.ROCM_AITER_UNIFIED_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'ibm-granite/granite-4.0-h-tiny', 'api_server_count': 1, 'port': 8001, 'model': 'ibm-granite/granite-4.0-h-tiny', 'max_model_len': 20480, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'kv_cache_dtype': 'fp8'}
+70_graniteh.fp8.ROCM_AITER_UNIFIED_ATTN: INFO [utils.py:486] Backends selected for GraniteMoeHybridForCausalLM (ibm-granite/granite-4.0-h-tiny):
+70_llama70.fp8.auto: INFO [startup.py:96] non-default args: {'model_tag': 'amd/Llama-3.3-70B-Instruct-FP8-KV', 'api_server_count': 1, 'port': 8001, 'model': 'amd/Llama-3.3-70B-Instruct-FP8-KV', 'max_model_len': 20480, 'kv_cache_dtype': 'fp8'}
+70_llama70.fp8.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_llama70.fp8.auto: INFO [utils.py:486] Backends selected for TransformersForCausalLM (amd/Llama-3.3-70B-Instruct-FP8-KV):
+70_llama70.fp8.auto: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_llama70.fp8.ROCM_AITER_UNIFIED_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'amd/Llama-3.3-70B-Instruct-FP8-KV', 'api_server_count': 1, 'port': 8001, 'model': 'amd/Llama-3.3-70B-Instruct-FP8-KV', 'max_model_len': 20480, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'kv_cache_dtype': 'fp8'}
+70_llama70.fp8.ROCM_AITER_UNIFIED_ATTN: INFO [utils.py:486] Backends selected for TransformersForCausalLM (amd/Llama-3.3-70B-Instruct-FP8-KV):
+70_ministral.base.auto: INFO [startup.py:96] non-default args: {'model_tag': 'mistralai/Ministral-8B-Instruct-2410', 'port': 8001, 'model': 'mistralai/Ministral-8B-Instruct-2410', 'max_model_len': 20480}
+70_ministral.base.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_ministral.base.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_ministral.base.auto: INFO [utils.py:486] Backends selected for MistralForCausalLM (mistralai/Ministral-8B-Instruct-2410):
+70_ministral.base.auto: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_ministral.base.ROCM_AITER_UNIFIED_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'mistralai/Ministral-8B-Instruct-2410', 'port': 8001, 'model': 'mistralai/Ministral-8B-Instruct-2410', 'max_model_len': 20480, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN'}
+70_ministral.base.ROCM_AITER_UNIFIED_ATTN: INFO [utils.py:486] Backends selected for MistralForCausalLM (mistralai/Ministral-8B-Instruct-2410):
+70_ministral.fp8.auto: INFO [startup.py:96] non-default args: {'model_tag': 'mistralai/Ministral-8B-Instruct-2410', 'port': 8001, 'model': 'mistralai/Ministral-8B-Instruct-2410', 'max_model_len': 20480, 'kv_cache_dtype': 'fp8'}
+70_ministral.fp8.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_ministral.fp8.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_ministral.fp8.auto: INFO [utils.py:486] Backends selected for MistralForCausalLM (mistralai/Ministral-8B-Instruct-2410):
+70_ministral.fp8.auto: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_qwen3.base.aiter_env: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480}
+70_qwen3.base.aiter_env: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_FA', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_qwen3.base.aiter_env: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.base.aiter_env: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_qwen3.base.auto: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480}
+70_qwen3.base.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_qwen3.base.auto: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.base.auto: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_qwen3.base.ROCM_AITER_FA: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'attention_backend': 'ROCM_AITER_FA'}
+70_qwen3.base.ROCM_AITER_FA: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.base.ROCM_AITER_UNIFIED_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN'}
+70_qwen3.base.ROCM_AITER_UNIFIED_ATTN: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.base.TRITON_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'attention_backend': 'TRITON_ATTN'}
+70_qwen3.base.TRITON_ATTN: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.fp8.aiter_env: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'kv_cache_dtype': 'fp8'}
+70_qwen3.fp8.aiter_env: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_FA', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_qwen3.fp8.aiter_env: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.fp8.aiter_env: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_qwen3.fp8.auto: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'kv_cache_dtype': 'fp8'}
+70_qwen3.fp8.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_qwen3.fp8.auto: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.fp8.auto: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_qwen3.fp8.ROCM_AITER_FA: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'attention_backend': 'ROCM_AITER_FA', 'kv_cache_dtype': 'fp8'}
+70_qwen3.fp8.ROCM_AITER_FA: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.fp8.ROCM_AITER_UNIFIED_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'kv_cache_dtype': 'fp8'}
+70_qwen3.fp8.ROCM_AITER_UNIFIED_ATTN: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.fp8.TRITON_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'attention_backend': 'TRITON_ATTN', 'kv_cache_dtype': 'fp8'}
+70_qwen3.fp8.TRITON_ATTN: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.fp8spec.auto: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'kv_cache_dtype': 'fp8', 'speculative_config': {'method': 'ngram', 'num_speculative_tokens': 3, 'prompt_lookup_max': 4}}
+70_qwen3.fp8spec.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_qwen3.fp8spec.auto: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.fp8spec.auto: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_qwen3.fp8spec.ROCM_AITER_UNIFIED_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'kv_cache_dtype': 'fp8', 'speculative_config': {'method': 'ngram', 'num_speculative_tokens': 3,
+70_qwen3.fp8spec.ROCM_AITER_UNIFIED_ATTN: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.noprefix.auto: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'enable_prefix_caching': False}
+70_qwen3.noprefix.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_qwen3.noprefix.auto: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.noprefix.auto: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_qwen3.spec.auto: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'speculative_config': {'method': 'ngram', 'num_speculative_tokens': 3, 'prompt_lookup_max': 4}}
+70_qwen3.spec.auto: INFO [rocm.py:946] Found incompatible backend(s) [TURBOQUANT, ROCM_OCTAVE, ULTRAQUANT] with decoder. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'ROCM_AITER_UNIFIED_ATTN', 'TRITON_ATTN'].
+70_qwen3.spec.auto: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.spec.auto: INFO [interface.py:823] Setting kv cache block size to 16 for ROCM_ATTN backend(s).
+70_qwen3.spec.ROCM_AITER_UNIFIED_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'attention_backend': 'ROCM_AITER_UNIFIED_ATTN', 'speculative_config': {'method': 'ngram', 'num_speculative_tokens': 3, 'prompt_lookup_max': 4}}
+70_qwen3.spec.ROCM_AITER_UNIFIED_ATTN: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):
+70_qwen3.spec.TRITON_ATTN: INFO [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen3-8B', 'api_server_count': 1, 'port': 8001, 'model': 'Qwen/Qwen3-8B', 'max_model_len': 20480, 'attention_backend': 'TRITON_ATTN', 'speculative_config': {'method': 'ngram', 'num_speculative_tokens': 3, 'prompt_lookup_max': 4}}
+70_qwen3.spec.TRITON_ATTN: INFO [utils.py:486] Backends selected for Qwen3ForCausalLM (Qwen/Qwen3-8B):

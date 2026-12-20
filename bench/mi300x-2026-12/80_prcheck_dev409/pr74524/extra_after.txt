@@ -1,0 +1,10 @@
+[aiter] import [module_aiter_core] under /usr/local/lib/python3.14/dist-packages/aiter/jit/module_aiter_core.so
+W1220 01:19:22.741822  179460 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 1231996464 (priority and CU-mask from the descriptor are not preserved)
+EXTRA_INFO phase=after arch=gfx942 _ON_GFX942=True aiter_enabled=True
+EXTRA 1024x8192_causal direct_true_us=166.4 direct_false_us=162.6 speedup=1.024x wrapper_us=167.1 inwin_maxdiff=0
+EXTRA 1024x32768_causal direct_true_us=453.0 direct_false_us=439.8 speedup=1.030x wrapper_us=432.1 inwin_maxdiff=0
+EXTRA 1024x32768_4packed direct_true_us=196.0 direct_false_us=175.1 speedup=1.120x wrapper_us=177.9 inwin_maxdiff=0
+EXTRA 1024x65536_4packed direct_true_us=297.4 direct_false_us=272.2 speedup=1.093x wrapper_us=270.7 inwin_maxdiff=0
+EXTRA 2048x8192_8packed direct_true_us=109.9 direct_false_us=92.7 speedup=1.185x wrapper_us=96.0 inwin_maxdiff=0
+EXTRA 1024x131072_causal direct_true_us=1546.5 direct_false_us=1520.9 speedup=1.017x wrapper_us=1521.7 inwin_maxdiff=0
+EXTRA_DONE

@@ -1,0 +1,195 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /shared-docker/65-amd-droplet-battery/69_pr70448_gfx942/tests_pr
+plugins: asyncio-1.4.0, anyio-4.14.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items / 3 deselected / 2 selected
+
+tests/kernels/attention/test_rocm_aiter_mla_op_registration.py::test_sparse_attn_indexer_registers_without_aiter FAILED [ 50%]
+tests/kernels/attention/test_rocm_aiter_mla_op_registration.py::test_sparse_attn_indexer_forward_hip_dispatches_without_aiter FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_sparse_attn_indexer_registers_without_aiter _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x789ddc12b820>
+
+    def test_sparse_attn_indexer_registers_without_aiter(monkeypatch) -> None:
+        """`rocm_aiter_sparse_attn_indexer` registers on ROCm even without AITER."""
+        import vllm._aiter_ops as aiter_ops_mod
+    
+        registered: list[str] = []
+    
+        def fake_register(*, op_name, **kwargs):
+            registered.append(op_name)
+    
+        monkeypatch.setattr(aiter_ops_mod, "_OPS_REGISTERED", False)
+        monkeypatch.setattr(aiter_ops_mod, "is_aiter_found_and_supported", lambda: False)
+        monkeypatch.setattr(
+            aiter_ops_mod, "is_aiter_found_and_supported_on_rdna", lambda: False
+        )
+        monkeypatch.setattr(aiter_ops_mod, "direct_register_custom_op", fake_register)
+    
+        aiter_ops_mod.rocm_aiter_ops.register_ops_once()
+>       assert registered == ["rocm_aiter_sparse_attn_indexer"]
+E       AssertionError: assert [] == ['rocm_aiter_...attn_indexer']
+E         
+E         Right contains one more item: 'rocm_aiter_sparse_attn_indexer'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'rocm_aiter_sparse_attn_indexer',
+E         - ]
+
+tests/kernels/attention/test_rocm_aiter_mla_op_registration.py:147: AssertionError
+________ test_sparse_attn_indexer_forward_hip_dispatches_without_aiter _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x789b2ee4e780>
+
+    def test_sparse_attn_indexer_forward_hip_dispatches_without_aiter(monkeypatch) -> None:
+        """`SparseAttnIndexer.forward_hip` dispatches on non-AITER ROCm GPUs."""
+        from types import SimpleNamespace
+    
+        from vllm._aiter_ops import rocm_aiter_ops
+        from vllm.model_executor.layers.sparse_attn_indexer import SparseAttnIndexer
+    
+        expected = torch.empty((2, 4), dtype=torch.int32)
+        captured: dict[str, object] = {}
+    
+        def fake_indexer_op(*args, **kwargs):
+            captured["args"] = args
+            captured["kwargs"] = kwargs
+            return expected
+    
+        monkeypatch.setattr(rocm_aiter_ops, "is_enabled", lambda: False)
+        monkeypatch.setattr(rocm_aiter_ops, "is_rdna_aiter_enabled", lambda: False)
+        monkeypatch.setattr(
+            torch.ops.vllm, "rocm_aiter_sparse_attn_indexer", fake_indexer_op, raising=False
+        )
+    
+        indexer = object.__new__(SparseAttnIndexer)
+        indexer.use_fp4_cache = False
+        indexer.k_cache = SimpleNamespace(prefix="layer.0.indexer", kv_cache=torch.empty(1))
+        indexer.quant_block_size = 128
+        indexer.scale_fmt = "ue8m0"
+        indexer.topk_tokens = 4
+        indexer.head_dim = 128
+        indexer.max_model_len = 1024
+        indexer.max_total_seq_len = 1024
+        indexer.topk_indices_buffer = expected
+        indexer.skip_k_cache_insert = False
+        indexer.compress_ratio = 1
+        indexer.candidate_blocks = None
+        indexer.candidate_block_size = 0
+        indexer.candidate_write = False
+        indexer.use_pcp = False
+        indexer.pcp_shard_decode_requests = False
+        indexer.cache_layout = None
+        indexer.dcp_rank = 0
+        indexer.dcp_world_size = 1
+        indexer._parallel_config = SimpleNamespace(cp_kv_cache_interleave_size=1)
+    
+        hidden = torch.empty((2, 8))
+        q_quant = torch.empty((2, 4, 128))
+        k = torch.empty((2, 128))
+        weights = torch.empty((2, 4))
+    
+>       out = SparseAttnIndexer.forward_hip(indexer, hidden, q_quant, k, weights)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/attention/test_rocm_aiter_mla_op_registration.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'SparseAttnIndexer' object has no attribute '_modules'") raised in repr()] SparseAttnIndexer object at 0x789b2e9f0980>
+hidden_states = tensor([[5.8625e-15, 0.0000e+00, 1.4299e-14, 0.0000e+00, 8.9683e-44, 0.0000e+00,
+         6.7262e-44, 0.0000e+00],
+        [5.8625e-15, 0.0000e+00, 6.7676e-11, 4.3265e-41, 0.0000e+00, 0.0000e+00,
+         0.0000e+00, 0.0000e+00]])
+q_quant = tensor([[[1.8882e-23, 0.0000e+00, 1.8882e-23,  ..., 0.0000e+00,
+          1.6501e+19, 4.4166e+21],
+         [1.4298e-1...e+00, 0.0000e+00],
+         [0.0000e+00, 0.0000e+00, 0.0000e+00,  ..., 0.0000e+00,
+          0.0000e+00, 0.0000e+00]]])
+k = tensor([[0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+         0., ... 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+         0., 0., 0., 0., 0., 0., 0., 0.]])
+weights = tensor([[1.4130e-14, 0.0000e+00, 1.4297e-14, 0.0000e+00],
+        [8.9683e-44, 0.0000e+00, 6.7262e-44, 0.0000e+00]])
+
+    def forward_hip(
+        self,
+        hidden_states: torch.Tensor,
+        q_quant: torch.Tensor | tuple[torch.Tensor, torch.Tensor],
+        k: torch.Tensor | None,
+        weights: torch.Tensor,
+    ):
+        assert not self.use_fp4_cache, "AMD platform doesn't support fp4 cache yet"
+        assert isinstance(q_quant, torch.Tensor), (
+            "AMD sparse_attn_indexer expects a single FP8 q_quant tensor"
+        )
+        from vllm.platforms.rocm import on_gfx950
+    
+        if (
+            rocm_aiter_ops.is_enabled()
+            or rocm_aiter_ops.is_rdna_aiter_enabled()
+            # The so-called AITER sparse indexer op has a native gfx950 path:
+            # its cache insert, MQA logits, and top-k fallbacks are implemented
+            # by local Triton/C++ kernels and do not require the aiter package.
+            or on_gfx950()
+        ):
+            return torch.ops.vllm.rocm_aiter_sparse_attn_indexer(
+                hidden_states,
+                _encode_layer_name(self.k_cache.prefix),
+                self.k_cache.kv_cache,
+                q_quant,
+                k,
+                weights,
+                self.quant_block_size,
+                self.scale_fmt,
+                self.topk_tokens,
+                self.head_dim,
+                self.max_model_len,
+                self.max_total_seq_len,
+                self.topk_indices_buffer,
+                skip_k_cache_insert=self.skip_k_cache_insert,
+                compress_ratio=self.compress_ratio,
+                candidate_blocks=self.candidate_blocks,
+                candidate_block_size=self.candidate_block_size,
+                candidate_write=self.candidate_write,
+                use_pcp=self.use_pcp,
+                pcp_shard_decode_requests=self.pcp_shard_decode_requests,
+                cache_layout=self.cache_layout,
+                dcp_rank=self.dcp_rank,
+                dcp_world_size=self.dcp_world_size,
+                cp_interleave=self._parallel_config.cp_kv_cache_interleave_size,
+            )
+>       raise RuntimeError(
+            "Sparse attention indexer ROCm path requires AITER or a supported "
+            "native architecture (gfx950)."
+        )
+E       RuntimeError: Sparse attention indexer ROCm path requires AITER or a supported native architecture (gfx950).
+
+/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/sparse_attn_indexer.py:1736: RuntimeError
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/kernels/attention/test_rocm_aiter_mla_op_registration.py::test_sparse_attn_indexer_registers_without_aiter
+FAILED tests/kernels/attention/test_rocm_aiter_mla_op_registration.py::test_sparse_attn_indexer_forward_hip_dispatches_without_aiter
+================= 2 failed, 3 deselected, 3 warnings in 5.40s ==================

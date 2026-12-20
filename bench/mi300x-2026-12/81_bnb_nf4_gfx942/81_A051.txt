@@ -1,0 +1,10 @@
+No prebuilt binary for ROCm 7.16, loading ROCm 7.15 instead. Set BNB_ROCM_VERSION to override.
+R81 A051 env {"python": "3.14.10", "torch": "2.14.0+rocm10.1.0", "hip": "7.16.26385", "bnb": "0.51.0", "BNB_ROCM_VERSION": "", "gpu": "AMD Instinct MI300X VF", "arch": "gfx942", "cus": 304, "lib_class": "CudaBNBNativeLibrary", "lib_file": "libbitsandbytes_rocm715.so", "lib_gpu": true}
+W1220 01:10:59.161542  174969 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 375536992 (priority and CU-mask from the descriptor are not preserved)
+MatMul8bitLt: inputs will be cast from torch.bfloat16 to float16 during quantization
+R81 A051 issue_repro {"nf4_cs1": 0.09228515625, "nf4_cs0": 0.09228515625, "int8": 0.01263427734375, "path_M4_bf16": "fused"}
+R81 A051 repro_2087 {"dequant_relL1": 0.09130859375, "linear4bit_relL1": 0.08935546875, "path_M8_bf16": "dequant"}
+gemm_4bit: inner dimension K=1000 of weight shape (768, 1000) is not a multiple of blocksize=64, falling back to slower implementation.
+gemm_4bit: inner dimension K=1000 of weight shape (768, 1000) is not a multiple of blocksize=128, falling back to slower implementation.
+gemm_4bit: inner dimension K=1000 of weight shape (768, 1000) is not a multiple of blocksize=256, falling back to slower implementation.
+R81 A051 SUMMARY cases=864 {'OK': 864, 'WARN': 0, 'FAIL': 0, 'ERR': 0} worst={"N": 4096, "K": 4096, "dtype": "bf16", "quant": "nf4", "blocksize": 256, "double_quant": true, "M": 2, "path": "fused", "quant_err": 0.09861861914396286, "rel": 0.0030281522776931524, "corr": 0.9999956488609314, "rel_vs_orig": 0.0976618230342865, "status": "OK"} 17.3s

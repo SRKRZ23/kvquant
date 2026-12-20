@@ -1,0 +1,3 @@
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /shared-docker/81_work/venv_A050/bin/python3 -m pip install --upgrade pip
