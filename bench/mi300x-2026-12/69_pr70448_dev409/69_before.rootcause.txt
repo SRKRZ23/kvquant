@@ -1,0 +1,22 @@
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]     return forward_call(*args, **kwargs)
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]   File "/usr/local/lib/python3.14/dist-packages/vllm/models/mistral/amd/indexer.py", line 270, in forward
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]     return self.indexer_op(hidden_states, q_fp8, k, weights)
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]   File "/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]     return forward_call(*args, **kwargs)
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]   File "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/custom_op.py", line 134, in forward
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]     return self._forward_method(*args, **kwargs)
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]   File "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/sparse_attn_indexer.py", line 1736, in forward_hip
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]     raise RuntimeError(
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]     ...<2 lines>...
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831]     )
+(EngineCore pid=115299) ERROR 12-19 16:38:21 [core.py:1831] RuntimeError: Sparse attention indexer ROCm path requires AITER or a supported native architecture (gfx950).
+Process EngineCore:
+Traceback (most recent call last):
