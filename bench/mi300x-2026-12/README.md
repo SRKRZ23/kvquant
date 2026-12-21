@@ -26,6 +26,10 @@ vllm 0.35.0rc1.dev597+g2ef14f90f, torch 2.14.0+rocm10.1.0. Benchmarks are `vllm 
 | `70_readiness_dev409/` | 2026-12-19: MI300X readiness gate on nightly 0.36.0rc1.dev409: 36 serving cells (6 models x attention backends x bf16 / fp8 KV / ngram spec decode), GSM8K 500, TPOT c1, throughput c32, prefix-cache repeat, needle; 27 of 71 MI300 CI shards; backend picks from the server logs (`70_backend_picks.txt`) | vllm-project/vllm#61433 |
 | `80_prcheck_dev409/` | 2026-12-19: PR tests before/after on gfx942 for #74524 (with an fp8_mqa_logits microbench, `bench_74524.py`) and #75553 | vllm-project/vllm#74524, #75553 |
 | `81_bnb_nf4_gfx942/` | 2026-12-19: bitsandbytes NF4/FP4 Linear4bit on MI300X, 1728 cases per arm, 0.50.2 and 0.51.0: no reproduction of #2160 on gfx942 | bitsandbytes-foundation/bitsandbytes#2160 |
+| `89_dsv2_fp8kv_dev432/` | 2026-12-21: DeepSeek-V2-Lite-Chat fp8 vs bf16 KV, GSM8K 1,319 x 3 runs per cell on TRITON_MLA and ROCM_AITER_MLA, paired bootstrap CI: no significant drop (-1.11 pp [-2.55, +0.33] and +0.40 pp [-1.16, +1.90]); the -4.2 pp in 70 was one run of 500 | AMD dev community t/11163 |
+| `90_pr70443_longprefill_dev432/` | 2026-12-21: vLLM PRs #70448 + #70443 on gfx942, Mistral-Large-4 dummy weights (2 layers), prompts of 4.5K/16K/32K tokens with AITER off/on: no OOM in any arm, 32K request 0.98 s with #70448 alone vs 0.42 s with both | vllm-project/vllm#70443 |
+| `80_prcheck_dev432/` | 2026-12-21: PR tests before/after on gfx942 for #70443 and #74310, with a Qwen2.5-7B serve bench for #74310 (backend ROCM_ATTN -> ROCM_AITER_FA, throughput unchanged) | vllm-project/vllm#70443, #74310 |
+| `88_aiter_int32_dev432/` | 2026-12-21: AITER standalone repros on MI300X: Triton rope_cached_thd_positions_offsets_2c_fwd_inplace and gemm_a8w8_blockscale memory-fault exactly above 2^31 elements (bpreshuffle variant fine); topk_softmax_asm aborts the process for 10/12 configs | ROCm/aiter |
 
 Notes:
 - `10_fp8_plain_*` files were produced by a run labelled `fp8skip0` whose skip-layers flag was not applied

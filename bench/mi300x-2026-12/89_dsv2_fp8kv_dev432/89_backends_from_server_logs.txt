@@ -1,0 +1,24 @@
+== base_triton
+Backends selected for DeepseekV2ForCausalLM (deepseek-ai/DeepSeek-V2-Lite-Chat):
+  layer     | count | backend                  | modules
+  attention |    27 | TRITON_MLA               | model.layers.[0-26].self_attn.mla_attn.mla_attn
+| model.embed_tokens, model.layers.[0-26].self_attn.{kv_a_proj_with_mqa,q_proj,kv_b_proj,o_proj}, model.layers.[0].mlp.{gate_up_proj,down_proj}, model.layers.[1-26].mlp.gate, model.layers.[1-26].mlp.shared_experts.{gate_up_proj,down_proj}, lm_head
+kv_cache_dtype=auto
+== fp8_triton
+Backends selected for DeepseekV2ForCausalLM (deepseek-ai/DeepSeek-V2-Lite-Chat):
+  layer     | count | backend                   | modules
+| model.layers.[0-26].self_attn.mla_attn.mla_attn
+ | model.embed_tokens, model.layers.[0-26].self_attn.{kv_a_proj_with_mqa,q_proj,kv_b_proj,o_proj}, model.layers.[0].mlp.{gate_up_proj,down_proj}, model.layers.[1-26].mlp.gate, model.layers.[1-26].mlp.shared_experts.{gate_up_proj,down_proj}, lm_head
+kv_cache_dtype=fp8
+== base_aiter
+Backends selected for DeepseekV2ForCausalLM (deepseek-ai/DeepSeek-V2-Lite-Chat):
+  layer     | count | backend                  | modules
+  attention |    27 | ROCM_AITER_MLA           | model.layers.[0-26].self_attn.mla_attn.mla_attn
+| model.embed_tokens, model.layers.[0-26].self_attn.{kv_a_proj_with_mqa,q_proj,kv_b_proj,o_proj}, model.layers.[0].mlp.{gate_up_proj,down_proj}, model.layers.[1-26].mlp.gate, model.layers.[1-26].mlp.shared_experts.{gate_up_proj,down_proj}, lm_head
+kv_cache_dtype=auto
+== fp8_aiter
+Backends selected for DeepseekV2ForCausalLM (deepseek-ai/DeepSeek-V2-Lite-Chat):
+  layer     | count | backend                       | modules
+| model.layers.[0-26].self_attn.mla_attn.mla_attn
+     | model.embed_tokens, model.layers.[0-26].self_attn.{kv_a_proj_with_mqa,q_proj,kv_b_proj,o_proj}, model.layers.[0].mlp.{gate_up_proj,down_proj}, model.layers.[1-26].mlp.gate, model.layers.[1-26].mlp.shared_experts.{gate_up_proj,down_proj}, lm_head
+kv_cache_dtype=fp8

@@ -1,0 +1,40 @@
+model_executor/kernels/linear/mxfp8/aiter.py:109:        out = rocm_aiter_ops.gemm_a8w8_blockscale_bpreshuffle(
+model_executor/kernels/linear/mxfp8/rocm_block32_gemm.py:896:    from aiter import gemm_a8w8_blockscale_bpreshuffle
+model_executor/kernels/linear/mxfp8/rocm_block32_gemm.py:902:        gemm_a8w8_blockscale_bpreshuffle(
+model_executor/kernels/linear/fp8/aiter.py:578:            gemm_a8w8_blockscale_op = (
+model_executor/kernels/linear/fp8/aiter.py:579:                rocm_aiter_ops.triton_gemm_a8w8_blockscale_preshuffle
+model_executor/kernels/linear/fp8/aiter.py:582:            gemm_a8w8_blockscale_op = rocm_aiter_ops.triton_gemm_a8w8_blockscale
+model_executor/kernels/linear/fp8/aiter.py:584:            gemm_a8w8_blockscale_op = rocm_aiter_ops.gemm_a8w8_blockscale
+model_executor/kernels/linear/fp8/aiter.py:586:        return gemm_a8w8_blockscale_op(
+_aiter_ops.py:1187:def _rocm_aiter_triton_gemm_a8w8_blockscale_impl(
+_aiter_ops.py:1194:    from aiter.ops.triton.gemm_a8w8_blockscale import gemm_a8w8_blockscale
+_aiter_ops.py:1196:    return gemm_a8w8_blockscale(A, B, As, Bs, dtype=output_dtype)
+_aiter_ops.py:1199:def _rocm_aiter_triton_gemm_a8w8_blockscale_fake(
+_aiter_ops.py:1295:def _rocm_aiter_triton_gemm_a8w8_blockscale_preshuffle_impl(
+_aiter_ops.py:1302:    from aiter.ops.triton.gemm_a8w8_blockscale import gemm_a8w8_blockscale_preshuffle
+_aiter_ops.py:1305:    return gemm_a8w8_blockscale_preshuffle(
+_aiter_ops.py:1318:def _rocm_aiter_triton_gemm_a8w8_blockscale_preshuffle_fake(
+_aiter_ops.py:1328:def _rocm_aiter_gemm_a8w8_blockscale_impl(
+_aiter_ops.py:1335:    from aiter import gemm_a8w8_blockscale
+_aiter_ops.py:1337:    return gemm_a8w8_blockscale(A, B, As, Bs, dtype=output_dtype)
+_aiter_ops.py:1340:def _rocm_aiter_gemm_a8w8_blockscale_fake(
+_aiter_ops.py:1353:def _rocm_aiter_gemm_a8w8_blockscale_bpreshuffle_impl(
+_aiter_ops.py:1360:    from aiter import gemm_a8w8_blockscale_bpreshuffle
+_aiter_ops.py:1363:    return gemm_a8w8_blockscale_bpreshuffle(A, B, As, Bs, dtype=output_dtype)
+_aiter_ops.py:1366:def _rocm_aiter_gemm_a8w8_blockscale_bpreshuffle_fake(
+_aiter_ops.py:2202:        rope_cached_thd_positions_offsets_2c_fwd_inplace,
+_aiter_ops.py:2217:    rope_cached_thd_positions_offsets_2c_fwd_inplace(
+_aiter_ops.py:2506:        - GEMM operations: gemm_a8w8, gemm_a8w8_blockscale
+_aiter_ops.py:2511:        - Triton ops: triton_rotary_embed, triton_fp8_bmm, triton_gemm_a8w8_blockscale
+_aiter_ops.py:3792:                op_name="rocm_aiter_triton_gemm_a8w8_blockscale",
+_aiter_ops.py:3793:                op_func=_rocm_aiter_triton_gemm_a8w8_blockscale_impl,
+_aiter_ops.py:3794:                fake_impl=_rocm_aiter_triton_gemm_a8w8_blockscale_fake,
+_aiter_ops.py:3810:                op_name="rocm_aiter_triton_gemm_a8w8_blockscale_preshuffle",
+_aiter_ops.py:3811:                op_func=_rocm_aiter_triton_gemm_a8w8_blockscale_preshuffle_impl,
+_aiter_ops.py:3812:                fake_impl=_rocm_aiter_triton_gemm_a8w8_blockscale_preshuffle_fake,
+_aiter_ops.py:3816:                op_name="rocm_aiter_gemm_a8w8_blockscale",
+_aiter_ops.py:3817:                op_func=_rocm_aiter_gemm_a8w8_blockscale_impl,
+_aiter_ops.py:3818:                fake_impl=_rocm_aiter_gemm_a8w8_blockscale_fake,
+_aiter_ops.py:3822:                op_name="rocm_aiter_gemm_a8w8_blockscale_bpreshuffle",
+_aiter_ops.py:3823:                op_func=_rocm_aiter_gemm_a8w8_blockscale_bpreshuffle_impl,
+_aiter_ops.py:3824:                fake_impl=_rocm_aiter_gemm_a8w8_blockscale_bpreshuffle_fake,

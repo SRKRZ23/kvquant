@@ -1,0 +1,2 @@
+restore check #70448: clean (diff applies again)
+restore check #70443: clean (diff applies again)

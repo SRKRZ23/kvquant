@@ -1,0 +1,2 @@
+vllm 0.36.0rc1.dev432+g4e761c0cd torch 2.14.0+rocm10.1.0
+gfx942

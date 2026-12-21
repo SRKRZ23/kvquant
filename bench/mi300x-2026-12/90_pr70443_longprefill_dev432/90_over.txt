@@ -1,0 +1,2 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+# mistralai/Mistral-Large-4-1T-A52B: layers 72 -> 2 (config key text_config); sliced ['indexer_types', 'kv_source_layers', 'layer_types', 'mlp_layer_types', 'no_rope_layers']; quant=fp8
