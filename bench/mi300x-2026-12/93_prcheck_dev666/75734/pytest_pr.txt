@@ -1,0 +1,33 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...........                                                              [100%]
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/kernels/moe/test_rocm_int4_moe_m1.py::test_bitwise[ids_dtype0-normal]
+tests/kernels/moe/test_rocm_int4_moe_m1.py::test_bitwise[ids_dtype0-normal]
+tests/kernels/moe/test_rocm_int4_moe_m1.py::test_bitwise[ids_dtype0-normal]
+tests/kernels/moe/test_rocm_int4_moe_m1.py::test_bitwise[ids_dtype0-normal]
+tests/kernels/moe/test_rocm_int4_moe_m1.py::test_falls_back
+tests/kernels/moe/test_rocm_int4_moe_m1.py::test_falls_back
+tests/kernels/moe/test_rocm_int4_moe_m1.py::test_falls_back
+tests/kernels/moe/test_rocm_int4_moe_m1.py::test_falls_back
+  /usr/local/lib/python3.14/dist-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 11 warnings in 3.83s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

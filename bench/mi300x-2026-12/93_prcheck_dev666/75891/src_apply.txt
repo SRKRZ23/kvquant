@@ -1,0 +1,5 @@
+patching file vllm/envs.py
+Hunk #2 succeeded at 1554 (offset 3 lines).
+patching file vllm/v1/attention/backends/mla/rocm_aiter_mla.py
+patching file vllm/v1/attention/backends/mla/rocm_kernels/mla_decode_prep_gfx942.co
+patching file vllm/v1/attention/backends/mla/rocm_mla_decode_prep.py

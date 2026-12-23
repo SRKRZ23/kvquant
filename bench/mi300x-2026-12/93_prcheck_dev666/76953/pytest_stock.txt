@@ -1,0 +1,198 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
++++++++++++++++++++++++++++++++++++ Timeout ++++++++++++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Captured stderr ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+W1223 07:53:27.845400     185 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 610205168 (priority and CU-mask from the descriptor are not preserved)
+~~~~~~~~~~~~~~~~~~~~~ Stack of Thread-2 (124049063163456) ~~~~~~~~~~~~~~~~~~~~~~
+  File "/usr/lib/python3.14/threading.py", line 1045, in _bootstrap
+    self._bootstrap_inner()
+  File "/usr/lib/python3.14/threading.py", line 1083, in _bootstrap_inner
+    self._context.run(self.run)
+  File "/usr/local/lib/python3.14/dist-packages/tqdm/_monitor.py", line 60, in run
+    self.was_killed.wait(self.sleep_interval)
+  File "/usr/lib/python3.14/threading.py", line 671, in wait
+    signaled = self._cond.wait(timeout)
+  File "/usr/lib/python3.14/threading.py", line 376, in wait
+    gotit = waiter.acquire(True, timeout)
+~~~~~~~~~~~~~~~~~~~~ Stack of MainThread (124095825139520) ~~~~~~~~~~~~~~~~~~~~~
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.14/dist-packages/pytest/__main__.py", line 9, in <module>
+    raise SystemExit(_console_main())
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/config/__init__.py", line 286, in _console_main
+    code = _main(prog=_get_prog_name(sys.argv))
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/config/__init__.py", line 262, in _main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/main.py", line 380, in pytest_cmdline_main
+    return wrap_session(config, _main)
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/main.py", line 333, in wrap_session
+    session.exitstatus = doit(config, session) or 0
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/main.py", line 387, in _main
+    config.hook.pytest_runtestloop(session=session)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/main.py", line 411, in pytest_runtestloop
+    item.config.hook.pytest_runtest_protocol(item=item, nextitem=nextitem)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/runner.py", line 118, in pytest_runtest_protocol
+    runtestprotocol(item, nextitem=nextitem)
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/runner.py", line 139, in runtestprotocol
+    reports.append(call_and_report(item, "call", log))
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/runner.py", line 249, in call_and_report
+    call = CallInfo.from_call(
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/runner.py", line 361, in from_call
+    result: TResult | None = func()
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/runner.py", line 250, in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/runner.py", line 184, in pytest_runtest_call
+    item.runtest()
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/python.py", line 1798, in runtest
+    self.ihook.pytest_pyfunc_call(pyfuncitem=self)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/usr/local/lib/python3.14/dist-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/usr/local/lib/python3.14/dist-packages/_pytest/python.py", line 187, in pytest_pyfunc_call
+    result = testfunction(**testargs)
+  File "/tmp/vt/tests/kernels/moe/test_grouped_topk.py", line 335, in test_grouped_topk_single_group_compiles_on_rocm
+    weights, ids = router._compute_routing(logits[:, :0], logits, torch.int32)
+  File "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/fused_moe/router/grouped_topk_router.py", line 363, in _compute_routing
+    topk_weights, topk_ids = grouped_topk_impl(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/eval_frame.py", line 1261, in compile_wrapper
+    result = fn(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 2649, in __call__
+    result = self._torchdynamo_orig_backend(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 2333, in __call__
+    result = self._inner_convert(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 778, in __call__
+    result = _compile(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 2116, in _compile
+    guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_utils_internal.py", line 114, in wrapper_function
+    return function(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+    result = _compile_inner(code, one_graph, hooks)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+    dynamo_output = compile_frame(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+    bytecode, tracer_output = transform_code_object(code, transform)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+    tracer_output = transformations(instructions, code_options)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 1569, in transform
+    tracer_output = trace_frame(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 369, in _fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+    run_tracer()
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+    tracer.run()
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/symbolic_convert.py", line 2094, in run
+    while self.step():
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/symbolic_convert.py", line 1747, in step
+    self.dispatch_table[inst.opcode](self, inst)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/symbolic_convert.py", line 5891, in RETURN_VALUE
+    self._return(inst)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/symbolic_convert.py", line 5864, in _return
+    all_stack_locals_metadata = self.output.compile_subgraph(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+    instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+    compiled_fn = self.call_user_compiler(gm, example_inputs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+    return self._call_user_compiler(gm, example_inputs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+    compiled_fn = compiler_fn(gm, example_inputs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+    compiled_gm = compiler_fn(gm, example_inputs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/__init__.py", line 2905, in __call__
+    return compile_fx(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/compile_fx.py", line 2939, in compile_fx
+    return compile_fx(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+    return _maybe_wrap_and_compile_fx_main(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+    return _compile_fx_main(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/compile_fx.py", line 3309, in _compile_fx_main
+    return dynamo_common.aot_autograd(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/backends/common.py", line 150, in __call__
+    cg = aot_module_simplified(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_functorch/aot_autograd.py", line 1250, in aot_module_simplified
+    compiled_fn, _ = aot_stage2_compile(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 365, in aot_stage2_compile
+    return aot_stage2_inference(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 489, in aot_stage2_inference
+    compiled_fw = _aot_stage2b_inference_compile(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 416, in _aot_stage2b_inference_compile
+    return _aot_stage2b_compile_forward_or_inference(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2843, in _aot_stage2b_compile_forward_or_inference
+    compiled_fw_func = compiler(fw_module, adjusted_flat_args)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_functorch/_aot_autograd/schemas.py", line 1504, in __call__
+    output_code = self.compiler_fn(gm, example_inputs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/compile_fx.py", line 3166, in fw_compiler_base
+    return compile_fx_forward(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/compile_fx.py", line 2753, in compile_fx_forward
+    result = inner_compile(
+  File "/usr/lib/python3.14/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/compile_fx.py", line 919, in compile_fx_inner
+    compiled_graph = wrap_compiler_debug(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_dynamo/repro/after_aot.py", line 325, in debug_wrapper
+    inner_compiled_fn = compiler_fn(gm, example_inputs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/compile_fx.py", line 1169, in _compile_fx_inner
+    mb_compiled_graph = fx_codegen_and_compile(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/compile_fx.py", line 2001, in fx_codegen_and_compile
+    return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/compile_fx.py", line 1749, in codegen_and_compile
+    compiled_module = graph.compile_to_module()
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/graph.py", line 3060, in compile_to_module
+    return self._compile_to_module()
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/graph.py", line 3070, in _compile_to_module
+    mod = self._compile_to_module_lines(wrapper_code)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/graph.py", line 3146, in _compile_to_module_lines
+    mod = PyCodeCache.load_by_key_path(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/codecache.py", line 4820, in load_by_key_path
+    mod = _reload_python_module(key, path, set_sys_modules=set_sys_modules)
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/runtime/compile_tasks.py", line 37, in _reload_python_module
+    exec(code, mod.__dict__, mod.__dict__)
+  File "/tmp/torchinductor_root/jq/cjqvmewcfyf2lkwzugmernemi3wabhfmbsimfhsg56iiebjb2sdp.py", line 202, in <module>
+    triton_per_fused__to_copy_div_gather_sigmoid_sum_3 = async_compile.triton('triton_per_fused__to_copy_div_gather_sigmoid_sum_3', '''
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/async_compile.py", line 584, in triton
+    kernel.precompile(
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 804, in precompile
+    self._precompile_worker()
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 827, in _precompile_worker
+    compile_results.append(self._precompile_config(c))
+  File "/usr/local/lib/python3.14/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 1415, in _precompile_config
+    binary = triton.compile(*compile_args, **compile_kwargs)
+  File "/usr/local/lib/python3.14/dist-packages/triton/compiler/compiler.py", line 327, in compile
+    next_module = compile_ir(module, metadata)
+  File "/usr/local/lib/python3.14/dist-packages/triton/backends/amd/compiler.py", line 592, in <lambda>
+    stages["llir"] = lambda src, metadata: self.make_llir(src, metadata, options)
+  File "/usr/local/lib/python3.14/dist-packages/triton/backends/amd/compiler.py", line 505, in make_llir
+    llvm.optimize_module(llvm_mod, llvm.OPTIMIZE_O3, options.arch, '', [], options.enable_fp_fusion,
++++++++++++++++++++++++++++++++++++ Timeout ++++++++++++++++++++++++++++++++++++

@@ -1,0 +1,6 @@
+patching file vllm/envs.py
+Hunk #2 succeeded at 1554 (offset 3 lines).
+patching file vllm/model_executor/layers/fused_moe/experts/rocm_int4_moe_m1.py
+patching file vllm/model_executor/layers/fused_moe/experts/rocm_kernels/int4_w4a16_moe_m1_gfx942.co
+patching file vllm/model_executor/layers/fused_moe/experts/triton_moe.py
+Hunk #2 succeeded at 932 (offset -8 lines).

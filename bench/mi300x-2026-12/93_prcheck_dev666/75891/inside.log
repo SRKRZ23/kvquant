@@ -1,0 +1,7 @@
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #75891 stock rc=2 16s : 3 warnings, 1 error in 0.11s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+SRC binary vllm/v1/attention/backends/mla/rocm_kernels/mla_decode_prep_gfx942.co fetched from kevinwang-gfx9/vllm@542183012a (11184 B)
+ARM #75891 pr rc=0 25s : 39 passed, 4 warnings in 14.38s

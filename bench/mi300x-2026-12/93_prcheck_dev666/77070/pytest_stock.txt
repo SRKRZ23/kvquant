@@ -1,0 +1,280 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+....FF..                                                                 [100%]
+=================================== FAILURES ===================================
+______ test_online_fp8_moe_keeps_mxfp4_values[fp8_per_channel-mxfp4-256] _______
+
+moe = 'fp8_per_channel'
+source_key = QuantKey(dtype=torch.uint8, scale=ScaleDesc(dtype=torch.uint8, static=True, group_shape=GroupShape(row=1, col=32)), scale2=None, symmetric=True)
+intermediate_size = 256
+default_vllm_config = VllmConfig(model_config=None, cache_config=CacheConfig(block_size=64, user_specified_block_size=False, kv_cache_layout..._transfer_config=None, watchdog_config=WatchdogConfig(timeout=300, check_interval=10, dump_dir=''), shutdown_timeout=0)
+
+    @pytest.mark.parametrize("intermediate_size", [256, 192])
+    @pytest.mark.parametrize("source_key", [kMxfp4Static, None], ids=["mxfp4", "unknown"])
+    @pytest.mark.parametrize("moe", ["fp8_per_block", "fp8_per_channel"])
+    @pytest.mark.skip_global_cleanup
+    @override_parallel_groups(SingleRankGroup())
+    def test_online_fp8_moe_keeps_mxfp4_values(
+        moe, source_key, intermediate_size, default_vllm_config
+    ) -> None:
+        """MXFP4 experts targeted by `fp8_per_block` or `fp8_per_channel` keep every
+        value when the E8M0 scales of a 128x128 block or an output channel span at
+        most 2**14 (113 to 127). A source without a power-of-two weight key takes
+        the regular cast."""
+        block = moe == "fp8_per_block"
+        # Triton keeps the natural weight layout, so values compare directly.
+        default_vllm_config.kernel_config = KernelConfig(moe_backend="triton")
+        quant_config = Mxfp4Config()
+        quant_config.online_quantization_config = OnlineQuantizationConfig(
+            quant_config_args(moe=moe)
+        )
+        num_experts, hidden_size = 3, 256
+        torch.manual_seed(0)
+        with torch.device(DEVICE):
+            layer = FusedMoEFactory(
+                num_experts=num_experts,
+                top_k=2,
+                hidden_size=hidden_size,
+                intermediate_size=intermediate_size,
+                params_dtype=torch.bfloat16,
+                quant_config=quant_config,
+                prefix="model.layers.0.mlp.experts",
+            ).routed_experts
+            method = layer.quant_method
+            assert isinstance(
+                method, Fp8PerBlockOnlineMoEMethod if block else Fp8PtpcOnlineMoEMethod
+            )
+            assert isinstance(method.requantization_source, Mxfp4MoEMethod)
+            assert method.requantization_source.weight_quant_key == kMxfp4Static
+            method.requantization_source.weight_quant_key = source_key
+            _materialize_requantization_source(layer)
+    
+            source = {}
+            for name in ("w13", "w2"):
+                weight = getattr(layer, f"{name}_weight")
+                scale = getattr(layer, f"{name}_weight_scale")
+                weight.data.copy_(torch.randint(0, 256, weight.shape, dtype=torch.uint8))
+                scale.data.copy_(torch.randint(113, 128, scale.shape, dtype=torch.uint8))
+                source[name] = (weight.data.cpu(), scale.data.cpu())
+            method.process_weights_after_loading(layer)
+    
+        for name in ("w13", "w2"):
+            # The source parameters are released once requantized; `fp8_per_channel`
+            # stores its own scales under the source's scale name.
+            scale = getattr(layer, f"{name}_weight_scale", None)
+            assert scale is None if block else scale.dtype == torch.float32
+            weight = getattr(layer, f"{name}_weight")
+            assert weight.dtype == current_platform.fp8_dtype()
+            scale_name = "weight_scale_inv" if block else "weight_scale"
+            scale = getattr(layer, f"{name}_{scale_name}").double().cpu()
+            pow2 = torch.all(torch.frexp(scale).mantissa == 0.5)
+            if source_key is None:
+                assert not pow2
+                continue
+>           assert pow2
+E           assert tensor(False)
+
+tests/quantization/test_online.py:4540: AssertionError
+______ test_online_fp8_moe_keeps_mxfp4_values[fp8_per_channel-mxfp4-192] _______
+
+moe = 'fp8_per_channel'
+source_key = QuantKey(dtype=torch.uint8, scale=ScaleDesc(dtype=torch.uint8, static=True, group_shape=GroupShape(row=1, col=32)), scale2=None, symmetric=True)
+intermediate_size = 192
+default_vllm_config = VllmConfig(model_config=None, cache_config=CacheConfig(block_size=64, user_specified_block_size=False, kv_cache_layout..._transfer_config=None, watchdog_config=WatchdogConfig(timeout=300, check_interval=10, dump_dir=''), shutdown_timeout=0)
+
+    @pytest.mark.parametrize("intermediate_size", [256, 192])
+    @pytest.mark.parametrize("source_key", [kMxfp4Static, None], ids=["mxfp4", "unknown"])
+    @pytest.mark.parametrize("moe", ["fp8_per_block", "fp8_per_channel"])
+    @pytest.mark.skip_global_cleanup
+    @override_parallel_groups(SingleRankGroup())
+    def test_online_fp8_moe_keeps_mxfp4_values(
+        moe, source_key, intermediate_size, default_vllm_config
+    ) -> None:
+        """MXFP4 experts targeted by `fp8_per_block` or `fp8_per_channel` keep every
+        value when the E8M0 scales of a 128x128 block or an output channel span at
+        most 2**14 (113 to 127). A source without a power-of-two weight key takes
+        the regular cast."""
+        block = moe == "fp8_per_block"
+        # Triton keeps the natural weight layout, so values compare directly.
+        default_vllm_config.kernel_config = KernelConfig(moe_backend="triton")
+        quant_config = Mxfp4Config()
+        quant_config.online_quantization_config = OnlineQuantizationConfig(
+            quant_config_args(moe=moe)
+        )
+        num_experts, hidden_size = 3, 256
+        torch.manual_seed(0)
+        with torch.device(DEVICE):
+            layer = FusedMoEFactory(
+                num_experts=num_experts,
+                top_k=2,
+                hidden_size=hidden_size,
+                intermediate_size=intermediate_size,
+                params_dtype=torch.bfloat16,
+                quant_config=quant_config,
+                prefix="model.layers.0.mlp.experts",
+            ).routed_experts
+            method = layer.quant_method
+            assert isinstance(
+                method, Fp8PerBlockOnlineMoEMethod if block else Fp8PtpcOnlineMoEMethod
+            )
+            assert isinstance(method.requantization_source, Mxfp4MoEMethod)
+            assert method.requantization_source.weight_quant_key == kMxfp4Static
+            method.requantization_source.weight_quant_key = source_key
+            _materialize_requantization_source(layer)
+    
+            source = {}
+            for name in ("w13", "w2"):
+                weight = getattr(layer, f"{name}_weight")
+                scale = getattr(layer, f"{name}_weight_scale")
+                weight.data.copy_(torch.randint(0, 256, weight.shape, dtype=torch.uint8))
+                scale.data.copy_(torch.randint(113, 128, scale.shape, dtype=torch.uint8))
+                source[name] = (weight.data.cpu(), scale.data.cpu())
+            method.process_weights_after_loading(layer)
+    
+        for name in ("w13", "w2"):
+            # The source parameters are released once requantized; `fp8_per_channel`
+            # stores its own scales under the source's scale name.
+            scale = getattr(layer, f"{name}_weight_scale", None)
+            assert scale is None if block else scale.dtype == torch.float32
+            weight = getattr(layer, f"{name}_weight")
+            assert weight.dtype == current_platform.fp8_dtype()
+            scale_name = "weight_scale_inv" if block else "weight_scale"
+            scale = getattr(layer, f"{name}_{scale_name}").double().cpu()
+            pow2 = torch.all(torch.frexp(scale).mantissa == 0.5)
+            if source_key is None:
+                assert not pow2
+                continue
+>           assert pow2
+E           assert tensor(False)
+
+tests/quantization/test_online.py:4540: AssertionError
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/quantization/test_online.py:458
+  /tmp/vt/tests/quantization/test_online.py:458: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:496
+  /tmp/vt/tests/quantization/test_online.py:496: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:568
+  /tmp/vt/tests/quantization/test_online.py:568: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:690
+  /tmp/vt/tests/quantization/test_online.py:690: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:758
+  /tmp/vt/tests/quantization/test_online.py:758: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1157
+  /tmp/vt/tests/quantization/test_online.py:1157: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1219
+  /tmp/vt/tests/quantization/test_online.py:1219: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1253
+  /tmp/vt/tests/quantization/test_online.py:1253: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1284
+  /tmp/vt/tests/quantization/test_online.py:1284: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1464
+  /tmp/vt/tests/quantization/test_online.py:1464: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1588
+  /tmp/vt/tests/quantization/test_online.py:1588: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1786
+  /tmp/vt/tests/quantization/test_online.py:1786: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:2289
+  /tmp/vt/tests/quantization/test_online.py:2289: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:2801
+  /tmp/vt/tests/quantization/test_online.py:2801: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:3188
+  /tmp/vt/tests/quantization/test_online.py:3188: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:3223
+  /tmp/vt/tests/quantization/test_online.py:3223: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/utils.py:2164
+  /tmp/vt/tests/utils.py:2164: PytestUnknownMarkWarning: Unknown pytest.mark.distributed - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    test_selector = pytest.mark.distributed(num_gpus=num_gpus)
+
+tests/quantization/test_online.py:3932
+  /tmp/vt/tests/quantization/test_online.py:3932: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4024
+  /tmp/vt/tests/quantization/test_online.py:4024: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4080
+  /tmp/vt/tests/quantization/test_online.py:4080: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4113
+  /tmp/vt/tests/quantization/test_online.py:4113: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4481
+  /tmp/vt/tests/quantization/test_online.py:4481: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4722
+  /tmp/vt/tests/quantization/test_online.py:4722: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4803
+  /tmp/vt/tests/quantization/test_online.py:4803: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:5050
+  /tmp/vt/tests/quantization/test_online.py:5050: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:5172
+  /tmp/vt/tests/quantization/test_online.py:5172: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:5296
+  /tmp/vt/tests/quantization/test_online.py:5296: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/quantization/test_online.py::test_online_fp8_moe_keeps_mxfp4_values[fp8_per_channel-mxfp4-256]
+FAILED tests/quantization/test_online.py::test_online_fp8_moe_keeps_mxfp4_values[fp8_per_channel-mxfp4-192]
+2 failed, 6 passed, 403 deselected, 30 warnings in 19.51s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

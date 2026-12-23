@@ -1,0 +1,130 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........                                                                 [100%]
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/quantization/test_online.py:458
+  /tmp/vt/tests/quantization/test_online.py:458: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:496
+  /tmp/vt/tests/quantization/test_online.py:496: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:568
+  /tmp/vt/tests/quantization/test_online.py:568: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:690
+  /tmp/vt/tests/quantization/test_online.py:690: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:758
+  /tmp/vt/tests/quantization/test_online.py:758: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1157
+  /tmp/vt/tests/quantization/test_online.py:1157: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1219
+  /tmp/vt/tests/quantization/test_online.py:1219: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1253
+  /tmp/vt/tests/quantization/test_online.py:1253: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1284
+  /tmp/vt/tests/quantization/test_online.py:1284: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1464
+  /tmp/vt/tests/quantization/test_online.py:1464: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1588
+  /tmp/vt/tests/quantization/test_online.py:1588: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:1786
+  /tmp/vt/tests/quantization/test_online.py:1786: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:2289
+  /tmp/vt/tests/quantization/test_online.py:2289: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:2801
+  /tmp/vt/tests/quantization/test_online.py:2801: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:3188
+  /tmp/vt/tests/quantization/test_online.py:3188: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:3223
+  /tmp/vt/tests/quantization/test_online.py:3223: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/utils.py:2164
+  /tmp/vt/tests/utils.py:2164: PytestUnknownMarkWarning: Unknown pytest.mark.distributed - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    test_selector = pytest.mark.distributed(num_gpus=num_gpus)
+
+tests/quantization/test_online.py:3932
+  /tmp/vt/tests/quantization/test_online.py:3932: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4024
+  /tmp/vt/tests/quantization/test_online.py:4024: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4080
+  /tmp/vt/tests/quantization/test_online.py:4080: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4113
+  /tmp/vt/tests/quantization/test_online.py:4113: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4481
+  /tmp/vt/tests/quantization/test_online.py:4481: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4722
+  /tmp/vt/tests/quantization/test_online.py:4722: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:4803
+  /tmp/vt/tests/quantization/test_online.py:4803: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:5050
+  /tmp/vt/tests/quantization/test_online.py:5050: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:5172
+  /tmp/vt/tests/quantization/test_online.py:5172: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+tests/quantization/test_online.py:5296
+  /tmp/vt/tests/quantization/test_online.py:5296: PytestUnknownMarkWarning: Unknown pytest.mark.skip_global_cleanup - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.skip_global_cleanup
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 403 deselected, 30 warnings in 7.10s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

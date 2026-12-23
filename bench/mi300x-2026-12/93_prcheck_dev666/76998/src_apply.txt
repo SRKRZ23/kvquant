@@ -1,0 +1,3 @@
+patching file vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a16_moe.py
+patching file vllm/model_executor/layers/fused_moe/moe_output.py
+patching file vllm/model_executor/layers/quantization/utils/mxfp8_utils.py

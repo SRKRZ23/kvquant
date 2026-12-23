@@ -1,0 +1,305 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+......FFFFFF..                                                           [100%]
+=================================== FAILURES ===================================
+_________ test_make_routing_data_tk38_matches_reference[True-128-4-1] __________
+
+n_tokens = 1, n_experts = 128, topk = 4, skip_non_local = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74ecc7e14d50>
+
+    @pytest.mark.parametrize("n_tokens", [1, 33, 4099])
+    @pytest.mark.parametrize("n_experts,topk", [(128, 4), (256, 6)])
+    @pytest.mark.parametrize("skip_non_local", [False, True])
+    def test_make_routing_data_tk38_matches_reference(
+        n_tokens, n_experts, topk, skip_non_local, monkeypatch
+    ):
+        from vllm.model_executor.layers.fused_moe.experts import (
+            gpt_oss_triton_kernels_moe as gptoss_moe,
+        )
+    
+        if gptoss_moe.triton_kernels_version != "3.8":
+            pytest.skip("requires triton_kernels 3.8")
+        monkeypatch.setattr(gptoss_moe, "_TK38_SCATTER_COMBINE", skip_non_local)
+    
+        torch.manual_seed(0)
+        topk_ids = torch.stack(
+            [torch.randperm(n_experts, device="cuda")[:topk] for _ in range(n_tokens)]
+        ).to(torch.int32)
+        topk_ids[torch.rand(topk_ids.shape, device="cuda") < 0.5] = -1
+        topk_weights = torch.rand(topk_ids.shape, device="cuda")
+    
+        routing, gather_tok, scatter_tok = gptoss_moe.make_routing_data(
+            topk_ids, topk_weights, n_experts
+        )
+    
+        flat = topk_ids.reshape(-1).to(torch.int64)
+        non_local = n_experts if skip_non_local else 0
+        keys = torch.where(flat < 0, non_local, flat)
+        order = torch.argsort(keys, stable=True)
+        counts = torch.bincount(keys, minlength=n_experts)[:n_experts].to(torch.int32)
+        weights = topk_weights.reshape(-1) * (flat >= 0).to(torch.float32)
+    
+>       assert torch.equal(routing.ragged.slice_sizes, counts)
+E       AssertionError: assert False
+E        +  where False = <built-in method equal of type object at 0x74eeb7066580>(tensor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n        0, 0, 1, 0, 0, 0, 0, 0], device='cuda:0', dtype=torch.int32), tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n        0, 0, 1, 0, 0, 0, 0, 0], device='cuda:0', dtype=torch.int32))
+E        +    where <built-in method equal of type object at 0x74eeb7066580> = torch.equal
+E        +    and   tensor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n        0, 0, 1, 0, 0, 0, 0, 0], device='cuda:0', dtype=torch.int32) = RaggedTensorMetadata(slice_sizes=tensor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n     ...   [  0,  64, 109, 122]], device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None).slice_sizes
+E        +      where RaggedTensorMetadata(slice_sizes=tensor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n     ...   [  0,  64, 109, 122]], device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None) = <vllm.model_executor.layers.fused_moe.experts.gpt_oss_triton_kernels_moe.RoutingData object at 0x74ecce781210>.ragged
+
+tests/kernels/moe/test_gpt_oss_triton_kernels.py:612: AssertionError
+_________ test_make_routing_data_tk38_matches_reference[True-128-4-33] _________
+
+n_tokens = 33, n_experts = 128, topk = 4, skip_non_local = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74ecc7e0f2f0>
+
+    @pytest.mark.parametrize("n_tokens", [1, 33, 4099])
+    @pytest.mark.parametrize("n_experts,topk", [(128, 4), (256, 6)])
+    @pytest.mark.parametrize("skip_non_local", [False, True])
+    def test_make_routing_data_tk38_matches_reference(
+        n_tokens, n_experts, topk, skip_non_local, monkeypatch
+    ):
+        from vllm.model_executor.layers.fused_moe.experts import (
+            gpt_oss_triton_kernels_moe as gptoss_moe,
+        )
+    
+        if gptoss_moe.triton_kernels_version != "3.8":
+            pytest.skip("requires triton_kernels 3.8")
+        monkeypatch.setattr(gptoss_moe, "_TK38_SCATTER_COMBINE", skip_non_local)
+    
+        torch.manual_seed(0)
+        topk_ids = torch.stack(
+            [torch.randperm(n_experts, device="cuda")[:topk] for _ in range(n_tokens)]
+        ).to(torch.int32)
+        topk_ids[torch.rand(topk_ids.shape, device="cuda") < 0.5] = -1
+        topk_weights = torch.rand(topk_ids.shape, device="cuda")
+    
+        routing, gather_tok, scatter_tok = gptoss_moe.make_routing_data(
+            topk_ids, topk_weights, n_experts
+        )
+    
+        flat = topk_ids.reshape(-1).to(torch.int64)
+        non_local = n_experts if skip_non_local else 0
+        keys = torch.where(flat < 0, non_local, flat)
+        order = torch.argsort(keys, stable=True)
+        counts = torch.bincount(keys, minlength=n_experts)[:n_experts].to(torch.int32)
+        weights = topk_weights.reshape(-1) * (flat >= 0).to(torch.float32)
+    
+>       assert torch.equal(routing.ragged.slice_sizes, counts)
+E       AssertionError: assert False
+E        +  where False = <built-in method equal of type object at 0x74eeb7066580>(tensor([65,  0,  1,  0,  0,  0,  1,  1,  1,  0,  0,  0,  1,  0,  1,  0,  0,  1,\n         0,  0,  0,  0,  0,  0,  2,  0...2,  0,  0,  0,  0,  1,  0,  1,  1,  0,  2,  0,  1,  2,  1,  0,  0,\n         1,  0], device='cuda:0', dtype=torch.int32), tensor([1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0,\n        2, 0, 1, 1, 0, 0, 2, 1, 0, 0, ...0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1, 1, 0, 2,\n        0, 1, 2, 1, 0, 0, 1, 0], device='cuda:0', dtype=torch.int32))
+E        +    where <built-in method equal of type object at 0x74eeb7066580> = torch.equal
+E        +    and   tensor([65,  0,  1,  0,  0,  0,  1,  1,  1,  0,  0,  0,  1,  0,  1,  0,  0,  1,\n         0,  0,  0,  0,  0,  0,  2,  0...2,  0,  0,  0,  0,  1,  0,  1,  1,  0,  2,  0,  1,  2,  1,  0,  0,\n         1,  0], device='cuda:0', dtype=torch.int32) = RaggedTensorMetadata(slice_sizes=tensor([65,  0,  1,  0,  0,  0,  1,  1,  1,  0,  0,  0,  1,  0,  1,  0,  0,  1,\n     ...            -1,     -1]], device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None).slice_sizes
+E        +      where RaggedTensorMetadata(slice_sizes=tensor([65,  0,  1,  0,  0,  0,  1,  1,  1,  0,  0,  0,  1,  0,  1,  0,  0,  1,\n     ...            -1,     -1]], device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None) = <vllm.model_executor.layers.fused_moe.experts.gpt_oss_triton_kernels_moe.RoutingData object at 0x74ed1c2a0450>.ragged
+
+tests/kernels/moe/test_gpt_oss_triton_kernels.py:612: AssertionError
+________ test_make_routing_data_tk38_matches_reference[True-128-4-4099] ________
+
+n_tokens = 4099, n_experts = 128, topk = 4, skip_non_local = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74ecce778230>
+
+    @pytest.mark.parametrize("n_tokens", [1, 33, 4099])
+    @pytest.mark.parametrize("n_experts,topk", [(128, 4), (256, 6)])
+    @pytest.mark.parametrize("skip_non_local", [False, True])
+    def test_make_routing_data_tk38_matches_reference(
+        n_tokens, n_experts, topk, skip_non_local, monkeypatch
+    ):
+        from vllm.model_executor.layers.fused_moe.experts import (
+            gpt_oss_triton_kernels_moe as gptoss_moe,
+        )
+    
+        if gptoss_moe.triton_kernels_version != "3.8":
+            pytest.skip("requires triton_kernels 3.8")
+        monkeypatch.setattr(gptoss_moe, "_TK38_SCATTER_COMBINE", skip_non_local)
+    
+        torch.manual_seed(0)
+        topk_ids = torch.stack(
+            [torch.randperm(n_experts, device="cuda")[:topk] for _ in range(n_tokens)]
+        ).to(torch.int32)
+        topk_ids[torch.rand(topk_ids.shape, device="cuda") < 0.5] = -1
+        topk_weights = torch.rand(topk_ids.shape, device="cuda")
+    
+        routing, gather_tok, scatter_tok = gptoss_moe.make_routing_data(
+            topk_ids, topk_weights, n_experts
+        )
+    
+        flat = topk_ids.reshape(-1).to(torch.int64)
+        non_local = n_experts if skip_non_local else 0
+        keys = torch.where(flat < 0, non_local, flat)
+        order = torch.argsort(keys, stable=True)
+        counts = torch.bincount(keys, minlength=n_experts)[:n_experts].to(torch.int32)
+        weights = topk_weights.reshape(-1) * (flat >= 0).to(torch.float32)
+    
+>       assert torch.equal(routing.ragged.slice_sizes, counts)
+E       AssertionError: assert False
+E        +  where False = <built-in method equal of type object at 0x74eeb7066580>(tensor([8241,   89,   71,   62,   65,   75,   61,   66,   54,   55,   59,   66,\n          59,   58,   60,   62,   45, ...,   69,   71,   58,\n          64,   54,   62,   67,   61,   85,   60,   63], device='cuda:0',\n       dtype=torch.int32), tensor([51, 89, 71, 62, 65, 75, 61, 66, 54, 55, 59, 66, 59, 58, 60, 62, 45, 57,\n        68, 68, 71, 71, 62, 61, 62, 73...8, 73, 57, 57, 59, 63, 69, 59, 69, 71, 58, 64, 54, 62, 67, 61, 85,\n        60, 63], device='cuda:0', dtype=torch.int32))
+E        +    where <built-in method equal of type object at 0x74eeb7066580> = torch.equal
+E        +    and   tensor([8241,   89,   71,   62,   65,   75,   61,   66,   54,   55,   59,   66,\n          59,   58,   60,   62,   45, ...,   69,   71,   58,\n          64,   54,   62,   67,   61,   85,   60,   63], device='cuda:0',\n       dtype=torch.int32) = RaggedTensorMetadata(slice_sizes=tensor([8241,   89,   71,   62,   65,   75,   61,   66,   54,   55,   59,   66,\n     ...     -1,     -1]],\n       device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None).slice_sizes
+E        +      where RaggedTensorMetadata(slice_sizes=tensor([8241,   89,   71,   62,   65,   75,   61,   66,   54,   55,   59,   66,\n     ...     -1,     -1]],\n       device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None) = <vllm.model_executor.layers.fused_moe.experts.gpt_oss_triton_kernels_moe.RoutingData object at 0x74ecce780130>.ragged
+
+tests/kernels/moe/test_gpt_oss_triton_kernels.py:612: AssertionError
+_________ test_make_routing_data_tk38_matches_reference[True-256-6-1] __________
+
+n_tokens = 1, n_experts = 256, topk = 6, skip_non_local = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74ed62cc1d30>
+
+    @pytest.mark.parametrize("n_tokens", [1, 33, 4099])
+    @pytest.mark.parametrize("n_experts,topk", [(128, 4), (256, 6)])
+    @pytest.mark.parametrize("skip_non_local", [False, True])
+    def test_make_routing_data_tk38_matches_reference(
+        n_tokens, n_experts, topk, skip_non_local, monkeypatch
+    ):
+        from vllm.model_executor.layers.fused_moe.experts import (
+            gpt_oss_triton_kernels_moe as gptoss_moe,
+        )
+    
+        if gptoss_moe.triton_kernels_version != "3.8":
+            pytest.skip("requires triton_kernels 3.8")
+        monkeypatch.setattr(gptoss_moe, "_TK38_SCATTER_COMBINE", skip_non_local)
+    
+        torch.manual_seed(0)
+        topk_ids = torch.stack(
+            [torch.randperm(n_experts, device="cuda")[:topk] for _ in range(n_tokens)]
+        ).to(torch.int32)
+        topk_ids[torch.rand(topk_ids.shape, device="cuda") < 0.5] = -1
+        topk_weights = torch.rand(topk_ids.shape, device="cuda")
+    
+        routing, gather_tok, scatter_tok = gptoss_moe.make_routing_data(
+            topk_ids, topk_weights, n_experts
+        )
+    
+        flat = topk_ids.reshape(-1).to(torch.int64)
+        non_local = n_experts if skip_non_local else 0
+        keys = torch.where(flat < 0, non_local, flat)
+        order = torch.argsort(keys, stable=True)
+        counts = torch.bincount(keys, minlength=n_experts)[:n_experts].to(torch.int32)
+        weights = topk_weights.reshape(-1) * (flat >= 0).to(torch.float32)
+    
+>       assert torch.equal(routing.ragged.slice_sizes, counts)
+E       AssertionError: assert False
+E        +  where False = <built-in method equal of type object at 0x74eeb7066580>(tensor([3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,\n        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ..., 0, 0, 0, 0, 0, 0,\n        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='cuda:0',\n       dtype=torch.int32), tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,\n        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ..., 0, 0, 0, 0, 0, 0,\n        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='cuda:0',\n       dtype=torch.int32))
+E        +    where <built-in method equal of type object at 0x74eeb7066580> = torch.equal
+E        +    and   tensor([3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,\n        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ..., 0, 0, 0, 0, 0, 0,\n        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], device='cuda:0',\n       dtype=torch.int32) = RaggedTensorMetadata(slice_sizes=tensor([3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,\n     ...19, 122, 189,  -1,  -1]], device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None).slice_sizes
+E        +      where RaggedTensorMetadata(slice_sizes=tensor([3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,\n     ...19, 122, 189,  -1,  -1]], device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None) = <vllm.model_executor.layers.fused_moe.experts.gpt_oss_triton_kernels_moe.RoutingData object at 0x74ecce7802c0>.ragged
+
+tests/kernels/moe/test_gpt_oss_triton_kernels.py:612: AssertionError
+_________ test_make_routing_data_tk38_matches_reference[True-256-6-33] _________
+
+n_tokens = 33, n_experts = 256, topk = 6, skip_non_local = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74ed62cc0c90>
+
+    @pytest.mark.parametrize("n_tokens", [1, 33, 4099])
+    @pytest.mark.parametrize("n_experts,topk", [(128, 4), (256, 6)])
+    @pytest.mark.parametrize("skip_non_local", [False, True])
+    def test_make_routing_data_tk38_matches_reference(
+        n_tokens, n_experts, topk, skip_non_local, monkeypatch
+    ):
+        from vllm.model_executor.layers.fused_moe.experts import (
+            gpt_oss_triton_kernels_moe as gptoss_moe,
+        )
+    
+        if gptoss_moe.triton_kernels_version != "3.8":
+            pytest.skip("requires triton_kernels 3.8")
+        monkeypatch.setattr(gptoss_moe, "_TK38_SCATTER_COMBINE", skip_non_local)
+    
+        torch.manual_seed(0)
+        topk_ids = torch.stack(
+            [torch.randperm(n_experts, device="cuda")[:topk] for _ in range(n_tokens)]
+        ).to(torch.int32)
+        topk_ids[torch.rand(topk_ids.shape, device="cuda") < 0.5] = -1
+        topk_weights = torch.rand(topk_ids.shape, device="cuda")
+    
+        routing, gather_tok, scatter_tok = gptoss_moe.make_routing_data(
+            topk_ids, topk_weights, n_experts
+        )
+    
+        flat = topk_ids.reshape(-1).to(torch.int64)
+        non_local = n_experts if skip_non_local else 0
+        keys = torch.where(flat < 0, non_local, flat)
+        order = torch.argsort(keys, stable=True)
+        counts = torch.bincount(keys, minlength=n_experts)[:n_experts].to(torch.int32)
+        weights = topk_weights.reshape(-1) * (flat >= 0).to(torch.float32)
+    
+>       assert torch.equal(routing.ragged.slice_sizes, counts)
+E       AssertionError: assert False
+E        +  where False = <built-in method equal of type object at 0x74eeb7066580>(tensor([99,  1,  1,  1,  1,  0,  0,  0,  0,  0,  1,  0,  0,  0,  1,  0,  0,  0,\n         1,  0,  2,  0,  0,  0,  0,  0...0,  1,  0,  0,  0,  1,  0,  0,  0,  0,  1,  0,  0,  1,  0,\n         0,  1,  0,  1], device='cuda:0', dtype=torch.int32), tensor([1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0, 0, 0,\n        0, 0, 1, 0, 2, 0, 0, 1, 0, 1, ..., 1, 0, 1, 0, 1, 0,\n        0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1], device='cuda:0',\n       dtype=torch.int32))
+E        +    where <built-in method equal of type object at 0x74eeb7066580> = torch.equal
+E        +    and   tensor([99,  1,  1,  1,  1,  0,  0,  0,  0,  0,  1,  0,  0,  0,  1,  0,  0,  0,\n         1,  0,  2,  0,  0,  0,  0,  0...0,  1,  0,  0,  0,  1,  0,  0,  0,  0,  1,  0,  0,  1,  0,\n         0,  1,  0,  1], device='cuda:0', dtype=torch.int32) = RaggedTensorMetadata(slice_sizes=tensor([99,  1,  1,  1,  1,  0,  0,  0,  0,  0,  1,  0,  0,  0,  1,  0,  0,  0,\n     ...     -1,     -1]],\n       device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None).slice_sizes
+E        +      where RaggedTensorMetadata(slice_sizes=tensor([99,  1,  1,  1,  1,  0,  0,  0,  0,  0,  1,  0,  0,  0,  1,  0,  0,  0,\n     ...     -1,     -1]],\n       device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None) = <vllm.model_executor.layers.fused_moe.experts.gpt_oss_triton_kernels_moe.RoutingData object at 0x74ecce6abc90>.ragged
+
+tests/kernels/moe/test_gpt_oss_triton_kernels.py:612: AssertionError
+________ test_make_routing_data_tk38_matches_reference[True-256-6-4099] ________
+
+n_tokens = 4099, n_experts = 256, topk = 6, skip_non_local = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74ecce90bba0>
+
+    @pytest.mark.parametrize("n_tokens", [1, 33, 4099])
+    @pytest.mark.parametrize("n_experts,topk", [(128, 4), (256, 6)])
+    @pytest.mark.parametrize("skip_non_local", [False, True])
+    def test_make_routing_data_tk38_matches_reference(
+        n_tokens, n_experts, topk, skip_non_local, monkeypatch
+    ):
+        from vllm.model_executor.layers.fused_moe.experts import (
+            gpt_oss_triton_kernels_moe as gptoss_moe,
+        )
+    
+        if gptoss_moe.triton_kernels_version != "3.8":
+            pytest.skip("requires triton_kernels 3.8")
+        monkeypatch.setattr(gptoss_moe, "_TK38_SCATTER_COMBINE", skip_non_local)
+    
+        torch.manual_seed(0)
+        topk_ids = torch.stack(
+            [torch.randperm(n_experts, device="cuda")[:topk] for _ in range(n_tokens)]
+        ).to(torch.int32)
+        topk_ids[torch.rand(topk_ids.shape, device="cuda") < 0.5] = -1
+        topk_weights = torch.rand(topk_ids.shape, device="cuda")
+    
+        routing, gather_tok, scatter_tok = gptoss_moe.make_routing_data(
+            topk_ids, topk_weights, n_experts
+        )
+    
+        flat = topk_ids.reshape(-1).to(torch.int64)
+        non_local = n_experts if skip_non_local else 0
+        keys = torch.where(flat < 0, non_local, flat)
+        order = torch.argsort(keys, stable=True)
+        counts = torch.bincount(keys, minlength=n_experts)[:n_experts].to(torch.int32)
+        weights = topk_weights.reshape(-1) * (flat >= 0).to(torch.float32)
+    
+>       assert torch.equal(routing.ragged.slice_sizes, counts)
+E       AssertionError: assert False
+E        +  where False = <built-in method equal of type object at 0x74eeb7066580>(tensor([12306,    48,    40,    52,    48,    56,    45,    44,    48,    51,\n           49,    35,    42,    44,    4... 45,    50,    52,    56,\n           49,    42,    47,    59,    37,    58], device='cuda:0',\n       dtype=torch.int32), tensor([35, 48, 40, 52, 48, 56, 45, 44, 48, 51, 49, 35, 42, 44, 49, 46, 51, 62,\n        38, 45, 56, 46, 46, 41, 54, 60...7, 48, 49, 30, 43, 49, 61, 53, 41, 45, 50, 52, 56, 49, 42,\n        47, 59, 37, 58], device='cuda:0', dtype=torch.int32))
+E        +    where <built-in method equal of type object at 0x74eeb7066580> = torch.equal
+E        +    and   tensor([12306,    48,    40,    52,    48,    56,    45,    44,    48,    51,\n           49,    35,    42,    44,    4... 45,    50,    52,    56,\n           49,    42,    47,    59,    37,    58], device='cuda:0',\n       dtype=torch.int32) = RaggedTensorMetadata(slice_sizes=tensor([12306,    48,    40,    52,    48,    56,    45,    44,    48,    51,\n       ...     -1,     -1]],\n       device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None).slice_sizes
+E        +      where RaggedTensorMetadata(slice_sizes=tensor([12306,    48,    40,    52,    48,    56,    45,    44,    48,    51,\n       ...     -1,     -1]],\n       device='cuda:0', dtype=torch.int32), expected_slice_size=None, slice_sizes_divisibility=None) = <vllm.model_executor.layers.fused_moe.experts.gpt_oss_triton_kernels_moe.RoutingData object at 0x74ecce780130>.ragged
+
+tests/kernels/moe/test_gpt_oss_triton_kernels.py:612: AssertionError
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/kernels/moe/test_gpt_oss_triton_kernels.py: 2 warnings
+tests/kernels/moe/test_modular_oai_triton_moe.py: 18 warnings
+  /usr/local/lib/python3.14/dist-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/kernels/moe/test_gpt_oss_triton_kernels.py::test_make_routing_data_tk38_matches_reference[True-128-4-1]
+FAILED tests/kernels/moe/test_gpt_oss_triton_kernels.py::test_make_routing_data_tk38_matches_reference[True-128-4-33]
+FAILED tests/kernels/moe/test_gpt_oss_triton_kernels.py::test_make_routing_data_tk38_matches_reference[True-128-4-4099]
+FAILED tests/kernels/moe/test_gpt_oss_triton_kernels.py::test_make_routing_data_tk38_matches_reference[True-256-6-1]
+FAILED tests/kernels/moe/test_gpt_oss_triton_kernels.py::test_make_routing_data_tk38_matches_reference[True-256-6-33]
+FAILED tests/kernels/moe/test_gpt_oss_triton_kernels.py::test_make_routing_data_tk38_matches_reference[True-256-6-4099]
+6 failed, 8 passed, 78 deselected, 23 warnings in 11.42s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

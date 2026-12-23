@@ -1,0 +1,63 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/v1/attention/test_attention_backends.py::test_rocm_aiter_unified_mixed_batch_correctness[decodes_first-auto]
+  /usr/local/lib/python3.14/dist-packages/torch/nn/attention/flex_attention.py:2596: UserWarning: flex_attention called without torch.compile() - this will use an unfused implementation that materializes the full scores matrix instead of generating a fused kernel.
+  
+  SOLUTION: Use torch.compile(flex_attention)(...)
+  
+  If you want to debug your score_mod/mask_mod, you can set:
+  torch.nn.attention.flex_attention._FLEX_ATTENTION_DISABLE_COMPILE_DEBUG = True
+  
+  This will allow you to use print statements or breakpoints. Note: This doesn't work with the backwards pass and may produce incorrect results.
+    _warn_once(
+
+tests/v1/attention/test_attention_backends.py::test_rocm_aiter_unified_mixed_batch_correctness[decodes_first-auto]
+  /usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:67: DeprecationWarning: Due to '_pack_', the 'MlaV4KernelArgsPreload' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+    class MlaV4KernelArgsPreload(ctypes.Structure):
+
+tests/v1/attention/test_attention_backends.py::test_rocm_aiter_unified_mixed_batch_correctness[decodes_first-auto]
+  /usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:101: DeprecationWarning: Due to '_pack_', the 'MlaV4KernelArgsLegacy' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+    class MlaV4KernelArgsLegacy(ctypes.Structure):
+
+tests/v1/attention/test_attention_backends.py::test_rocm_aiter_unified_mixed_batch_correctness[decodes_first-auto]
+  /usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:156: DeprecationWarning: Due to '_pack_', the 'MlaV4PsKernelArgs' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+    class MlaV4PsKernelArgs(ctypes.Structure):
+
+tests/v1/attention/test_attention_backends.py: 35 warnings
+  /usr/local/lib/python3.14/dist-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+tests/v1/attention/test_attention_backends.py::test_rocm_aiter_unified_full_cudagraph_mixed_batches
+  /tmp/vt/tests/v1/attention/test_attention_backends.py:2608: UserWarning: Test0:
+  Matched tokens:	[12095, 13, 576, 6722, 315, 9625, 374, 1083, 279, 6722, 315, 279]
+  eager:	' Paris. The capital of France is also the capital of the French Republic. The'	{8585: Logprob(logprob=-2.0506632328033447, rank=1, decoded_token=' French'), 5429: Logprob(logprob=-2.1131632328033447, rank=2, decoded_token=' Republic'), 7513: Logprob(logprob=-2.4881632328033447, rank=3, decoded_token=' European'), 3639: Logprob(logprob=-2.7381632328033447, rank=4, decoded_token=' United'), 3146: Logprob(logprob=-3.1756632328033447, rank=5, decoded_token=' country')}
+  full:	' Paris. The capital of France is also the capital of the Republic of France.'	{5429: Logprob(logprob=-2.055680990219116, rank=1, decoded_token=' Republic'), 8585: Logprob(logprob=-2.055680990219116, rank=2, decoded_token=' French'), 7513: Logprob(logprob=-2.618180990219116, rank=3, decoded_token=' European'), 3639: Logprob(logprob=-2.805680990219116, rank=4, decoded_token=' United'), 3146: Logprob(logprob=-3.118180990219116, rank=5, decoded_token=' country')}
+    check_logprobs_close(
+
+tests/v1/attention/test_attention_backends.py::test_rocm_aiter_unified_full_cudagraph_mixed_batches
+  /tmp/vt/tests/v1/attention/test_attention_backends.py:2608: UserWarning: Test2:
+  Matched tokens:	[220, 16, 15]
+  eager:	' 101, 103, 107, '	{16: Logprob(logprob=-0.8903229236602783, rank=1, decoded_token='1'), 15: Logprob(logprob=-1.0153229236602783, rank=2, decoded_token='0'), 11: Logprob(logprob=-2.6403229236602783, rank=3, decoded_token=','), 18: Logprob(logprob=-2.8903229236602783, rank=4, decoded_token='3'), 20: Logprob(logprob=-3.5153229236602783, rank=5, decoded_token='5')}
+  full:	' 100, 101, 102, '	{15: Logprob(logprob=-0.9569445848464966, rank=1, decoded_token='0'), 16: Logprob(logprob=-0.9569445848464966, rank=2, decoded_token='1'), 11: Logprob(logprob=-2.706944465637207, rank=3, decoded_token=','), 18: Logprob(logprob=-2.831944465637207, rank=4, decoded_token='3'), 20: Logprob(logprob=-3.456944465637207, rank=5, decoded_token='5')}
+    check_logprobs_close(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 210 deselected, 44 warnings in 136.58s (0:02:16)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

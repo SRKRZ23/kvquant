@@ -1,0 +1,172 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FFFFF.......                                                             [100%]
+=================================== FAILURES ===================================
+________ test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps[1] ________
+
+num_rows = 1
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
+    @pytest.mark.parametrize("num_rows", [1, 9, 32, 33, 130])
+    @torch.inference_mode()
+    def test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps(num_rows: int):
+        """`apply_relu2` rounds the values ReLU² followed by the round trip
+        does, bit for bit, below and above the row count (32) where the kernel
+        changes its block shape."""
+        from vllm.model_executor.layers.quantization.utils.mxfp8_utils import (
+            mxfp8_e4m3_quant_dequant,
+        )
+    
+        torch.manual_seed(0)
+        # 35 MX blocks a row: a partial program in either block shape.
+        x = 8 * torch.randn(num_rows, 1120, dtype=torch.bfloat16, device="cuda")
+        x[0, :32] = 0.0
+        x[-1, 32:64] = -3.0
+        expected = mxfp8_e4m3_quant_dequant(torch.relu(x).square())
+>       assert torch.equal(mxfp8_e4m3_quant_dequant(x, apply_relu2=True), expected)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: mxfp8_e4m3_quant_dequant() got an unexpected keyword argument 'apply_relu2'
+
+tests/kernels/moe/test_ocp_mx_moe.py:5080: TypeError
+----------------------------- Captured stderr call -----------------------------
+W1223 08:03:44.985430     207 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 568635600 (priority and CU-mask from the descriptor are not preserved)
+________ test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps[9] ________
+
+num_rows = 9
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
+    @pytest.mark.parametrize("num_rows", [1, 9, 32, 33, 130])
+    @torch.inference_mode()
+    def test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps(num_rows: int):
+        """`apply_relu2` rounds the values ReLU² followed by the round trip
+        does, bit for bit, below and above the row count (32) where the kernel
+        changes its block shape."""
+        from vllm.model_executor.layers.quantization.utils.mxfp8_utils import (
+            mxfp8_e4m3_quant_dequant,
+        )
+    
+        torch.manual_seed(0)
+        # 35 MX blocks a row: a partial program in either block shape.
+        x = 8 * torch.randn(num_rows, 1120, dtype=torch.bfloat16, device="cuda")
+        x[0, :32] = 0.0
+        x[-1, 32:64] = -3.0
+        expected = mxfp8_e4m3_quant_dequant(torch.relu(x).square())
+>       assert torch.equal(mxfp8_e4m3_quant_dequant(x, apply_relu2=True), expected)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: mxfp8_e4m3_quant_dequant() got an unexpected keyword argument 'apply_relu2'
+
+tests/kernels/moe/test_ocp_mx_moe.py:5080: TypeError
+_______ test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps[32] ________
+
+num_rows = 32
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
+    @pytest.mark.parametrize("num_rows", [1, 9, 32, 33, 130])
+    @torch.inference_mode()
+    def test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps(num_rows: int):
+        """`apply_relu2` rounds the values ReLU² followed by the round trip
+        does, bit for bit, below and above the row count (32) where the kernel
+        changes its block shape."""
+        from vllm.model_executor.layers.quantization.utils.mxfp8_utils import (
+            mxfp8_e4m3_quant_dequant,
+        )
+    
+        torch.manual_seed(0)
+        # 35 MX blocks a row: a partial program in either block shape.
+        x = 8 * torch.randn(num_rows, 1120, dtype=torch.bfloat16, device="cuda")
+        x[0, :32] = 0.0
+        x[-1, 32:64] = -3.0
+        expected = mxfp8_e4m3_quant_dequant(torch.relu(x).square())
+>       assert torch.equal(mxfp8_e4m3_quant_dequant(x, apply_relu2=True), expected)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: mxfp8_e4m3_quant_dequant() got an unexpected keyword argument 'apply_relu2'
+
+tests/kernels/moe/test_ocp_mx_moe.py:5080: TypeError
+_______ test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps[33] ________
+
+num_rows = 33
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
+    @pytest.mark.parametrize("num_rows", [1, 9, 32, 33, 130])
+    @torch.inference_mode()
+    def test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps(num_rows: int):
+        """`apply_relu2` rounds the values ReLU² followed by the round trip
+        does, bit for bit, below and above the row count (32) where the kernel
+        changes its block shape."""
+        from vllm.model_executor.layers.quantization.utils.mxfp8_utils import (
+            mxfp8_e4m3_quant_dequant,
+        )
+    
+        torch.manual_seed(0)
+        # 35 MX blocks a row: a partial program in either block shape.
+        x = 8 * torch.randn(num_rows, 1120, dtype=torch.bfloat16, device="cuda")
+        x[0, :32] = 0.0
+        x[-1, 32:64] = -3.0
+        expected = mxfp8_e4m3_quant_dequant(torch.relu(x).square())
+>       assert torch.equal(mxfp8_e4m3_quant_dequant(x, apply_relu2=True), expected)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: mxfp8_e4m3_quant_dequant() got an unexpected keyword argument 'apply_relu2'
+
+tests/kernels/moe/test_ocp_mx_moe.py:5080: TypeError
+_______ test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps[130] _______
+
+num_rows = 130
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
+    @pytest.mark.parametrize("num_rows", [1, 9, 32, 33, 130])
+    @torch.inference_mode()
+    def test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps(num_rows: int):
+        """`apply_relu2` rounds the values ReLU² followed by the round trip
+        does, bit for bit, below and above the row count (32) where the kernel
+        changes its block shape."""
+        from vllm.model_executor.layers.quantization.utils.mxfp8_utils import (
+            mxfp8_e4m3_quant_dequant,
+        )
+    
+        torch.manual_seed(0)
+        # 35 MX blocks a row: a partial program in either block shape.
+        x = 8 * torch.randn(num_rows, 1120, dtype=torch.bfloat16, device="cuda")
+        x[0, :32] = 0.0
+        x[-1, 32:64] = -3.0
+        expected = mxfp8_e4m3_quant_dequant(torch.relu(x).square())
+>       assert torch.equal(mxfp8_e4m3_quant_dequant(x, apply_relu2=True), expected)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: mxfp8_e4m3_quant_dequant() got an unexpected keyword argument 'apply_relu2'
+
+tests/kernels/moe/test_ocp_mx_moe.py:5080: TypeError
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+../../usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:67
+  /usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:67: DeprecationWarning: Due to '_pack_', the 'MlaV4KernelArgsPreload' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+    class MlaV4KernelArgsPreload(ctypes.Structure):
+
+../../usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:101
+  /usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:101: DeprecationWarning: Due to '_pack_', the 'MlaV4KernelArgsLegacy' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+    class MlaV4KernelArgsLegacy(ctypes.Structure):
+
+../../usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:156
+  /usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:156: DeprecationWarning: Due to '_pack_', the 'MlaV4PsKernelArgs' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+    class MlaV4PsKernelArgs(ctypes.Structure):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/kernels/moe/test_ocp_mx_moe.py::test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps[1]
+FAILED tests/kernels/moe/test_ocp_mx_moe.py::test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps[9]
+FAILED tests/kernels/moe/test_ocp_mx_moe.py::test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps[32]
+FAILED tests/kernels/moe/test_ocp_mx_moe.py::test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps[33]
+FAILED tests/kernels/moe/test_ocp_mx_moe.py::test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps[130]
+5 failed, 7 passed, 366 deselected, 6 warnings in 11.68s

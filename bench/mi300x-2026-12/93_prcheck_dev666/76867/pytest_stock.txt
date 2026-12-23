@@ -1,0 +1,180 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+_______________ test_zero_expert_slot_keeps_expert_zero[aiter-1] _______________
+
+moe_backend = 'aiter'
+zero_expert_moe = (MoERunner(
+  (router): ZeroExpertRouter()
+  (routed_experts): RoutedExperts(
+    (quant_method): UnquantizedFusedMoEM...transfer_config=None, watchdog_config=WatchdogConfig(timeout=300, check_interval=10, dump_dir=''), shutdown_timeout=0))
+num_tokens = 1
+
+    @pytest.mark.parametrize("num_tokens", [1, 32])
+    def test_zero_expert_slot_keeps_expert_zero(moe_backend, zero_expert_moe, num_tokens):
+        """A token routed to real expert 0 and the zero expert gets both outputs."""
+        layer, vllm_config = zero_expert_moe
+        experts = layer.routed_experts
+    
+        hidden_states = torch.randn(
+            num_tokens, experts.hidden_size, dtype=torch.bfloat16, device="cuda"
+        )
+        # Expert 0 ranks first and the zero expert (index 4) second.
+        router_logits = torch.full((num_tokens, 5), -20.0, device="cuda")
+        router_logits[:, 0] = 1.0
+        router_logits[:, 4] = 0.0
+        weights = router_logits[:, [0, 4]].softmax(-1)
+        only_expert_zero = torch.tensor([1.0, 0.0], device="cuda")
+        topk_ids = torch.tensor([[0, 1]], dtype=torch.int32, device="cuda")
+    
+        with torch.no_grad():
+            experts.w13_weight.normal_(0, 0.1)
+            experts.w2_weight.normal_(0, 0.1)
+    
+        with set_current_vllm_config(vllm_config), set_forward_context(None, vllm_config):
+            get_forward_context().all_moe_layers = None
+            real_output = layer._quant_method.apply(
+                layer=experts,
+                x=hidden_states,
+                topk_weights=weights * only_expert_zero,
+                topk_ids=topk_ids.repeat(num_tokens, 1),
+                shared_experts=None,
+                shared_experts_input=None,
+            ).clone()
+            output = layer.forward(hidden_states, router_logits)
+    
+        expected = real_output.float() + weights[:, 1:] * hidden_states.float()
+>       torch.testing.assert_close(output.float(), expected, atol=0.05, rtol=0.02)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 251 / 256 (98.0%)
+E       Greatest absolute difference: 7.9997053146362305 at index (0, 135) (up to 0.05 allowed)
+E       Greatest relative difference: 8.01121997833252 at index (0, 186) (up to 0.02 allowed)
+
+tests/kernels/moe/test_zero_expert_moe.py:349: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+[aiter] import [module_aiter_core] under /usr/local/lib/python3.14/dist-packages/aiter/jit/module_aiter_core.so
+----------------------------- Captured stderr call -----------------------------
+[aiter] merge tuned file under model_configs/ and configs/ /usr/local/lib/python3.14/dist-packages/aiter/configs/tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_8_flash_next_gfx942.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_8_flash_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen38_flash_next_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_5_397b_fp8_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm5_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen4_35b_a3b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m3_a16w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik3_a4w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_235b_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_mistral_large4_gfx942.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv4flash_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik3_a16w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/mistral_large4_a4w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm5_mxfp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m3_mxfp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_6_35b_a3b_bf16_tuned_fmoe_gfx1201.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_8_2400b_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/mimo_v2_5_pro_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_35b.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_3.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_5_35b_fp8_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik3_a8w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_3_flash.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm5_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_235b_fp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_3_flash_gfx950.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/hunyuan3_fp8_per_tensor_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm53flash_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/gemma4_26b_a4b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_vl_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm53_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/beam_fp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/gptoss_fp4_gfx950_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv41_fp8fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik3_i4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen4_35b_a3b_a4w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/gptoss_a16w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/k2_horizon_375b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_6_35b_a3b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv41_fp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m3_fp8_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/muse-spark-open-mxfp4_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen38_flash_next_fp8_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_8_flash_next_gfx950.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_1.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_122b.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_3_flash_shared_gfx942.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv41_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv41_flash_mi308x_tp4_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_6_35b_a3b_fp8_tuned_fmoe_gfx1201.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimi_linear_48b_a3b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_3_flash_shared_gfx950.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/muse-spark-open-fp8_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/mistral_large4_a8w4_tuned_fmoe.csv
+[aiter] [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 165 rows
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.No block_m = 32 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 304, 1, 256, 512, 4, 2, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'QuantType.No', True, False) 
+[aiter] import [module_moe_sorting_opus] under /usr/local/lib/python3.14/dist-packages/aiter/jit/module_moe_sorting_opus.so
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.No block_m = 32 use_nt = True, estimated_m_per_expert = 0
+[aiter] [fused_moe] using 2stage default for ('gfx942', 304, 1, 256, 512, 4, 2, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'QuantType.No', True, False) 
+[aiter] import [module_moe_ck2stages_abi2_b16_b16_preshuffle_on_b16_silu_no_mulWeightStage2] under /usr/local/lib/python3.14/dist-packages/aiter/jit/module_moe_ck2stages_abi2_b16_b16_preshuffle_on_b16_silu_no_mulWeightStage2.so
+[aiter] type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True, swiglu_limit: float = 0.0) -> None
+[aiter] type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+[aiter] import [module_moe_topk] under /usr/local/lib/python3.14/dist-packages/aiter/jit/module_moe_topk.so
+------------------------------ Captured log call -------------------------------
+INFO     aiter:core.py:899 merge tuned file under model_configs/ and configs/ /usr/local/lib/python3.14/dist-packages/aiter/configs/tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_8_flash_next_gfx942.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_8_flash_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m3_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen38_flash_next_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_397b.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_5_397b_fp8_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm5_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen4_35b_a3b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m3_a16w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv4_fp8fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik3_a4w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_235b_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_mistral_large4_gfx942.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_ds_v3.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv4flash_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3next_80b_fp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik3_a16w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_5_397b_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm47_fp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/mistral_large4_a4w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik2_fp8fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm5_mxfp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m3_mxfp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_6_35b_a3b_bf16_tuned_fmoe_gfx1201.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_8_2400b_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_235b.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv3_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/gptoss_fp8fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/mimo_v2_5_pro_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_35b.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_3.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_5_35b_fp8_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik3_a8w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_3_flash.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm5_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m25_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_235b_fp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m3_mxfp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_minimax-m2_5.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_3_flash_gfx950.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/hunyuan3_fp8_per_tensor_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm53flash_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/gemma4_26b_a4b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_vl_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/glm53_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/beam_fp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/gptoss_fp4_gfx950_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv41_fp8fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik3_i4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen4_35b_a3b_a4w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/gptoss_a16w4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/k2_horizon_375b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_6_35b_a3b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv41_fp8_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/minimax_m3_fp8_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/muse-spark-open-mxfp4_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen38_flash_next_fp8_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_8_flash_next_gfx950.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_1.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_235b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_qwen3_5_122b.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_3_flash_shared_gfx942.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik2_i4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv41_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimik2_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/dsv41_flash_mi308x_tp4_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/qwen3_6_35b_a3b_fp8_tuned_fmoe_gfx1201.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/kimi_linear_48b_a3b_bf16_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/gptoss_fp4_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5_3_flash_shared_gfx950.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/muse-spark-open-fp8_ptpc_tuned_fmoe.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/a8w8_blockscale_tuned_fmoe_glm5.csv:/usr/local/lib/python3.14/dist-packages/aiter/configs/model_configs/mistral_large4_a8w4_tuned_fmoe.csv
+WARNING  aiter:tuned.py:168 [fused_moe] duplicate tuned rows after disabling act_type in /tmp/aiter_configs/tuned_fmoe.csv; keeping first match for 165 rows
+INFO     aiter:fused_moe.py:4626 run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.No block_m = 32 use_nt = True, estimated_m_per_expert = 0
+INFO     aiter:fused_moe.py:4730 [fused_moe] using 2stage default for ('gfx942', 304, 1, 256, 512, 4, 2, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'QuantType.No', True, False) 
+INFO     aiter:core.py:1252 import [module_moe_sorting_opus] under /usr/local/lib/python3.14/dist-packages/aiter/jit/module_moe_sorting_opus.so
+INFO     aiter:fused_moe.py:4626 run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.No block_m = 32 use_nt = True, estimated_m_per_expert = 0
+INFO     aiter:fused_moe.py:4730 [fused_moe] using 2stage default for ('gfx942', 304, 1, 256, 512, 4, 2, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'QuantType.No', True, False) 
+INFO     aiter:core.py:1252 import [module_moe_ck2stages_abi2_b16_b16_preshuffle_on_b16_silu_no_mulWeightStage2] under /usr/local/lib/python3.14/dist-packages/aiter/jit/module_moe_ck2stages_abi2_b16_b16_preshuffle_on_b16_silu_no_mulWeightStage2.so
+WARNING  aiter:core.py:2694 type hints mismatch, override to --> ck_moe_stage1(hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w1_scale: Optional[torch.Tensor] = None, a1_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True, swiglu_limit: float = 0.0) -> None
+WARNING  aiter:core.py:2694 type hints mismatch, override to --> ck_moe_stage2(inter_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor, sorted_token_ids: torch.Tensor, sorted_expert_ids: torch.Tensor, num_valid_ids: torch.Tensor, out: torch.Tensor, topk: int, kernelName: str = None, w2_scale: Optional[torch.Tensor] = None, a2_scale: Optional[torch.Tensor] = None, block_m: Optional[int] = 32, sorted_weights: Optional[torch.Tensor] = None, quant_type: int = 0, activation: int = 0, splitk: Optional[int] = 1, non_temporal_load: bool = False, dst_type: Optional[str] = None, is_shuffled: bool = True) -> None
+INFO     aiter:core.py:1252 import [module_moe_topk] under /usr/local/lib/python3.14/dist-packages/aiter/jit/module_moe_topk.so
+______________ test_zero_expert_slot_keeps_expert_zero[aiter-32] _______________
+
+moe_backend = 'aiter'
+zero_expert_moe = (MoERunner(
+  (router): ZeroExpertRouter()
+  (routed_experts): RoutedExperts(
+    (quant_method): UnquantizedFusedMoEM...transfer_config=None, watchdog_config=WatchdogConfig(timeout=300, check_interval=10, dump_dir=''), shutdown_timeout=0))
+num_tokens = 32
+
+    @pytest.mark.parametrize("num_tokens", [1, 32])
+    def test_zero_expert_slot_keeps_expert_zero(moe_backend, zero_expert_moe, num_tokens):
+        """A token routed to real expert 0 and the zero expert gets both outputs."""
+        layer, vllm_config = zero_expert_moe
+        experts = layer.routed_experts
+    
+        hidden_states = torch.randn(
+            num_tokens, experts.hidden_size, dtype=torch.bfloat16, device="cuda"
+        )
+        # Expert 0 ranks first and the zero expert (index 4) second.
+        router_logits = torch.full((num_tokens, 5), -20.0, device="cuda")
+        router_logits[:, 0] = 1.0
+        router_logits[:, 4] = 0.0
+        weights = router_logits[:, [0, 4]].softmax(-1)
+        only_expert_zero = torch.tensor([1.0, 0.0], device="cuda")
+        topk_ids = torch.tensor([[0, 1]], dtype=torch.int32, device="cuda")
+    
+        with torch.no_grad():
+            experts.w13_weight.normal_(0, 0.1)
+            experts.w2_weight.normal_(0, 0.1)
+    
+        with set_current_vllm_config(vllm_config), set_forward_context(None, vllm_config):
+            get_forward_context().all_moe_layers = None
+            real_output = layer._quant_method.apply(
+                layer=experts,
+                x=hidden_states,
+                topk_weights=weights * only_expert_zero,
+                topk_ids=topk_ids.repeat(num_tokens, 1),
+                shared_experts=None,
+                shared_experts_input=None,
+            ).clone()
+            output = layer.forward(hidden_states, router_logits)
+    
+        expected = real_output.float() + weights[:, 1:] * hidden_states.float()
+>       torch.testing.assert_close(output.float(), expected, atol=0.05, rtol=0.02)
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 8054 / 8192 (98.3%)
+E       Greatest absolute difference: 11.625042915344238 at index (1, 96) (up to 0.05 allowed)
+E       Greatest relative difference: 15685.80859375 at index (13, 161) (up to 0.02 allowed)
+
+tests/kernels/moe/test_zero_expert_moe.py:349: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.No block_m = 32 use_nt = True, estimated_m_per_expert = 16
+[aiter] [fused_moe] using 2stage default for ('gfx942', 304, 32, 256, 512, 4, 2, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'QuantType.No', True, False) 
+[aiter] run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.No block_m = 32 use_nt = True, estimated_m_per_expert = 16
+[aiter] [fused_moe] using 2stage default for ('gfx942', 304, 32, 256, 512, 4, 2, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'QuantType.No', True, False) 
+------------------------------ Captured log call -------------------------------
+INFO     aiter:fused_moe.py:4626 run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.No block_m = 32 use_nt = True, estimated_m_per_expert = 16
+INFO     aiter:fused_moe.py:4730 [fused_moe] using 2stage default for ('gfx942', 304, 32, 256, 512, 4, 2, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'QuantType.No', True, False) 
+INFO     aiter:fused_moe.py:4626 run_1stage = False, xbf16 = False, ksplit = 0 q_type = QuantType.No block_m = 32 use_nt = True, estimated_m_per_expert = 16
+INFO     aiter:fused_moe.py:4730 [fused_moe] using 2stage default for ('gfx942', 304, 32, 256, 512, 4, 2, <ActivationType.Silu: 0>, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'QuantType.No', True, False)
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/kernels/moe/test_zero_expert_moe.py: 16 warnings
+  /usr/local/lib/python3.14/dist-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+tests/kernels/moe/test_zero_expert_moe.py::test_zero_expert_slot_keeps_expert_zero[aiter-1]
+  /usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:67: DeprecationWarning: Due to '_pack_', the 'MlaV4KernelArgsPreload' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+    class MlaV4KernelArgsPreload(ctypes.Structure):
+
+tests/kernels/moe/test_zero_expert_moe.py::test_zero_expert_slot_keeps_expert_zero[aiter-1]
+  /usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:101: DeprecationWarning: Due to '_pack_', the 'MlaV4KernelArgsLegacy' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+    class MlaV4KernelArgsLegacy(ctypes.Structure):
+
+tests/kernels/moe/test_zero_expert_moe.py::test_zero_expert_slot_keeps_expert_zero[aiter-1]
+  /usr/local/lib/python3.14/dist-packages/aiter/ops/asm/mla_decode_v4.py:156: DeprecationWarning: Due to '_pack_', the 'MlaV4PsKernelArgs' Structure will use memory layout compatible with MSVC (Windows). If this is intended, set _layout_ to 'ms'. The implicit default is deprecated and slated to become an error in Python 3.19.
+    class MlaV4PsKernelArgs(ctypes.Structure):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/kernels/moe/test_zero_expert_moe.py::test_zero_expert_slot_keeps_expert_zero[aiter-1]
+FAILED tests/kernels/moe/test_zero_expert_moe.py::test_zero_expert_slot_keeps_expert_zero[aiter-32]
+2 failed, 2 passed, 8 deselected, 22 warnings in 8.29s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

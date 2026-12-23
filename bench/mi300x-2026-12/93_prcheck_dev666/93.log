@@ -1,0 +1,107 @@
+=== 93 start 07:53 prs: 76953 76867 76958 75045
+== #76953 head fc3fae52b4 files: tests/kernels/moe/test_grouped_topk.py  k: test_grouped_topk_single_group_compiles_on_rocm (07:53)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #76953 stock rc=1 131s : 
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #76953 pr rc=0 19s : 2 passed, 578 deselected, 21 warnings in 9.60s
+== #76867 head d298befa6c files: tests/kernels/moe/test_zero_expert_moe.py  k: test_zero_expert_slot_keeps_expert_zero (07:55)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #76867 stock rc=1 23s : 2 failed, 2 passed, 8 deselected, 22 warnings in 8.29s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #76867 pr rc=0 15s : 4 passed, 8 deselected, 6 warnings in 5.98s
+== #76958 head ddefc715ed files: tests/kernels/moe/test_ocp_mx_moe.py tests/quantization/test_quark.py  k: test_quark_w4a8_mxfp4_emulation_keeps_the_input_range (07:56)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #76958 stock rc=2 18s : 366 deselected, 6 warnings, 1 error in 3.60s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #76958 pr rc=2 13s : 366 deselected, 6 warnings, 1 error in 2.46s
+== #75045 head b9e2b4d180 files: tests/v1/attention/test_attention_backends.py  k: test_rocm_gpt_oss_decode_correctness (07:57)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #75045 stock rc=0 37s : 8 passed, 210 deselected, 128 warnings in 22.53s
+SRC none (test-only PR)
+=== 93 DONE 07:58
+=== 93 start 07:59 prs: 76958
+== #76958 head ddefc715ed files: tests/kernels/moe/test_ocp_mx_moe.py tests/quantization/test_quark.py  k: test_quark_w4a8_mxfp4_emulation_keeps_the_input_range (07:59)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #76958 stock rc=1 49s : 2 failed, 512 deselected, 17 warnings in 32.89s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #76958 pr rc=0 27s : 2 passed, 512 deselected, 7 warnings in 14.98s
+=== 93 DONE 08:00
+=== 93 start 08:02 prs: 76830 76998 76957 75891 75734 70309 77070
+== #76830 head 267eda3622 files: tests/kernels/test_compressor_kv_cache.py  k: test_fused_kv_insert_indexer_writes_no_fnuz_nan (08:02)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #76830 stock rc=1 20s : 1 failed, 281 deselected, 5 warnings in 4.42s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #76830 pr rc=0 14s : 1 passed, 281 deselected, 9 warnings in 3.66s
+== #76998 head d40f36d58b files: tests/kernels/moe/test_ocp_mx_moe.py  k: test_mxfp8_quant_dequant_fused_relu2_matches_separate_steps or test_mxfp8_quant_dequant_rounds_small_steps_like_large_ones or test_permuted_moe_output_marks_remote_and_padding_routes (08:03)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #76998 stock rc=1 28s : 5 failed, 7 passed, 366 deselected, 6 warnings in 11.68s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #76998 pr rc=0 21s : 12 passed, 366 deselected, 10 warnings in 10.45s
+== #76957 head c43b60bbf2 files: tests/kernels/moe/test_gpt_oss_triton_kernels.py tests/kernels/moe/test_modular_oai_triton_moe.py  k: test_make_routing_data_tk38_matches_reference or test_unfused_oai_triton_experts_apply_direct_deepseek_v4_topology (08:04)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #76957 stock rc=1 27s : 6 failed, 8 passed, 78 deselected, 23 warnings in 11.42s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #76957 pr rc=0 20s : 14 passed, 78 deselected, 11 warnings in 8.46s
+== #75891 head 542183012a files: tests/kernels/attention/test_rocm_mla_decode_prep.py  k: test_bit_identical or test_contiguous_inputs or test_cuda_graph or test_out_of_scope_returns_none (08:05)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #75891 stock rc=2 15s : 3 warnings, 1 error in 0.09s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #75891 pr rc=1 22s : 38 failed, 1 passed, 4 warnings in 13.33s
+== #75734 head f907ab899e files: tests/kernels/moe/test_rocm_int4_moe_m1.py  k: test_bitwise or test_falls_back or test_graph_two_layers or test_reload_in_place or test_two_streams (08:06)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #75734 stock rc=2 16s : 3 warnings, 1 error in 0.48s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #75734 pr rc=1 14s : 10 failed, 1 passed, 11 warnings in 3.60s
+== #70309 head 9bec3b01e0 files: tests/v1/attention/test_attention_backends.py  k: test_rocm_aiter_unified_full_cudagraph_mixed_batches or test_rocm_aiter_unified_mixed_batch_correctness (08:07)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #70309 stock rc=0 153s : 5 passed, 210 deselected, 44 warnings in 136.58s (0:02:16)
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #70309 pr rc=0 75s : 5 passed, 210 deselected, 114 warnings in 62.49s (0:01:02)
+== #77070 head 58808f858e files: tests/quantization/test_online.py  k: test_online_fp8_moe_keeps_mxfp4_values (08:11)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #77070 stock rc=1 35s : 2 failed, 6 passed, 403 deselected, 30 warnings in 19.51s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #77070 pr rc=0 18s : 8 passed, 403 deselected, 30 warnings in 7.10s
+=== 93 DONE 08:13
+=== 93 start 08:14 prs: 75891 75734
+== #75891 head 542183012a files: tests/kernels/attention/test_rocm_mla_decode_prep.py  k: test_bit_identical or test_contiguous_inputs or test_cuda_graph or test_out_of_scope_returns_none (08:14)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #75891 stock rc=2 16s : 3 warnings, 1 error in 0.11s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+SRC binary vllm/v1/attention/backends/mla/rocm_kernels/mla_decode_prep_gfx942.co fetched from kevinwang-gfx9/vllm@542183012a (11184 B)
+ARM #75891 pr rc=0 25s : 39 passed, 4 warnings in 14.38s
+== #75734 head f907ab899e files: tests/kernels/moe/test_rocm_int4_moe_m1.py  k: test_bitwise or test_falls_back or test_graph_two_layers or test_reload_in_place or test_two_streams (08:15)
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #75734 stock rc=2 16s : 3 warnings, 1 error in 0.12s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+SRC binary vllm/model_executor/layers/fused_moe/experts/rocm_kernels/int4_w4a16_moe_m1_gfx942.co fetched from kevinwang-gfx9/vllm@f907ab899e (76824 B)
+ARM #75734 pr rc=0 15s : 11 passed, 11 warnings in 3.83s
+=== 93 DONE 08:15

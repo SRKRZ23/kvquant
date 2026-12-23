@@ -1,0 +1,98 @@
+/usr/local/lib/python3.14/dist-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_fused_kv_insert_indexer_writes_no_fnuz_nan ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74e8a1033360>
+
+    @pytest.mark.skipif(not current_platform.is_cuda_alike(), reason="CUDA/ROCm kernel")
+    @torch.inference_mode()
+    def test_fused_kv_insert_indexer_writes_no_fnuz_nan(monkeypatch):
+        """-0 (0x80) is NaN to FNUZ readers: only that byte changes, to +0."""
+        device = "cuda"
+        torch.manual_seed(0)
+        head_dim, rope_dim, ratio, block_size, num_tokens = 128, 64, 4, 16, 64
+        num_blocks = num_tokens // block_size
+        # Every token closes a group of 4, so each one stores a key.
+        positions = torch.arange(1, num_tokens + 1, device=device) * ratio - 1
+        slots = torch.arange(num_tokens, device=device)
+        num_pages = num_tokens * ratio // block_size
+        state_cache = torch.randn(
+            num_pages, block_size, 4 * head_dim, dtype=torch.bfloat16, device=device
+        )
+        norm_weight = torch.ones(head_dim, dtype=torch.bfloat16, device=device)
+        # Component 5 of every key rounds to zero.
+        norm_weight[5] = 2.0**-24
+        cos_sin_cache = torch.randn(num_tokens * ratio, rope_dim, device=device)
+    
+        def store(fnuz_readers: bool) -> torch.Tensor:
+            monkeypatch.setattr(current_platform, "is_fp8_fnuz", lambda: fnuz_readers)
+            cache = torch.zeros(
+                num_blocks, block_size, head_dim + 4, dtype=torch.uint8, device=device
+            )
+            compress_norm_rope_store_triton(
+                state_cache=state_cache,
+                num_actual=num_tokens,
+                token_to_req_indices=torch.zeros_like(slots, dtype=torch.int32),
+                positions=positions,
+                slot_mapping=slots,
+                block_table=torch.arange(num_pages, dtype=torch.int32, device=device)[None],
+                block_size=block_size,
+                state_width=2 * head_dim,
+                cos_sin_cache=cos_sin_cache,
+                kv_cache=cache,
+                k_cache_metadata=SimpleNamespace(slot_mapping=slots),
+                pdl_kwargs={},
+                head_dim=head_dim,
+                rope_head_dim=rope_dim,
+                compress_ratio=ratio,
+                overlap=True,
+                use_fp4_cache=False,
+                rms_norm_weight=norm_weight,
+                rms_norm_eps=1e-6,
+                quant_block=head_dim,
+                token_stride=head_dim,
+                scale_dim=4,
+            )
+            return cache.view(num_blocks, -1)
+    
+        ocp = store(fnuz_readers=False)
+        stored = store(fnuz_readers=True)
+    
+        values = block_size * head_dim
+        assert (ocp[:, :values] == 0x80).any()
+>       assert not (stored[:, :values] == 0x80).any()
+E       AssertionError: assert not tensor(True, device='cuda:0')
+E        +  where tensor(True, device='cuda:0') = <built-in method any of Tensor object at 0x74e8a0d33450>()
+E        +    where <built-in method any of Tensor object at 0x74e8a0d33450> = tensor([[220,  83, 160,  ..., 233, 221, 187],\n        [211, 108, 104,  ..., 217, 229, 124],\n        [222, 216, 242,  ..., 106, 229, 111],\n        [217, 219, 228,  ..., 194, 235, 239]], device='cuda:0',\n       dtype=torch.uint8) == 128.any
+
+tests/kernels/test_compressor_kv_cache.py:3142: AssertionError
+----------------------------- Captured stderr call -----------------------------
+W1223 08:02:41.994506     207 queue_controller.cpp:213] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 430042384 (priority and CU-mask from the descriptor are not preserved)
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.14/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/kernels/test_compressor_kv_cache.py::test_fused_kv_insert_indexer_writes_no_fnuz_nan
+tests/kernels/test_compressor_kv_cache.py::test_fused_kv_insert_indexer_writes_no_fnuz_nan
+  /usr/local/lib/python3.14/dist-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/kernels/test_compressor_kv_cache.py::test_fused_kv_insert_indexer_writes_no_fnuz_nan
+1 failed, 281 deselected, 5 warnings in 4.42s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

@@ -1,0 +1,7 @@
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #75734 stock rc=2 16s : 3 warnings, 1 error in 0.12s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+SRC binary vllm/model_executor/layers/fused_moe/experts/rocm_kernels/int4_w4a16_moe_m1_gfx942.co fetched from kevinwang-gfx9/vllm@f907ab899e (76824 B)
+ARM #75734 pr rc=0 15s : 11 passed, 11 warnings in 3.83s

@@ -1,0 +1,2 @@
+patching file vllm/model_executor/layers/quantization/quark/quark_moe.py
+patching file vllm/model_executor/layers/quantization/quark/schemes/quark_w4a8_mxfp4_fp8.py

@@ -1,0 +1,6 @@
+vllm 0.36.0rc1.dev666+gc389fd6fa (sha c389fd6fa) site /usr/local/lib/python3.14/dist-packages gpu gfx942:sramecc+:xnack-
+TESTS ref c389fd6fa0
+TESTS PR diff applied
+ARM #76830 stock rc=1 20s : 1 failed, 281 deselected, 5 warnings in 4.42s
+SRC PR diff applied to /usr/local/lib/python3.14/dist-packages
+ARM #76830 pr rc=0 14s : 1 passed, 281 deselected, 9 warnings in 3.66s
