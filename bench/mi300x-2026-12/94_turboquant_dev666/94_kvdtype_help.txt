@@ -1,0 +1,41 @@
+  --kv-cache-dtype ['auto', 'bfloat16', 'float16', 'fp8', 'fp8_ds_mla', 'fp8_e4m3', 'fp8_e5m2', 'fp8_inc', 'fp8_per_token_head', 'int4_per_token_head', 'int8_per_token_head', 'mxfp4_mla', 'nvfp4', 'nvfp4_4over6', 'nvfp4_4over6_swa_fp8', 'nvfp4_ds_mla', 'nvfp4_swa_fp8', 'octave_k3v3', 'octave_k3v3_compact', 'octave_k3v4', 'turboquant_3bit_nc', 'turboquant_4bit_nc', 'turboquant_k3v4_nc', 'turboquant_k8v4', 'ultraquant_4bit']
+                        Data type for kv cache storage. If "auto", will use
+                        model data type. An explicit float16 or bfloat16 must
+                        match the model data type. Custom dtypes can
+                        registered by platform backends via
+                        `register_kv_cache_dtype` are accepted (see
+                        vllm.config.cache). CUDA 11.8+ supports fp8
+                        (=fp8_e4m3) and fp8_e5m2. ROCm (AMD GPU) supports fp8
+                        (=fp8_e4m3). Intel Gaudi (HPU) supports fp8 (using
+                        fp8_inc). Some models (namely DeepSeekV3.2) default to
+                        fp8, set to bfloat16 to use bfloat16 instead, this is
+                        an invalid option for models that do not default to
+                        fp8. "nvfp4_4over6" uses the NVFP4 layout and selects
+                        between max/6 and max/4 scales per 16 values by
+                        minimizing squared reconstruction error.
+                        "nvfp4_swa_fp8" and "nvfp4_4over6_swa_fp8" store full-
+                        attention layers in "nvfp4" / "nvfp4_4over6" and
+                        sliding-window layers in "fp8". On dense MLA models,
+                        "nvfp4" stores the latent as NVFP4 and the RoPE dims
+                        as fp8 (FLASHINFER_MLA on SM100/SM103). (default:
+                        auto)
+  --kv-cache-dtype-skip-layers KV_CACHE_DTYPE_SKIP_LAYERS [KV_CACHE_DTYPE_SKIP_LAYERS ...]
+                        Layer patterns to skip KV cache quantization. Accepts
+                        layer indices (e.g., '0', '2', '4') or attention type
+                        names (e.g., 'sliding_window'). (default: [])
+  --kv-cache-host-pinned, --no-kv-cache-host-pinned
+                        Back the KV cache with host-pinned memory instead of
+                        device memory. Integrated (unified-memory) GPUs only,
+                        such as GB10 / DGX Spark or Thor, and refused
+                        elsewhere: on those parts device allocations cannot be
+                        registered for RDMA (no GPUDirect RDMA, no dma-buf)
+                        while host-pinned memory can. With the NIXL connector
+                        the KV cache is then registered as DRAM and
+                        transferred zero-copy, without the staging copy
+                        through a host bounce buffer. The memory is THP-backed
+                        and registered with cudaHostRegister, which the GPU
+                        caches in L2 on parts with sysmem full coherency, so
+                        prefill attention and decode over shared prefixes run
+                        at device speed. Not supported with sleep mode.
+                        (default: False)
+  --kv-cache-memory-bytes KV_CACHE_MEMORY_BYTES

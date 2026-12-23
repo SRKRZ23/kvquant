@@ -1,0 +1,151 @@
+{
+ "target_programs_per_cu": 1.5,
+ "max_segments": 64,
+ "min_tiles_per_segment": 0,
+ "cfg": {
+  "128:1": {
+   "tile": 32,
+   "num_warps": 4,
+   "num_stages": 1
+  },
+  "128:2": {
+   "tile": 32,
+   "num_warps": 4,
+   "num_stages": 1
+  },
+  "128:4": {
+   "tile": 32,
+   "num_warps": 4,
+   "num_stages": 1
+  },
+  "128:8": {
+   "tile": 32,
+   "num_warps": 4,
+   "num_stages": 1
+  },
+  "128:16": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "128:32": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "128:64": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "96:1": {
+   "tile": 32,
+   "num_warps": 4,
+   "num_stages": 1
+  },
+  "96:2": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "96:4": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "96:8": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "96:16": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "96:32": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "96:64": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "80:1": {
+   "tile": 64,
+   "num_warps": 4,
+   "num_stages": 1
+  },
+  "80:2": {
+   "tile": 32,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "80:4": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "80:8": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "80:16": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  },
+  "80:32": {
+   "tile": 16,
+   "num_warps": 2,
+   "num_stages": 1
+  }
+ },
+ "fit_table": [
+  {
+   "k": 0.5,
+   "geomean_vs_stock": 0.5271,
+   "worst_vs_stock": 1.0
+  },
+  {
+   "k": 1,
+   "geomean_vs_stock": 0.4383,
+   "worst_vs_stock": 1.0
+  },
+  {
+   "k": 1.5,
+   "geomean_vs_stock": 0.3886,
+   "worst_vs_stock": 1.0
+  },
+  {
+   "k": 2,
+   "geomean_vs_stock": 0.3886,
+   "worst_vs_stock": 1.0
+  },
+  {
+   "k": 3,
+   "geomean_vs_stock": 0.3567,
+   "worst_vs_stock": 1.065
+  },
+  {
+   "k": 4,
+   "geomean_vs_stock": 0.3567,
+   "worst_vs_stock": 1.065
+  },
+  {
+   "k": 6,
+   "geomean_vs_stock": Infinity,
+   "worst_vs_stock": Infinity
+  },
+  {
+   "k": 8,
+   "geomean_vs_stock": Infinity,
+   "worst_vs_stock": Infinity
+  }
+ ],
+ "cus": 304,
+ "fit_ok": true
+}
